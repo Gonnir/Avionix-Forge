@@ -175,34 +175,35 @@ details summary{cursor:pointer;color:var(--muted);font-size:12.5px}
 /* ======================================================================
    Board definitions
    ====================================================================== */
+/* ledUs: time to calculate and send one LED, microseconds: [plain or blinking, smooth flicker] */
 const BOARDS = {
   ch32: {
     name: "CH32V003F4P6",
     dataPins: ["PC0","PC1","PC2","PC3","PC4","PC5","PC6","PC7","PD0","PD2","PD3","PD4","PD5","PD6","PA1","PA2"],
     inPins:   ["PC0","PC1","PC2","PC3","PC4","PC5","PC6","PC7","PD0","PD2","PD3","PD4","PD5","PD6","PA1","PA2"],
     pinNotes: { PD5:"Serial TX", PD6:"Serial RX", PA1:"crystal pin, only if no crystal is fitted", PA2:"crystal pin, only if no crystal is fitted" },
-    maxStripLeds: 340, warnStripLeds: 280, ramTotal: 2048, flash: 16384, ramBudget: 1100,
+    maxStripLeds: 340, warnStripLeds: 280, ramTotal: 2048, flash: 16384, ramBudget: 1100, ledUs: [35, 100],
   },
   stm8: {
     name: "STM8S103F3P6",
     dataPins: ["PC3","PC4","PC5","PC6","PC7","PD2","PD3","PD4","PD5","PD6","PA1","PA2","PA3"],
     inPins:   ["PC3","PC4","PC5","PC6","PC7","PD2","PD3","PD4","PD5","PD6","PA1","PA2","PA3","PB4","PB5"],
     pinNotes: { PD5:"Serial TX", PD6:"Serial RX", PB4:"open-drain, no pull-up", PB5:"open-drain, on-board LED" },
-    maxStripLeds: 200, warnStripLeds: 150, ramTotal: 1024, flash: 8192, ramBudget: 800,
+    maxStripLeds: 200, warnStripLeds: 150, ramTotal: 1024, flash: 8192, ramBudget: 780, ledUs: [40, 130],
   },
   nano: {
     name: "Arduino Nano",
     dataPins: ["D2","D3","D4","D5","D6","D7","D8","D9","D10","D11","D12","D13","A0","A1","A2","A3","A4","A5"],
     inPins:   ["D2","D3","D4","D5","D6","D7","D8","D9","D10","D11","D12","D13","A0","A1","A2","A3","A4","A5"],
     pinNotes: { D13:"on-board LED", A4:"I2C SDA", A5:"I2C SCL" },
-    maxStripLeds: 400, warnStripLeds: 330, ramTotal: 2048, flash: 30720, ramBudget: 1500,
+    maxStripLeds: 500, warnStripLeds: 500, ramTotal: 2048, flash: 30720, ramBudget: 1700, ledUs: [40, 80],
   },
   rp2040: {
     name: "RP2040 Zero",
     dataPins: ["GP0","GP1","GP2","GP3","GP4","GP5","GP6","GP7","GP8","GP9","GP10","GP11","GP12","GP13","GP14","GP15","GP26","GP27","GP28","GP29","GP16"],
     inPins:   ["GP0","GP1","GP2","GP3","GP4","GP5","GP6","GP7","GP8","GP9","GP10","GP11","GP12","GP13","GP14","GP15","GP26","GP27","GP28","GP29"],
     pinNotes: { GP16:"on-board RGB LED" },
-    maxStripLeds: 1000, warnStripLeds: 1000, ramTotal: 264 * 1024, flash: 2048 * 1024, ramBudget: 200000,
+    maxStripLeds: 1000, warnStripLeds: 1000, ramTotal: 264 * 1024, flash: 2048 * 1024, ramBudget: 200000, ledUs: [30, 33],
   }
 };
 /* Arduino pin expression for a pin label (Nano: D2 -> 2, A0 -> A0; RP2040: GP5 -> 5) */
@@ -227,7 +228,7 @@ let uid = 1;
 const newId = p => p + (uid++) + "_" + Math.random().toString(36).slice(2,6);
 
 function defaultState(){
-  return { v:1, board:"ch32", strips:[ makeStrip("Strip 1", "PC4", 16) ], inputs:[] };
+  return { v:2, board:"ch32", strips:[ makeStrip("Strip 1", "PC4", 16) ], inputs:[] };
 }
 function makeStrip(name, pin, count){
   const s = { id:newId("s"), name, pin, count, order:"GRB", bright:255, leds:[] };
@@ -254,22 +255,32 @@ function loadAuto(){
 }
 function sanitize(o){
   if (!o || !Array.isArray(o.strips)) throw new Error("Not an editor setup file");
-  const st = { v:1, board: BOARDS[o.board] ? o.board : "ch32", strips:[], inputs:[] };
-  for (const s of o.strips.slice(0, MAX_STRIPS)){
+  const st = { v:2, board: BOARDS[o.board] ? o.board : "ch32", strips:[], inputs:[] };
+  const isObj = x => x && typeof x === "object", list = x => Array.isArray(x) ? x.filter(isObj) : [];
+  // Every strip and input gets a new id, whatever the file says; ids tells which was which.
+  const ids = new Map(), take = (old, p) => { const id = newId(p); if (old != null && !ids.has(p + old)) ids.set(p + old, id); return id; };
+  const inputs = list(o.inputs).slice(0, MAX_INPUTS).map(p => ({ p, id: take(p.id, "i") }));
+  for (const s of list(o.strips).slice(0, MAX_STRIPS)){
     const n = clampInt(s.count, 1, 1000, 1);
-    const ns = { id: String(s.id || newId("s")), name: String(s.name || "Strip"), pin: String(s.pin || ""),
+    const ns = { id: take(s.id, "s"), name: String(s.name || "Strip"), pin: String(s.pin || ""),
                  count:n, order: ORDERS.includes(s.order) ? s.order : "GRB", bright: clampInt(s.bright,1,255,255), leds:[] };
     const leds = Array.isArray(s.leds) ? s.leds : [];
-    for (let i=0;i<n;i++) ns.leds.push(normLook(leds[i]));
+    for (let i=0;i<n;i++){
+      const l = normLook(leds[i]);
+      l.pwm = l.pwm && ids.get("i" + l.pwm) || null;
+      // Files of version 1 were made when the start delay moved the pattern the other way: keep how they look.
+      if (o.v !== 2) l.offset = (l.period - l.offset % l.period) % l.period;
+      ns.leds.push(l);
+    }
     st.strips.push(ns);
   }
-  for (const p of (o.inputs || []).slice(0, MAX_INPUTS)){
-    st.inputs.push({ id:String(p.id || newId("i")), name:String(p.name||"Input"), pin:String(p.pin||""),
+  for (const { p, id } of inputs){
+    st.inputs.push({ id, name:String(p.name||"Input"), pin:String(p.pin||""),
       mode: p.mode === "switch" ? "switch" : "color",
       noSignal: ["own","on","off","hold"].includes(p.noSignal) ? p.noSignal : (p.mode==="switch"?"on":"own"),
       test: clampInt(p.test, 900, 2100, 1500), testNoSig: !!p.testNoSig,
-      ranges: (p.ranges||[]).slice(0,MAX_RANGES).map(r => ({ lo:clampInt(r.lo,500,2500,1000), hi:clampInt(r.hi,500,2500,2000),
-        color: isHex(r.color) ? r.color : "#ff0000", strips: Array.isArray(r.strips) ? r.strips.map(String) : [] })) });
+      ranges: list(p.ranges).slice(0,MAX_RANGES).map(r => ({ lo:clampInt(r.lo,500,2500,1000), hi:clampInt(r.hi,500,2500,2000),
+        color: isHex(r.color) ? r.color : "#ff0000", strips: Array.isArray(r.strips) ? r.strips.map(x => ids.get("s" + x)).filter(Boolean) : [] })) });
   }
   return st;
 }
@@ -286,7 +297,7 @@ function clampInt(v, lo, hi, dflt){ v = Math.round(Number(v)); if (!isFinite(v))
 function isHex(c){ return typeof c === "string" && /^#[0-9a-fA-F]{6}$/.test(c); }
 function hexToRgb(h){ return [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)]; }
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function cIdent(s){ return String(s).replace(/\*\//g,"*").replace(/[\r\n]/g," "); }
+function cIdent(s){ return String(s).replace(/\*+\/+|\/+\*+/g,"-").replace(/[\r\n]/g," "); }
 
 /* ======================================================================
    Effect math (identical integer maths to the generated firmware)
@@ -299,9 +310,21 @@ function hash8(a, b){
   return (x >> 3) & 0xFF;
 }
 function pct255(p){ return Math.round(p * 255 / 100); }
-function blinkOn(l, now){
-  const ph = (now + l.offset) % l.period, step = l.on + l.gap;
-  return ph < step * l.count && (ph % step) < l.on;
+/* dt: time since the previous frame. A flash that began within it is shown even if
+   it is already over, so short flashes are never skipped. */
+function blinkOn(l, now, dt = 0){
+  const ph = (now % l.period + l.period - l.offset % l.period) % l.period;
+  const step = l.on + (l.count > 1 ? l.gap : 0);
+  const since = ph - Math.min(Math.floor(ph / step), l.count - 1) * step;   // since the latest flash began
+  return since < l.on || since < dt;
+}
+/* Rough length of one frame on the board, ms: calculating and sending all LEDs. */
+const FRAME_MS = 20;
+function frameMs(){
+  const [plain, flicker] = board().ledUs;
+  let us = 0;
+  for (const s of state.strips) for (const l of s.leds) us += l.fx === "flicker" ? flicker : plain;
+  return Math.max(FRAME_MS, Math.ceil(us / 1000));
 }
 function flickerLevel(l, gi, now){
   const sp = l.speed, lo = pct255(Math.min(l.lo,l.hi)), hi = pct255(Math.max(l.lo,l.hi));
@@ -337,14 +360,14 @@ function simInputs(){
 }
 function ctrlStrips(p){ const set = new Set(); for (const r of p.ranges) for (const id of r.strips) set.add(id); return [...set].filter(id => state.strips.some(s => s.id === id)); }
 function stripIsOff(sid){
-  for (const p of state.inputs) if (p.mode === "switch" && (sim.off[p.id] || []).includes(sid)) return true;
+  for (const p of state.inputs) if (p.mode === "switch" && (sim.off[p.id] || (p.noSignal === "off" ? ctrlStrips(p) : [])).includes(sid)) return true;
   return false;
 }
-function ledRgb(l, gi, now, bright, on){
+function ledRgb(l, gi, now, bright, on, dt){
   if (!on) return [0,0,0];
   let c = hexToRgb(l.c1);
   if (l.pwm && sim.color[l.pwm] && state.inputs.some(p => p.id === l.pwm && p.mode === "color")) c = sim.color[l.pwm];
-  if (l.fx === "blink" && !blinkOn(l, now)) c = hexToRgb(l.c2);
+  if (l.fx === "blink" && !blinkOn(l, now, dt)) c = hexToRgb(l.c2);
   if (l.fx === "flicker"){ const lv = flickerLevel(l, gi, now); c = c.map(x => (x * (lv + 1)) >> 8); }
   if (bright !== 255) c = c.map(x => (x * (bright + 1)) >> 8);
   return c;
@@ -366,12 +389,21 @@ function pinOptions(list, cur, exceptObj){
   let h = "";
   if (!list.includes(cur)) h += `<option value="${esc(cur)}" selected>${esc(cur || "—")} (not valid)</option>`;
   for (const p of list){
-    const extra = [notes[p], used.has(p) ? "used by " + used.get(p) : ""].filter(Boolean).join(", ");
+    const twin = state.inputs.includes(exceptObj) && sameLine(p, exceptObj);
+    const extra = [notes[p], used.has(p) ? "used by " + used.get(p) : "", twin ? `not together with ${twin.pin}` : ""].filter(Boolean).join(", ");
     h += `<option value="${p}" ${p===cur?"selected":""}>${p}${extra ? " · " + esc(extra) : ""}</option>`;
   }
   return h;
 }
-function firstFreePin(list){ const u = usedPins(null); return list.find(p => !u.has(p)) || list[0]; }
+function firstFreePin(list, forInput){
+  const u = usedPins(null), free = list.filter(p => !u.has(p));
+  return (forInput && free.find(p => !sameLine(p, null))) || free[0] || list[0];
+}
+/* CH32V003: PC4 and PD4 share one interrupt line, so only one of them can be an input. */
+function sameLine(pin, except){
+  if (state.board !== "ch32") return null;
+  return state.inputs.find(p => p !== except && p.pin !== pin && p.pin[2] === pin[2]) || null;
+}
 
 function renderStrips(){
   const el = $("stripList");
@@ -521,7 +553,7 @@ function defaultRanges(mode){
 }
 $("addInput").onclick = () => {
   if (state.inputs.length >= MAX_INPUTS) return alert(`Up to ${MAX_INPUTS} inputs.`);
-  state.inputs.push({ id:newId("i"), name:"Input " + (state.inputs.length + 1), pin: firstFreePin(board().inPins),
+  state.inputs.push({ id:newId("i"), name:"Input " + (state.inputs.length + 1), pin: firstFreePin(board().inPins, true),
     mode:"color", noSignal:"own", test:1500, testNoSig:false, ranges: defaultRanges("color") });
   changed(true);
 };
@@ -607,7 +639,7 @@ $("selInvert").onclick = () => { for (const o of ledEls){ const k = keyOf(o.s, o
 
 function selectedLooks(){
   const out = [];
-  for (const o of ledEls) if (sel.has(keyOf(o.s, o.i))) out.push(o.s.leds[o.i]);
+  for (const o of ledEls) if (sel.has(keyOf(o.s, o.i)) && o.s.leds[o.i]) out.push(o.s.leds[o.i]);
   return out;
 }
 function selectionChanged(){
@@ -642,7 +674,7 @@ function renderFx(){
       ${l.count > 1 ? `<span>Gap between</span><label><input type="number" data-e="gap" min="0" max="60000" value="${l.gap}"> ms</label>` : ""}
       <span>Start delay</span><label><input type="number" data-e="offset" min="0" max="60000" value="${l.offset}"> ms</label>
     </div>
-    <p class="hint">Start delay shifts the pattern, so two groups with the same pattern can alternate.</p>`;
+    <p class="hint">With a start delay the pattern begins that much later, so two groups with the same pattern can alternate.</p>`;
   } else {
     h += `<div class="grid2" style="margin-top:8px">
       <span>Colour</span><input type="color" data-e="c1" value="${l.c1}">
@@ -701,10 +733,10 @@ $("fxBody").addEventListener("change", e => {
   else if (f === "gap") edit.gap = clampInt(v, 0, 60000, 0);
   else if (f === "offset") edit.offset = clampInt(v, 0, 60000, 0);
   else if (f === "speed") edit.speed = clampInt(v, 20, 5000, 80);
-  renderFx();
+  redrawLater(renderFx);
 });
 function applyEdit(l){
-  for (const o of ledEls) if (sel.has(keyOf(o.s, o.i))) o.s.leds[o.i] = JSON.parse(JSON.stringify(l));
+  for (const o of ledEls) if (sel.has(keyOf(o.s, o.i)) && o.s.leds[o.i]) o.s.leds[o.i] = JSON.parse(JSON.stringify(l));
   changed(true);
 }
 
@@ -713,12 +745,14 @@ function applyEdit(l){
    ====================================================================== */
 const t0 = performance.now();
 function paint(ts){
-  const now = Math.floor(ts - t0) >>> 0;
+  const dt = frameMs();
+  const now = Math.floor((ts - t0) / dt) * dt;      // the same steps as on the board
   simInputs();
   let lastStrip = null, off = false;
   for (const o of ledEls){
     if (o.s !== lastStrip){ lastStrip = o.s; off = stripIsOff(o.s.id); o.stripEl._offtag.hidden = !off; }
-    const c = ledRgb(o.s.leds[o.i], o.gi, now, o.s.bright, !off);
+    const l = o.s.leds[o.i]; if (!l) continue;        // just removed, the list is redrawn in a moment
+    const c = ledRgb(l, o.gi, now, o.s.bright, !off, dt);
     o.el.style.background = (c[0]|c[1]|c[2]) ? `rgb(${c[0]},${c[1]},${c[2]})` : "";
   }
 }
@@ -741,6 +775,7 @@ function validate(){
   for (const p of state.inputs){
     if (!b.inPins.includes(p.pin)) msgs.push(["err", `${p.name}: pin ${p.pin || "(none)"} isn't usable as an input on the ${b.name}.`]);
     (pins.get(p.pin) || pins.set(p.pin, []).get(p.pin)).push(p.name);
+    { const t = sameLine(p.pin, p); if (t && state.inputs.indexOf(t) < state.inputs.indexOf(p)) msgs.push(["err", `${p.name} (${p.pin}) and ${t.name} (${t.pin}) can't both be inputs: on the ${b.name} pins with the same number share an interrupt. Pick a pin with another number.`]); }
     if (!p.ranges.length) msgs.push(["warn", `${p.name} has no ranges, so it does nothing.`]);
     const rs = p.ranges.map(r => [Math.min(r.lo,r.hi), Math.max(r.lo,r.hi)]).sort((a,b) => a[0]-b[0]);
     for (let i = 1; i < rs.length; i++) if (rs[i][0] <= rs[i-1][1]) { msgs.push(["warn", `${p.name}: ranges ${rs[i-1][0]}–${rs[i-1][1]} and ${rs[i][0]}–${rs[i][1]} overlap; the first one in the list wins.`]); break; }
@@ -752,6 +787,10 @@ function validate(){
   const ram = ramUse(looks.length);
   if (ram > b.ramBudget) msgs.push(["err", `The LEDs need about ${ram} B of RAM, more than the ~${b.ramBudget} B the ${b.name} has free. Shorten the longest strip or use fewer different settings.`]);
   else if (ram > b.ramBudget * 0.85) msgs.push(["warn", `RAM is nearly full (about ${ram} of ~${b.ramBudget} B free for LEDs).`]);
+  const fm = frameMs(), blinks = looks.map(l => l.look).filter(l => l.fx === "blink");
+  if (fm > 40) msgs.push(["warn", `With this many LEDs one frame takes about ${fm} ms on the ${b.name}, so effects look less smooth.`]);
+  if (blinks.some(l => l.on < fm)) msgs.push(["info", `Some flashes are shorter than one frame (about ${fm} ms); they are shown for one whole frame.`]);
+  if (blinks.some(l => l.count > 1 && l.gap < fm)) msgs.push(["warn", `Some gaps between flashes are shorter than one frame (about ${fm} ms), so those flashes can run together.`]);
   if (looks.length > 255) msgs.push(["err", `Too many different LED settings (${looks.length}); the limit is 255.`]);
   for (const l of looks){ const p = lookProblems(l.look); if (p.length){ msgs.push(["warn", "One of the blink settings: " + p[0]]); break; } }
   return msgs;
@@ -838,6 +877,17 @@ function generate(){
   C(`#define FX_FLICKER   2`);
   C(`#define NO_INPUT     255`);
   C(``);
+  if (isAvr){
+    C(`/* The tables stay in flash, the Nano has little RAM; RD8 / RD16 read a value from them. */`);
+    C(`#define IN_FLASH     PROGMEM`);
+    C(`#define RD8(x)       pgm_read_byte(&(x))`);
+    C(`#define RD16(x)      pgm_read_word(&(x))`);
+  } else {
+    C(`#define IN_FLASH`);
+    C(`#define RD8(x)       (x)`);
+    C(`#define RD16(x)      (x)`);
+  }
+  C(``);
   C(`typedef struct {`);
   C(`  uint8_t  fx;`);
   C(`  uint8_t  c1[3];      /* main colour: solid / blink "on" / flicker colour */`);
@@ -859,7 +909,7 @@ function generate(){
   C(`  uint8_t  bright;`);
   C(`} LedStrip;`);
   C(``);
-  C(`static const LedLook LOOKS[NUM_LOOKS] = {`);
+  C(`static const LedLook LOOKS[NUM_LOOKS] IN_FLASH = {`);
   looks.forEach(({ look:l }, i) => {
     const fx = { solid:"FX_SOLID", blink:"FX_BLINK", flicker:"FX_FLICKER" }[l.fx];
     const c1 = hexToRgb(l.c1), c2 = l.fx === "blink" ? hexToRgb(l.c2) : [0,0,0];
@@ -871,7 +921,7 @@ function generate(){
   });
   C(`};`);
   C(``);
-  C(`static const LedStrip STRIPS[NUM_STRIPS] = {`);
+  C(`static const LedStrip STRIPS[NUM_STRIPS] IN_FLASH = {`);
   let first = 0;
   strips.forEach((s, i) => {
     C(`  { ${first}, ${s.count}, ${s.order.indexOf("R")}, ${s.order.indexOf("G")}, ${s.order.indexOf("B")}, ${s.bright} }${i < strips.length - 1 ? "," : ""}  /* ${cIdent(s.name)} */`);
@@ -880,10 +930,7 @@ function generate(){
   C(`};`);
   C(``);
   C(`/* look index of every LED, all strips in order */`);
-  if (isAvr){
-    C(`/* (kept in flash with PROGMEM to save the Nano's RAM) */`);
-    C(`static const uint8_t LED_LOOK[${Math.max(1, ledLook.length)}] PROGMEM = {`);
-  } else C(`static const uint8_t LED_LOOK[${Math.max(1, ledLook.length)}] = {`);
+  C(`static const uint8_t LED_LOOK[${Math.max(1, ledLook.length)}] IN_FLASH = {`);
   C(wrapList(ledLook.length ? ledLook : [0], 24, "  "));
   C(`};`);
   if (NI){
@@ -893,15 +940,16 @@ function generate(){
     C(`#define NOSIG_DEFAULT 0   /* colour: LEDs use their own colour; switch: strips on */`);
     C(`#define NOSIG_OFF     1   /* switch: strips off */`);
     C(`#define NOSIG_HOLD    2   /* keep the last state */`);
+    C(`#define SIGNAL_LOST_MS 100  /* no pulse for this long = no signal */`);
     C(``);
     C(`typedef struct { uint16_t lo, hi; uint8_t r, g, b; uint8_t mask; } PwmRange;`);
     C(`typedef struct { uint8_t mode, first, count, noSignal, ctrlMask; } PwmInput;`);
     C(``);
-    C(`static const PwmRange RANGES[${ranges.length || 1}] = {`);
+    C(`static const PwmRange RANGES[${ranges.length || 1}] IN_FLASH = {`);
     if (!ranges.length) C(`  { 0, 0, 0, 0, 0, 0 }`);
     ranges.forEach((r, i) => C(`  { ${r.lo}, ${r.hi}, ${r.c.join(", ")}, ${hx(r.mask,2)} }${i < ranges.length - 1 ? "," : ""}`));
     C(`};`);
-    C(`static const PwmInput INPUTS[NUM_INPUTS] = {`);
+    C(`static const PwmInput INPUTS[NUM_INPUTS] IN_FLASH = {`);
     inRows.forEach((r, i) => C(`  { ${r.mode ? "MODE_SWITCH" : "MODE_COLOR"}, ${r.first}, ${r.n}, ${["NOSIG_DEFAULT","NOSIG_OFF","NOSIG_HOLD"][r.ns]}, ${hx(r.ctrl,2)} }${i < NI - 1 ? "," : ""}  /* ${cIdent(r.p.name)} on ${r.p.pin} */`));
     C(`};`);
   }
@@ -917,11 +965,13 @@ function generate(){
     C(`static uint8_t  inColor[NUM_INPUTS][3];`);
     C(`static uint8_t  inColorOk[NUM_INPUTS];`);
     C(`static uint8_t  inOff[NUM_INPUTS];`);
-    C(`static uint8_t  inFail[NUM_INPUTS];`);
-    C(`static uint8_t  curIn;`);
-  } else {
-    C(`static uint32_t lastFrame;`);
+    C(`static uint8_t  inLost[NUM_INPUTS];`);
+    C(`static uint16_t pulseAt[NUM_INPUTS];   /* ms of the last pulse */`);
+    C(`static uint16_t riseAt[NUM_INPUTS];    /* used in the interrupt only */`);
+    C(`static uint8_t  wasHigh[NUM_INPUTS];   /* used in the interrupt only */`);
+    C(`static volatile uint16_t pulseUs[NUM_INPUTS];   /* width of the newest pulse, 0 = none since it was read */`);
   }
+  C(`static uint32_t lastFrame;`);
   C(``);
 
   /* ---------------- board specific driver ---------------- */
@@ -946,74 +996,107 @@ function generate(){
     C(``);
     C(`static void inputDefault(uint8_t i)`);
     C(`{`);
+    C(`  const PwmInput *in = &INPUTS[i];`);
     C(`  inColorOk[i] = 0;`);
-    C(`  inOff[i] = (INPUTS[i].mode == MODE_SWITCH && INPUTS[i].noSignal == NOSIG_OFF) ? INPUTS[i].ctrlMask : 0;`);
+    C(`  inOff[i] = (RD8(in->mode) == MODE_SWITCH && RD8(in->noSignal) == NOSIG_OFF) ? RD8(in->ctrlMask) : 0;`);
     C(`}`);
     C(``);
+    C(`/* us: a new pulse, or 0 when the signal has just been lost */`);
     C(`static void applyInput(uint8_t i, uint16_t us)`);
     C(`{`);
     C(`  const PwmInput *in = &INPUTS[i];`);
-    C(`  uint8_t k;`);
-    C(`  if (us < 500 || us > 2500) {          /* no valid pulse */`);
-    C(`    if (inFail[i] < 255) inFail[i]++;`);
-    C(`    if (inFail[i] == 4 && in->noSignal != NOSIG_HOLD) inputDefault(i);   /* ~4 missed frames */`);
+    C(`  uint8_t k = RD8(in->first), end = k + RD8(in->count);`);
+    C(`  if (!us) {`);
+    C(`    if (RD8(in->noSignal) != NOSIG_HOLD) inputDefault(i);`);
     C(`    return;`);
     C(`  }`);
-    C(`  inFail[i] = 0;`);
-    C(`  for (k = in->first; k < (uint8_t)(in->first + in->count); k++) {`);
+    C(`  for (; k < end; k++) {`);
     C(`    const PwmRange *r = &RANGES[k];`);
-    C(`    if (us >= r->lo && us <= r->hi) {`);
-    C(`      if (in->mode == MODE_COLOR) {`);
-    C(`        inColor[i][0] = r->r; inColor[i][1] = r->g; inColor[i][2] = r->b;`);
+    C(`    if (us >= RD16(r->lo) && us <= RD16(r->hi)) {`);
+    C(`      if (RD8(in->mode) == MODE_COLOR) {`);
+    C(`        inColor[i][0] = RD8(r->r); inColor[i][1] = RD8(r->g); inColor[i][2] = RD8(r->b);`);
     C(`        inColorOk[i] = 1;`);
     C(`      } else {`);
-    C(`        inOff[i] = in->ctrlMask & (uint8_t)~r->mask;`);
+    C(`        inOff[i] = RD8(in->ctrlMask) & (uint8_t)~RD8(r->mask);`);
     C(`      }`);
     C(`      return;`);
     C(`    }`);
     C(`  }`);
     C(`  /* valid pulse outside every range: keep the last state */`);
     C(`}`);
+    C(``);
+    C(`/* Takes over what the interrupt has measured since the last frame. */`);
+    C(`static void readInputs(uint16_t ms)`);
+    C(`{`);
+    C(`  uint8_t i;`);
+    C(`  for (i = 0; i < NUM_INPUTS; i++) {`);
+    C(`    uint16_t us;`);
+    C(isStm ? `    __asm__("sim");` : `    noInterrupts();`);
+    C(`    us = pulseUs[i];`);
+    C(`    pulseUs[i] = 0;`);
+    C(isStm ? `    __asm__("rim");` : `    interrupts();`);
+    if (isAvr) C(`    us >>= 1;                          /* half microseconds */`);
+    C(`    if (us >= 500 && us <= 2500) {`);
+    C(`      pulseAt[i] = ms;`);
+    C(`      inLost[i] = 0;`);
+    C(`      applyInput(i, us);`);
+    C(`    } else if (!inLost[i] && (uint16_t)(ms - pulseAt[i]) > SIGNAL_LOST_MS) {`);
+    C(`      inLost[i] = 1;`);
+    C(`      applyInput(i, 0);`);
+    C(`    }`);
+    C(`  }`);
+    C(`}`);
   }
   C(``);
-  C(`static void computeLooks(uint32_t now)`);
+  C(`/* now: ms; dt: ms since the previous frame */`);
+  C(`static void computeLooks(uint32_t now, uint16_t dt)`);
   C(`{`);
-  C(`  uint8_t l;`);
+  C(`  uint8_t l, k;`);
   if (NI){
     C(`  stripOff = 0;`);
     C(`  for (l = 0; l < NUM_INPUTS; l++) stripOff |= inOff[l];`);
   }
   C(`  for (l = 0; l < NUM_LOOKS; l++) {`);
   C(`    const LedLook *lk = &LOOKS[l];`);
-  C(`    const uint8_t *c = lk->c1;`);
-  if (NI) C(`    if (lk->input != NO_INPUT && inColorOk[lk->input]) c = inColor[lk->input];`);
-  C(`    if (lk->fx == FX_BLINK) {`);
-  C(`      uint16_t ph = (uint16_t)((now + lk->offset) % lk->period);`);
-  C(`      uint16_t step = lk->onMs + lk->gapMs;`);
-  C(`      if (!(ph < (uint32_t)step * lk->count && (ph % step) < lk->onMs)) c = lk->c2;`);
-  C(`    } else if (lk->fx == FX_FLICKER) {`);
-  C(`      flkK[l] = (uint16_t)(now / lk->period);`);
-  C(`      flkR[l] = (uint16_t)(now % lk->period);`);
+  C(`    uint8_t fx = RD8(lk->fx);`);
+  C(`    uint8_t c = 1;                          /* 1: main colour, 0: base colour */`);
+  if (NI) C(`    uint8_t in = RD8(lk->input);`);
+  C(`    if (fx == FX_BLINK) {`);
+  C(`      uint16_t period = RD16(lk->period), on = RD16(lk->onMs);`);
+  C(`      uint32_t ph = (now % period + period - RD16(lk->offset)) % period;`);
+  C(`      uint32_t step = (uint32_t)on + RD16(lk->gapMs);`);
+  C(`      uint8_t  n = RD8(lk->count);`);
+  C(`      uint32_t k = ph / step;`);
+  C(`      if (k >= n) k = n - 1;`);
+  C(`      ph -= k * step;                       /* time since the latest flash began */`);
+  C(`      if (ph >= on && ph >= dt) c = 0;      /* a flash is shown for at least one frame */`);
+  C(`    } else if (fx == FX_FLICKER) {`);
+  C(`      flkK[l] = (uint16_t)(now / RD16(lk->period));`);
+  C(`      flkR[l] = (uint16_t)(now % RD16(lk->period));`);
   C(`    }`);
-  C(`    frameCol[l][0] = c[0]; frameCol[l][1] = c[1]; frameCol[l][2] = c[2];`);
+  C(`    for (k = 0; k < 3; k++) {`);
+  if (NI) C(`      frameCol[l][k] = !c ? RD8(lk->c2[k]) : (in != NO_INPUT && inColorOk[in]) ? inColor[in][k] : RD8(lk->c1[k]);`);
+  else C(`      frameCol[l][k] = c ? RD8(lk->c1[k]) : RD8(lk->c2[k]);`);
+  C(`    }`);
   C(`  }`);
   C(`}`);
   C(``);
   C(`static uint8_t flickerLevel(uint8_t l, uint16_t gi)`);
   C(`{`);
   C(`  const LedLook *lk = &LOOKS[l];`);
-  C(`  uint16_t sp = lk->period;`);
+  C(`  uint16_t sp = RD16(lk->period);`);
+  C(`  uint8_t  lo = RD8(lk->lo);`);
   C(`  uint16_t r = flkR[l] + (uint16_t)(((uint32_t)hash8(gi, 0x5A5A) * sp) >> 8);  /* per-LED phase */`);
   C(`  uint16_t k = flkK[l];`);
   C(`  uint8_t v;`);
   C(`  if (r >= sp) { r -= sp; k++; }`);
   C(`  v = hash8(gi, k);`);
-  C(`  if (lk->smooth) {`);
+  C(`  if (RD8(lk->smooth)) {`);
   C(`    uint8_t f = (uint8_t)(((uint32_t)r * (uint16_t)(65535u / sp)) >> 8);`);
   C(`    uint8_t v2 = hash8(gi, (uint16_t)(k + 1));`);
   C(`    v = (uint8_t)(((uint16_t)v * (uint16_t)(256 - f) + (uint16_t)v2 * f) >> 8);`);
   C(`  }`);
-  C(`  return (uint8_t)(lk->lo + (((uint16_t)(lk->hi - lk->lo) * v) >> 8));`);
+  C(`  return (uint8_t)(lo + (((uint16_t)(RD8(lk->hi) - lo) * v) >> 8));`);
   C(`}`);
   C(``);
   C(`static void renderStrip(uint8_t s)`);
@@ -1021,22 +1104,23 @@ function generate(){
   C(`  const LedStrip *st = &STRIPS[s];`);
   C(`  uint8_t *p = buf;`);
   C(`  uint8_t on = !(stripOff & (uint8_t)(1u << s));`);
-  C(`  uint16_t i;`);
-  C(`  for (i = 0; i < st->count; i++, p += 3) {`);
-  C(`    uint16_t gi = st->first + i;`);
-  C(isAvr ? `    uint8_t l = pgm_read_byte(&LED_LOOK[gi]);` : `    uint8_t l = LED_LOOK[gi];`);
+  C(`  uint8_t bright = RD8(st->bright);`);
+  C(`  uint8_t posR = RD8(st->posR), posG = RD8(st->posG), posB = RD8(st->posB);`);
+  C(`  uint16_t gi = RD16(st->first), n = RD16(st->count);`);
+  C(`  for (; n; n--, gi++, p += 3) {`);
+  C(`    uint8_t l = RD8(LED_LOOK[gi]);`);
   C(`    uint8_t r = 0, g = 0, b = 0;`);
   C(`    if (on) {`);
   C(`      r = frameCol[l][0]; g = frameCol[l][1]; b = frameCol[l][2];`);
-  C(`      if (LOOKS[l].fx == FX_FLICKER) {`);
+  C(`      if (RD8(LOOKS[l].fx) == FX_FLICKER) {`);
   C(`        uint8_t lv = flickerLevel(l, gi);`);
   C(`        r = scale8(r, lv); g = scale8(g, lv); b = scale8(b, lv);`);
   C(`      }`);
-  C(`      if (st->bright != 255) {`);
-  C(`        r = scale8(r, st->bright); g = scale8(g, st->bright); b = scale8(b, st->bright);`);
+  C(`      if (bright != 255) {`);
+  C(`        r = scale8(r, bright); g = scale8(g, bright); b = scale8(b, bright);`);
   C(`      }`);
   C(`    }`);
-  C(`    p[st->posR] = r; p[st->posG] = g; p[st->posB] = b;`);
+  C(`    p[posR] = r; p[posG] = g; p[posB] = b;`);
   C(`  }`);
   C(`}`);
   C(``);
@@ -1044,22 +1128,21 @@ function generate(){
   C(`{`);
   if (NI) C(`  uint8_t i;`);
   C(`  boardInit();`);
-  if (NI) C(`  for (i = 0; i < NUM_INPUTS; i++) inputDefault(i);`);
+  if (NI){
+    C(`  for (i = 0; i < NUM_INPUTS; i++) inputDefault(i);`);
+    C(`  startInputs();`);
+  }
   C(`}`);
   C(``);
   C(`void loop()`);
   C(`{`);
   C(`  uint8_t s;`);
-  if (NI){
-    C(`  /* read one receiver channel per frame; this also paces the frame to the`);
-    C(`     receiver's ~50 Hz, and to ~25 ms when there is no signal */`);
-    C(`  applyInput(curIn, measurePulse(curIn));`);
-    C(`  if (++curIn >= NUM_INPUTS) curIn = 0;`);
-  } else {
-    C(`  while ((uint32_t)(millis() - lastFrame) < FRAME_MS) { }`);
-    C(`  lastFrame = millis();`);
-  }
-  C(`  computeLooks(millis());`);
+  C(`  uint32_t now = millis();`);
+  C(`  uint32_t dt = now - lastFrame;`);
+  C(`  if (dt < FRAME_MS) return;`);
+  C(`  lastFrame = now;`);
+  if (NI) C(`  readInputs((uint16_t)now);`);
+  C(`  computeLooks(now, dt > 60000 ? 60000 : (uint16_t)dt);`);
   C(`  for (s = 0; s < NUM_STRIPS; s++) {`);
   C(`    renderStrip(s);`);
   C(`    sendStrip(s);`);
@@ -1153,21 +1236,33 @@ function genCh32(C, strips, inputs){
   C(``);
   C(`static void sendStrip(uint8_t s)`);
   C(`{`);
-  C(`  wsSend(STRIP_PORT[s], 1UL << STRIP_BIT[s], buf, STRIPS[s].count * 3);`);
+  C(`  wsSend(STRIP_PORT[s], 1UL << STRIP_BIT[s], buf, RD16(STRIPS[s].count) * 3);`);
   C(`}`);
   if (NI){
     C(``);
-    C(`/* Width of the next high pulse in microseconds, 0 if there is none within ~25 ms. */`);
-    C(`static uint16_t measurePulse(uint8_t i)`);
+    C(`static uint16_t usNow(void) { return TIM2->CNT; }`);
+    genEdge(C, inputs.map(p => `${port(p.pin)}->INDR & ${hx(1 << pinParts(p.pin).bit, 2)}`));
+    C(`extern "C" void EXTI7_0_IRQHandler(void) __attribute__((interrupt("WCH-Interrupt-fast")));`);
+    C(`extern "C" void EXTI7_0_IRQHandler(void)`);
     C(`{`);
-    C(`  GPIO_TypeDef *port = IN_PORT[i];`);
-    C(`  uint32_t m = 1UL << IN_BIT[i];`);
-    C(`  uint16_t t0 = TIM2->CNT, t1;`);
-    C(`  while (port->INDR & m)    if ((uint16_t)(TIM2->CNT - t0) > 25000u) return 0;   /* wait for low */`);
-    C(`  while (!(port->INDR & m)) if ((uint16_t)(TIM2->CNT - t0) > 25000u) return 0;   /* wait for rising edge */`);
-    C(`  t1 = TIM2->CNT;`);
-    C(`  while (port->INDR & m)    if ((uint16_t)(TIM2->CNT - t1) > 3000u) return 0;`);
-    C(`  return (uint16_t)(TIM2->CNT - t1);`);
+    C(`  EXTI->INTFR = 0xFF;`);
+    C(`  inputEdge();`);
+    C(`}`);
+    C(``);
+    C(`static void startInputs(void)`);
+    C(`{`);
+    C(`  uint8_t i;`);
+    C(`  RCC->APB2PCENR |= RCC_APB2Periph_AFIO;`);
+    C(`  for (i = 0; i < NUM_INPUTS; i++) {`);
+    C(`    uint32_t line = 1UL << IN_BIT[i];`);
+    C(`    uint32_t src = IN_PORT[i] == GPIOA ? 0 : IN_PORT[i] == GPIOC ? 2 : 3;`);
+    C(`    AFIO->EXTICR = (AFIO->EXTICR & ~(3UL << (IN_BIT[i] * 2))) | (src << (IN_BIT[i] * 2));`);
+    C(`    EXTI->RTENR |= line;`);
+    C(`    EXTI->FTENR |= line;`);
+    C(`    EXTI->INTFR = line;`);
+    C(`    EXTI->INTENR |= line;`);
+    C(`  }`);
+    C(`  NVIC_EnableIRQ(EXTI7_0_IRQn);`);
     C(`}`);
   }
 }
@@ -1236,7 +1331,7 @@ function genStm8(C, strips, inputs){
   C(`static void sendStrip(uint8_t s)`);
   C(`{`);
   C(`  ws_ptr = buf;`);
-  C(`  ws_len = STRIPS[s].count * 3;`);
+  C(`  ws_len = RD16(STRIPS[s].count) * 3;`);
   C(`  switch (s) {`);
   strips.forEach((s, i) => C(`    case ${i}: ws_send_${i}(); break;`));
   C(`  }`);
@@ -1287,35 +1382,33 @@ function genStm8(C, strips, inputs){
     C(`  return ((uint16_t)h << 8) | TIM2->CNTRL;`);
     C(`}`);
     C(``);
-    C(`/* Width of the next high pulse in microseconds, 0 if there is none within ~25 ms. */`);
-    C(`static uint16_t measurePulse(uint8_t i)`);
+    genEdge(C, inputs.map(p => `${gp(p.pin)}->IDR & ${hx(1 << pinParts(p.pin).bit, 2)}`));
+    C(``);
+    C(`static void startInputs(void)`);
     C(`{`);
-    C(`  GPIO_TypeDef *g = IN_PORT[i];`);
-    C(`  uint8_t m = IN_MASK[i];`);
-    C(`  uint16_t t0 = usNow(), t1;`);
-    C(`  while (g->IDR & m)    if ((uint16_t)(usNow() - t0) > 25000u) return 0;   /* wait for low */`);
-    C(`  while (!(g->IDR & m)) if ((uint16_t)(usNow() - t0) > 25000u) return 0;   /* wait for rising edge */`);
-    C(`  t1 = usNow();`);
-    C(`  while (g->IDR & m)    if ((uint16_t)(usNow() - t1) > 3000u) return 0;`);
-    C(`  return (uint16_t)(usNow() - t1);`);
+    inputs.forEach(p => C(`  attachInterrupt(${p.pin}, inputEdge, CHANGE);`));
     C(`}`);
   }
 }
 
-function genPulseArduino(C){
+/* The interrupt runs in the short pauses between LED bytes, so it has to be quick: some
+   LEDs take a pause of 50 us for the end of the data. Hence one line per input and no loop. */
+function genEdge(C, highs){
+  C(`/* ---------------- receiver pulses ---------------- */`);
+  C(`/* Measured in the background by an interrupt on every change of an input pin, so`);
+  C(`   the LEDs never wait for the receiver. While LED data is being sent the time can`);
+  C(`   be off by about 10 us. */`);
+  C(`#define EDGE(i, high) \\`);
+  C(`  if (high) { if (!wasHigh[i]) { wasHigh[i] = 1; riseAt[i] = t; } } \\`);
+  C(`  else if (wasHigh[i]) { wasHigh[i] = 0; pulseUs[i] = t - riseAt[i]; }`);
   C(``);
-  C(`/* Width of the next high pulse in microseconds, 0 if there is none within ~25 ms. */`);
-  C(`static uint16_t measurePulse(uint8_t i)`);
+  C(`static void inputEdge(void)`);
   C(`{`);
-  C(`  uint8_t pin = IN_PIN[i];`);
-  C(`  uint32_t t0 = micros(), t1;`);
-  C(`  while (digitalRead(pin) == HIGH) if (micros() - t0 > 25000UL) return 0;   /* wait for low */`);
-  C(`  while (digitalRead(pin) == LOW)  if (micros() - t0 > 25000UL) return 0;   /* wait for rising edge */`);
-  C(`  t1 = micros();`);
-  C(`  while (digitalRead(pin) == HIGH) if (micros() - t1 > 3000UL) return 0;`);
-  C(`  return (uint16_t)(micros() - t1);`);
+  C(`  uint16_t t = usNow();`);
+  highs.forEach((h, i) => C(`  EDGE(${i}, ${h})`));
   C(`}`);
 }
+
 
 function genNano(C, strips, inputs){
   const NI = inputs.length;
@@ -1381,9 +1474,29 @@ function genNano(C, strips, inputs){
   C(``);
   C(`static void sendStrip(uint8_t s)`);
   C(`{`);
-  C(`  wsSend(stripPort[s], stripMask[s], buf, STRIPS[s].count * 3);`);
+  C(`  wsSend(stripPort[s], stripMask[s], buf, RD16(STRIPS[s].count) * 3);`);
   C(`}`);
-  if (NI) genPulseArduino(C);
+  if (NI){
+    /* D0-7: port D, D8-13: port B, A0-5: port C */
+    const avr = p => { const n = +p.pin.slice(1); return p.pin[0] === "A" ? ["C", n, 1] : n >= 8 ? ["B", n - 8, 0] : ["D", n, 2]; };
+    C(``);
+    C(`/* Timer 1 counts half microseconds; pins 9 and 10 have no analogWrite() then. */`);
+    C(`static inline uint16_t usNow(void) { return TCNT1; }`);
+    genEdge(C, inputs.map(p => `PIN${avr(p)[0]} & _BV(${avr(p)[1]})`));
+    const vects = [...new Set(inputs.map(p => avr(p)[2]))].sort();
+    vects.forEach(v => C(`ISR(PCINT${v}_vect) { inputEdge(); }`));
+    C(``);
+    C(`static void startInputs(void)`);
+    C(`{`);
+    C(`  uint8_t i;`);
+    C(`  TCCR1A = 0;`);
+    C(`  TCCR1B = _BV(CS11);                 /* 16 MHz / 8 */`);
+    C(`  for (i = 0; i < NUM_INPUTS; i++) {`);
+    C(`    *digitalPinToPCMSK(IN_PIN[i]) |= 1 << digitalPinToPCMSKbit(IN_PIN[i]);`);
+    C(`    PCICR |= 1 << digitalPinToPCICRbit(IN_PIN[i]);`);
+    C(`  }`);
+    C(`}`);
+  }
 }
 
 function genRp2040(C, strips, inputs){
@@ -1404,10 +1517,20 @@ function genRp2040(C, strips, inputs){
   C(``);
   C(`static void sendStrip(uint8_t s)`);
   C(`{`);
-  C(`  memcpy(PX[s]->getPixels(), buf, STRIPS[s].count * 3);`);
+  C(`  memcpy(PX[s]->getPixels(), buf, RD16(STRIPS[s].count) * 3);`);
   C(`  PX[s]->show();`);
   C(`}`);
-  if (NI) genPulseArduino(C);
+  if (NI){
+    C(``);
+    C(`static uint16_t usNow(void) { return (uint16_t)micros(); }`);
+    genEdge(C, inputs.map((p, i) => `digitalRead(IN_PIN[${i}])`));
+    C(``);
+    C(`static void startInputs(void)`);
+    C(`{`);
+    C(`  uint8_t i;`);
+    C(`  for (i = 0; i < NUM_INPUTS; i++) attachInterrupt(digitalPinToInterrupt(IN_PIN[i]), inputEdge, CHANGE);`);
+    C(`}`);
+  }
 }
 
 /* ======================================================================
@@ -1415,9 +1538,7 @@ function genRp2040(C, strips, inputs){
    ====================================================================== */
 function ramUse(nLooks){
   const maxLen = Math.max(0, ...state.strips.map(s => s.count));
-  let ram = maxLen * 3 + nLooks * 7 + state.inputs.length * 6 + 8;
-  if (state.board === "nano")     /* AVR keeps the look and range tables in RAM */
-    ram += nLooks * 20 + state.inputs.reduce((a, p) => a + 5 + p.ranges.length * 8, 0) + state.strips.length * 10;
+  let ram = maxLen * 3 + nLooks * 7 + state.inputs.length * 12 + 5;
   if (state.board === "rp2040")   /* the NeoPixel library keeps its own copy of every strip */
     ram += state.strips.reduce((a, s) => a + s.count * 3, 0);
   return ram;
@@ -1434,6 +1555,7 @@ function renderStats(){
     <span>Different settings</span><span>${looks.length}</span>
     <span>RAM for LEDs</span><span>${ram} B of ~${b.ramBudget} B free</span>
     <span>Flash for tables</span><span>~${flashData} B of ${b.flash/1024} KB</span>
+    <span>One frame</span><span>~${frameMs()} ms</span>
     <span>Max current</span><span>${amps} A at full white</span>`;
   const HOWTO = {
     nano: `<ol style="padding-left:18px;margin:6px 0">
@@ -1472,10 +1594,38 @@ function renderMsgs(){
 /* ======================================================================
    Glue
    ====================================================================== */
+/* Leaving a field redraws the panel it is in. That must not happen between pressing and
+   releasing the mouse button, or the button under the mouse is replaced and the click is
+   lost; and afterwards the focus has to be back where Tab has put it. */
+let pressedOn = null;             // element the mouse button went down on
+let redrawTimer = null;
+const redraws = new Set();
+window.addEventListener("pointerdown", e => { pressedOn = e.target; }, true);
+for (const t of ["pointerup", "pointercancel"]) window.addEventListener(t, () => { pressedOn = null; if (redraws.size) planRedraw(0); }, true);
+function planRedraw(ms){ clearTimeout(redrawTimer); redrawTimer = setTimeout(redrawNow, ms); }
+function redrawLater(...fns){
+  fns.forEach(f => redraws.add(f));
+  const a = document.activeElement;
+  planRedraw(pressedOn && !pressedOn.contains(a) ? 1000 : 0);   // while pressed: at the release, 1 s at the latest
+}
+function fieldKey(el){
+  const path = [];
+  for (let e = el; e && e !== document.body; e = e.parentElement)
+    path.push(e.id || ["sid","iid","r","f","rf","e","act","fx"].filter(k => e.dataset[k] !== undefined).map(k => k + "=" + e.dataset[k]).join());
+  return path.join("/") + (el.type === "checkbox" ? el.value : "");
+}
+function redrawNow(){
+  const fns = [...redraws]; redraws.clear();
+  const a = document.activeElement, key = a && a !== document.body ? fieldKey(a) : null, sel = a && a.tagName === "INPUT" && /number|text/.test(a.type);
+  fns.forEach(f => f());
+  if (!key || document.activeElement === a) return;
+  const again = [...document.querySelectorAll("input,select,button")].find(e => fieldKey(e) === key);
+  if (again){ again.focus({ preventScroll:true }); if (sel) again.select(); }
+}
 let genTimer = null;
 function changed(structural){
   store();
-  if (structural){ renderStrips(); renderInputs(); renderCanvas(); renderFx(); }
+  if (structural) redrawLater(renderStrips, renderInputs, renderCanvas, renderFx);
   renderStats();
   clearTimeout(genTimer);
   genTimer = setTimeout(regen, 120);
@@ -1498,7 +1648,7 @@ $("board").onchange = () => {
     if (s.count > b.maxStripLeds){ resizeStrip(s, b.maxStripLeds); fixed.push(`${s.name}: shortened to ${b.maxStripLeds} LEDs`); }
   }
   for (const p of state.inputs){
-    if (!b.inPins.includes(p.pin)){ const n = firstFreePin(b.inPins); fixed.push(`${p.name}: ${p.pin} → ${n}`); p.pin = n; }
+    if (!b.inPins.includes(p.pin) || sameLine(p.pin, p)){ const n = firstFreePin(b.inPins, true); fixed.push(`${p.name}: ${p.pin} → ${n}`); p.pin = n; }
   }
   pruneSel(); changed(true);
   if (fixed.length) setTimeout(() => alert(`Changed for the ${b.name}:\n` + fixed.join("\n")), 10);
