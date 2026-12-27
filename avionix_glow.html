@@ -1202,7 +1202,33 @@ const PATTERN_TYPES = [
   { id:'lattice', name:'Diamond lattice', desc:'Crossing diagonal neon bands with thin accent lines and a repeating diamond medallion — complete with a hollow centre and ring halo, synthwave style.', colorMode:'stops', needsBackground:true,
     params:[ {key:'scaleX', label:'Size — along image', min:0.5, max:8, step:0.1, def:2.5}, {key:'scaleY', label:'Size — across strip', min:0.5, max:8, step:0.1, def:2.5}, {key:'bandWidth', label:'Band width %', min:5, max:40, step:1, def:17}, {key:'medallion', label:'Medallion spacing', min:1, max:6, step:1, def:3}, {key:'texture', label:'Speckle texture %', min:0, max:100, step:5, def:30} ] },
   { id:'chevron-tile', name:'Chevron diamonds', desc:'Repeating diamond/V-shaped colour bands tiling both directions, cycling through your palette, with a small marker square at the centre of every tile.', colorMode:'stops', needsBackground:true,
-    params:[ {key:'scaleX', label:'Size — along image', min:0.5, max:8, step:0.1, def:5}, {key:'scaleY', label:'Size — across strip', min:0.5, max:8, step:0.1, def:5}, {key:'markerSize', label:'Marker size %', min:0, max:30, step:1, def:18}, {key:'seamWidth', label:'Seam width %', min:0, max:10, step:0.5, def:3} ] }
+    params:[ {key:'scaleX', label:'Size — along image', min:0.5, max:8, step:0.1, def:5}, {key:'scaleY', label:'Size — across strip', min:0.5, max:8, step:0.1, def:5}, {key:'markerSize', label:'Marker size %', min:0, max:30, step:1, def:18}, {key:'seamWidth', label:'Seam width %', min:0, max:10, step:0.5, def:3} ] },
+  { id:'aurora', name:'Northern lights', desc:'Three waving curtains of light with fine rays, fading upwards into the dark.', group:'Pictures', colorMode:'stops', needsBackground:true, palette:['#3BFF8C','#1FD6C1','#3B6CFF','#A03BFF'],
+    params:[ {key:'waves', label:'Waves per image', min:1, max:8, step:0.5, def:2}, {key:'height', label:'Curtain height %', min:15, max:90, step:1, def:50}, {key:'rays', label:'Rays %', min:0, max:100, step:1, def:75}, {key:'seed', label:'Random seed', min:1, max:9999, step:1, def:4} ] },
+  { id:'flames', name:'Flames', desc:'Fire rising from the bottom end of the strip. The palette runs from the cool tips to the hot core.', group:'Pictures', colorMode:'stops', needsBackground:true, palette:['#7A0A00','#FF3300','#FF9A00','#FFE27A'],
+    params:[ {key:'tongues', label:'Tongues per image', min:2, max:24, step:1, def:9}, {key:'height', label:'Height %', min:30, max:150, step:5, def:85}, {key:'seed', label:'Random seed', min:1, max:9999, step:1, def:2} ] },
+  { id:'lightning', name:'Lightning', desc:'Jagged bolts with side branches and a white-hot core.', group:'Pictures', colorMode:'stops', needsBackground:true, palette:['#5A7BFF','#B25AFF'],
+    params:[ {key:'zigzags', label:'Zigzags per image', min:1, max:8, step:0.5, def:3}, {key:'bolts', label:'Bolts', min:1, max:3, step:1, def:2}, {key:'glow', label:'Glow %', min:5, max:100, step:1, def:30}, {key:'seed', label:'Random seed', min:1, max:9999, step:1, def:6} ] },
+  { id:'waves', name:'Neon waves', desc:'Glowing lines that swing through each other like strings of light.', group:'Pictures', colorMode:'stops', needsBackground:true, palette:['#FF2E88','#22D3FF','#8A5CFF','#FFB02E'],
+    params:[ {key:'repeat', label:'Waves per image', min:0.5, max:6, step:0.5, def:1.5}, {key:'count', label:'Lines', min:1, max:8, step:1, def:4}, {key:'glow', label:'Glow %', min:5, max:100, step:1, def:25}, {key:'seed', label:'Random seed', min:1, max:9999, step:1, def:8} ] },
+  { id:'dna', name:'DNA spiral', desc:'A turning double helix with coloured rungs between the two strands.', group:'Pictures', colorMode:'stops', needsBackground:true, palette:['#22D3FF','#FF2E88','#FFD23B','#3BFF8C'],
+    params:[ {key:'turns', label:'Turns per image', min:0.5, max:8, step:0.5, def:2}, {key:'rungs', label:'Rungs per turn', min:4, max:20, step:2, def:10}, {key:'thickness', label:'Strand thickness %', min:4, max:25, step:1, def:10} ] },
+  { id:'braid', name:'Braid', desc:'Three glowing cords plaited over and under each other.', group:'Pictures', colorMode:'stops', needsBackground:true, palette:['#FF3B3B','#FFC93B','#3B8CFF'],
+    params:[ {key:'turns', label:'Crossings per image', min:1, max:16, step:0.5, def:4}, {key:'rows', label:'Braids side by side', min:1, max:5, step:1, def:1}, {key:'thickness', label:'Cord thickness %', min:6, max:40, step:1, def:24} ] },
+  { id:'mandala', name:'Mandala', desc:'Large flowers built from rings of petals, one after the other along the image.', group:'Pictures', colorMode:'stops', needsBackground:true, palette:['#FFD23B','#FF2E88','#8A5CFF','#22D3FF','#3BFF8C'],
+    params:[ {key:'count', label:'Flowers per image', min:0.5, max:6, step:0.5, def:1.5}, {key:'petals', label:'Petals', min:3, max:24, step:1, def:8}, {key:'rings', label:'Rings', min:2, max:9, step:1, def:6} ] },
+  { id:'galaxy', name:'Spiral galaxy', desc:'Star-filled spiral arms around a bright core.', group:'Pictures', colorMode:'stops', needsBackground:true, palette:['#FFE9B0','#FF7AC8','#7A5CFF','#2238B8'],
+    params:[ {key:'count', label:'Galaxies per image', min:0.5, max:6, step:0.5, def:1.5}, {key:'arms', label:'Arms', min:1, max:8, step:1, def:2}, {key:'twist', label:'Twist', min:0, max:200, step:5, def:80}, {key:'seed', label:'Random seed', min:1, max:9999, step:1, def:3} ] },
+  { id:'fireworks', name:'Fireworks', desc:'Bursts of sparks in the night sky, each with a bright second-colour tip.', group:'Pictures', colorMode:'stops', needsBackground:true, palette:['#FF3B3B','#FFC93B','#3BFF8C','#3B8CFF','#FF5CF0'],
+    params:[ {key:'cellsX', label:'Bursts along image', min:1, max:16, step:0.5, def:3}, {key:'cellsY', label:'Bursts across strip', min:1, max:6, step:1, def:1}, {key:'rays', label:'Rays', min:6, max:40, step:1, def:16}, {key:'density', label:'How many %', min:10, max:100, step:1, def:80}, {key:'seed', label:'Random seed', min:1, max:9999, step:1, def:5} ] },
+  { id:'nebula', name:'Starry nebula', desc:'Drifting clouds of coloured gas with small and sparkling stars.', group:'Pictures', colorMode:'stops', needsBackground:true, palette:['#2238B8','#8A2BE2','#FF2E88','#FFB86B'],
+    params:[ {key:'scale', label:'Cloud detail', min:0.5, max:10, step:0.5, def:3}, {key:'clouds', label:'Clouds %', min:0, max:100, step:1, def:55}, {key:'stars', label:'Stars %', min:0, max:100, step:1, def:30}, {key:'seed', label:'Random seed', min:1, max:9999, step:1, def:7} ] },
+  { id:'scales', name:'Dragon scales', desc:'Overlapping shimmering scales, like dragon skin or peacock feathers.', group:'Pictures', colorMode:'stops', needsBackground:true, palette:['#0B3D91','#12D6B0','#C8FF4D','#FF8A00'],
+    params:[ {key:'cellsX', label:'Scales along image', min:2, max:40, step:1, def:6}, {key:'cellsY', label:'Scales across strip', min:1, max:16, step:0.5, def:3}, {key:'shift', label:'Colour rings', min:0.5, max:4, step:0.1, def:1}, {key:'seed', label:'Random seed', min:1, max:9999, step:1, def:1} ] },
+  { id:'skyline', name:'City skyline', desc:'Neon-edged houses with lit windows and a second row behind them.', group:'Pictures', colorMode:'stops', needsBackground:true, palette:['#22D3FF','#FFD23B','#FF2E88','#FF9A3B'],
+    params:[ {key:'houses', label:'Houses per image', min:2, max:20, step:1, def:6}, {key:'windows', label:'Windows per floor', min:1, max:8, step:1, def:4}, {key:'lit', label:'Lit windows %', min:0, max:100, step:1, def:55}, {key:'seed', label:'Random seed', min:1, max:9999, step:1, def:3} ] },
+  { id:'figures', name:'Hearts, stars, butterflies', desc:'Shining figures on a grid: hearts, stars, butterflies, snowflakes or flowers.', group:'Pictures', colorMode:'stops', needsBackground:true, palette:['#FF2E63','#FFC93B','#22D3FF','#B25AFF'],
+    params:[ {key:'figure', label:'Figure', type:'select', options:[['0','Hearts'],['1','Stars'],['2','Butterflies'],['3','Snowflakes'],['4','Flowers'],['5','All mixed']], def:'2'}, {key:'cellsX', label:'Figures along image', min:1, max:30, step:0.5, def:3}, {key:'cellsY', label:'Figures across strip', min:1, max:10, step:1, def:1}, {key:'size', label:'Size %', min:30, max:100, step:1, def:90}, {key:'seed', label:'Random seed', min:1, max:9999, step:1, def:2} ] }
 ];
 function patternDef(id){ return PATTERN_TYPES.find(p=>p.id===id); }
 
@@ -1255,9 +1281,405 @@ static int32_t fbm(int32_t x, int32_t y, int32_t octaves){
   return v;
 }
 
+// ---- pictures: shapes that shine out of the dark ----
+// Sine with a fine angle: 65536 is a full turn, the result is -16384..16384.
+static int32_t isin(int32_t a){
+  int32_t i = (a>>8)&255;
+  int32_t s = SIN[i];
+  return s*16 + (((SIN[(i+1)&255]-s)*(a&255))>>4);
+}
+// Direction of a point seen from the origin, 0..65535.
+static int32_t angle(int32_t y, int32_t x){
+  int32_t ax = absi(x);
+  int32_t ay = absi(y);
+  if(ax+ay==0) return 0;
+  int32_t z = ay<ax ? idiv(ay*4096,ax) : idiv(ax*4096,ay);
+  int32_t r = z*2 + ((((z*(4096-z))>>12)*2847)>>12);
+  if(ay>=ax) r = 16384-r;
+  if(x<0) r = 32768-r;
+  if(y<0) r = 65536-r;
+  return r&65535;
+}
+// Light at distance d from something w thick, 0..256.
+static int32_t shine(int32_t d, int32_t w){
+  if(d<=w) return 256;
+  int32_t l = idiv(w*256,d);
+  return (l*l)>>8;
+}
+static int32_t cap(int32_t v, int32_t top){ return v<0 ? 0 : (v>top ? top : v); }
+// Zigzag line through random points, 0..65535.
+static int32_t zigzag(int32_t x, int32_t s){
+  int32_t a = hash(x>>16,s,77);
+  return a + (((hash((x>>16)+1,s,77)-a)*((x&65535)>>2))>>14);
+}
+// Height of glowing line k at place x.
+static int32_t linePath(const Pattern& p, int32_t k, int32_t x){
+  if(p.type==PT_WAVES){
+    int32_t big = 12+(hash(k,1,p.a)&7);       // every line has its own swing, three waves on top of each other
+    int32_t turn = idiv(k*65536,p.c);
+    int32_t sum = isin((x&65535)+turn+(hash(k,2,p.a)>>3))*big + isin((idiv(x,3)&65535)*2+hash(k,3,p.a))*(28-big);
+    return 32768 + (sum>>4) + (isin((idiv(x,5)&65535)*8+hash(k,4,p.a))>>4);
+  }
+  int32_t s = p.a + idiv(k,3)*50;             // every third line is a trunk, the next two its branches
+  int32_t y = 32768 + (((zigzag(x,s)-32768)*20)>>6) + (((zigzag((x&0xFFFFFFF)*3,s+1)-32768)*16)>>6)
+            + (((zigzag((x&0x7FFFFFF)*8,s+2)-32768)*9)>>6) + (((zigzag((x&0x3FFFFFF)*20,s+3)-32768)*4)>>6);
+  int32_t b = k%3;
+  if(b>0){
+    int32_t xb = x+b*32768;
+    int32_t f = (xb&65535)>>4;
+    int32_t up = hash(xb>>16,s,b)&1;
+    y = y + (up==1 ? f : 0-f)*8 + ((((zigzag((x&0x7FFFFFF)*9,s+10+b)-32768)>>4)*f)>>10);
+  }
+  return y;
+}
+// Is the point (x,y) inside figure k? 0: no, 1: yes, 2: yes, in the second colour. The figure reaches 1024 from its centre.
+static int32_t inFigure(int32_t k, int32_t x, int32_t y, int32_t w){
+  int32_t ax = absi(x);
+  if(ax>1100 || absi(y)>1100) return 0;
+  if(k==0){                                   // heart
+    int32_t u = 88-y;
+    if(ax+absi(u)<=848) return 1;
+    return (ax-424)*(ax-424)+(u-424)*(u-424)<=360000 ? 1 : 0;
+  }
+  if(k==2){                                   // butterfly
+    if(ax<30+(w>>1) && absi(y)<560) return 2;
+    if(y<0-420 && y>0-950 && absi(ax-(((0-420-y)*5)>>3))<20+(w>>1)) return 2;
+    int32_t dx = ax-500;
+    int32_t dy = y+330;
+    int32_t u = idiv(dx*839-dy*587,540);
+    int32_t v = idiv(dx*587+dy*839,340);
+    int32_t e = (u*u+v*v)>>10;
+    if(e<1024) return e<230 ? 2 : 1;
+    dx = ax-370;
+    dy = y-440;
+    u = idiv(dx*725+dy*725,430);
+    v = idiv(dy*725-dx*725,280);
+    e = (u*u+v*v)>>10;
+    if(e<1024) return e<200 ? 2 : 1;
+    return 0;
+  }
+  int32_t rho = isqrt(x*x+y*y);
+  int32_t t = angle(y,x);
+  if(k==1){                                   // star
+    t = absi((((t+16384)*5+32768)&65535)-32768);
+    t = idiv(t,5);
+    return rho*(420*(isin(6554-t)>>4)+1024*(isin(t)>>4))<=1024*420*602 ? (rho<260 ? 2 : 1) : 0;
+  }
+  if(k==3){                                   // snowflake
+    t = (t+16384+5461)%10923-5461;
+    int32_t a = (rho*isin(t+16384))>>14;
+    int32_t b = absi(rho*isin(t))>>14;
+    if(rho<150) return 2;
+    if(b<34+(w>>1) && a<1000) return 1;
+    if(b<330 && a>330 && absi((((a-330)*7)>>2)-b)<62+w) return 1;
+    if(b<230 && a>640 && absi((((a-640)*7)>>2)-b)<62+w) return 1;
+    return 0;
+  }
+  if(rho<240) return 2;                       // flower
+  return rho<430+((absi(isin(t*3))*580)>>14) ? 1 : 0;
+}
+
+static void renderScene(const Pattern& p, int32_t col, int32_t cols, int32_t n, uint8_t* out){
+  int32_t type = p.type;
+  int32_t ns = p.stops;
+  int32_t kx = idiv(p.sx*256, cols);
+  int32_t ky = idiv(p.sy*256, n);
+  int32_t U = wmul(col,kx) & 0x3FFFFFFF;
+  int32_t V = ky>>1;
+  int32_t o = 0;
+  int32_t cx = U>>16;
+  int32_t fx = (U>>6)&1023;
+  int32_t px = ky>>6;                         // height of one LED, 1024 = a cell
+  int32_t lines = 0;
+  int32_t lo[12];
+  int32_t hi[12];
+  int32_t li[12];
+  int32_t co[12];
+
+  // What is the same for the whole column
+  if(type==PT_WAVES || type==PT_LIGHTNING){
+    lines = p.c;
+    for(int32_t k=0; k<lines; k++){
+      int32_t y0 = linePath(p,k,U);
+      int32_t y1 = linePath(p,k,U+kx);
+      lo[k] = y0<y1 ? y0 : y1;
+      hi[k] = y0<y1 ? y1 : y0;
+      li[k] = 256;
+      co[k] = (k%ns)*3;
+      if(type==PT_LIGHTNING){
+        co[k] = (idiv(k,3)%ns)*3;
+        int32_t b = k%3;
+        if(b>0){
+          int32_t xb = U+b*32768;
+          li[k] = hash(xb>>16,p.a+k,5)<45000 ? 200-((xb&65535)>>9)-((xb&65535)>>10) : 0;
+          if((xb&65535)+kx>65535) li[k] = 0;
+        }
+      }
+    }
+  }
+  if(type==PT_BRAID){
+    lines = p.c==1 ? 2 : 3;
+    for(int32_t k=0; k<lines; k++){
+      int32_t t = (U&65535)+idiv(k*65536,lines);
+      int32_t amp = p.sy>256 ? 17000 : 27000;
+      lo[k] = 32768 + ((isin(t)*(amp>>4))>>10);
+      hi[k] = p.a + (absi(isin(t+(kx&65535))-isin(t))>>1);   // steep parts are drawn thicker
+      li[k] = p.c==1 ? isin(t+16384) : isin(t*2+8192);
+      co[k] = (k%ns)*3;
+    }
+  }
+  if(type==PT_AURORA){
+    lines = 3;
+    for(int32_t k=0; k<3; k++){
+      int32_t x = (U + k*4456789)&0x1FFFFFFF;
+      lo[k] = 31000 + k*11000 + (noise(x,p.a*65536)-2048)*8 + (noise(x*3,p.a*65536+9999999)-2048)*2;
+      int32_t ray = noise((x&0x3FFFFFF)*16,p.a*65536+k*7777777);
+      li[k] = 256-((p.b*(4095-ray))>>12);
+      li[k] = (li[k]*(110+(noise(x*2,p.a*65536+5555555)>>4)))>>8;
+      hi[k] = p.c + ((ray*p.c)>>13);
+    }
+  }
+
+  for(int32_t i=0; i<n; i++){
+    int32_t r = p.bgR;
+    int32_t g = p.bgG;
+    int32_t b = p.bgB;
+    int32_t c = -1;                           // palette colour ...
+    int32_t s = -1;                           // ... or place on the ramp
+    int32_t l = 256;                          // its light
+    int32_t white = 0;                        // added white
+    int32_t cy = V>>16;
+    int32_t fy = (V>>6)&1023;
+    switch(type){
+      case PT_WAVES: case PT_LIGHTNING:
+        for(int32_t k=0; k<lines; k++){
+          if(li[k]>0){
+            int32_t d = V<lo[k] ? lo[k]-V : (V>hi[k] ? V-hi[k] : 0);
+            d = d<ky ? d>>1 : d-(ky>>1);
+            int32_t m = (shine(d,p.b)*li[k])>>8;
+            if(m>5){
+              int32_t q = co[k];
+              r = r + ((p.stop[q]*m)>>8);
+              g = g + ((p.stop[q+1]*m)>>8);
+              b = b + ((p.stop[q+2]*m)>>8);
+              if(d*3<=p.b) white = white + (type==PT_WAVES ? 70 : li[k]>>1);
+            }
+          }
+        }
+        break;
+      case PT_BRAID: {
+        int32_t y = V&65535;
+        int32_t best = -99999;
+        for(int32_t k=0; k<lines; k++){
+          int32_t d = absi(y-lo[k]);
+          if(d<hi[k] && li[k]>best){
+            best = li[k];
+            c = co[k];
+            d = idiv(d*256,hi[k]);
+            l = 256-((d*d)>>8);
+            l = ((l+20)*(200+(li[k]>>8)))>>8;
+            white = d<60 && li[k]>0 ? 60-d : 0;
+          }
+        }
+        if(c<0 && p.c==1 && ((U&65535)*p.b&65535)<20000){      // rungs of the DNA ladder
+          int32_t top = lo[0]<lo[1] ? lo[0] : lo[1];
+          int32_t bot = lo[0]<lo[1] ? lo[1] : lo[0];
+          if(y>top && y<bot){
+            int32_t q = hash(cx*64+(((U&65535)*p.b)>>16),3,9);
+            c = ((q+(y>32768 ? 1 : 0))%ns)*3;
+            l = 150;
+          }
+        }
+        break;
+      }
+      case PT_AURORA:
+        for(int32_t k=0; k<3; k++){
+          int32_t d = lo[k]-V;
+          int32_t m = d<0 ? 256+(d>>3) : 256-idiv(d*256,hi[k]);
+          if(m>0){
+            if(d>=0) m = (m*m)>>8;
+            m = (m*li[k])>>8;
+            int32_t q = d<0 ? 0 : cap(idiv(d*255,hi[k]),255)*3;
+            r = r + ((p.ramp[q]*m)>>8);
+            g = g + ((p.ramp[q+1]*m)>>8);
+            b = b + ((p.ramp[q+2]*m)>>8);
+          }
+        }
+        break;
+      case PT_FLAMES: {
+        int32_t q = 65535-idiv(V*256,p.sy);   // height above the foot of the fire
+        int32_t sway = ((noise((U>>1)+p.a*77777,V+9999999)-2048)*(q>>8))>>4;   // the tips lean to and fro
+        int32_t x = (U+sway+p.a*65536)&0x3FFFFFFF;
+        int32_t tip = noise(x,p.a*65536);     // one tongue next to the other
+        int32_t v = fbm(x*2, V+p.a*131072, 2);
+        int32_t heat = tip+(v>>1)+(v>>2)+500-((((q>>4)*((q>>9)+64))>>7)*p.b>>8);
+        if(heat>0){ s = cap(heat>>4,255); l = cap(heat>>1,256); }
+        break;
+      }
+      case PT_NEBULA: {
+        int32_t v = fbm(U+p.a*65536, V+p.a*65536, 4)-1500;
+        if(v>0){ l = cap((v*p.b)>>10,256); s = noise((U>>1)+p.a*99999,(V>>1)+7777777)>>4; }
+        int32_t h = hash(col,i,p.a+5);
+        if(h<p.c) white = 60+(h*7&127);
+        int32_t q = hash(cx,cy,p.a+6);        // a few big stars with rays
+        if(q<p.c*24){
+          int32_t dx = absi(fx-300-(q&255));
+          int32_t dy = absi(fy-300-((q>>4)&255));
+          if(dx<(kx>>6)+8 || dy<px+4) white = white + cap(256-((dx+dy)*2),256);
+        }
+        break;
+      }
+      case PT_SCALES: {
+        int32_t y = V>>6;                     // rows of scales every half cell, upper rows on top
+        int32_t row = ((y+1024-620)>>9)-1;
+        for(int32_t k=0; k<4 && s<0; k++){
+          int32_t half = ((row+k)&1)*512;
+          int32_t dx = ((fx+half)&1023)-512;
+          int32_t dy = y-(row+k)*512;
+          int32_t d = dx*dx+dy*dy;
+          if(d<384400){
+            d = isqrt(d);
+            int32_t h = hash((U+half*64)>>16,row+k,p.b);
+            s = idiv(d*255,620);
+            s = (s*p.a+(h>>9)-64)>>8;
+            s = s&511;
+            if(s>255) s = 511-s;
+            l = d>566 ? 24 : 110+((d*d)>>12)+(cap(dy+300,600)>>3);
+            if(l>256) l = 256;
+          }
+        }
+        break;
+      }
+      case PT_MANDALA: {
+        int32_t dx = fx*2-1024;
+        int32_t dy = fy*2-1024;
+        int32_t rho = isqrt(dx*dx+dy*dy);
+        int32_t t = angle(dy,dx);
+        for(int32_t k=0; k<p.b && c<0; k++){
+          int32_t edge = idiv(1010*(k+1),p.b);
+          int32_t w = absi(isin(((t*p.a)>>1)+(k&1)*16384));
+          if(((k>>1)&1)==1) w = 16384-((16384-w)*(16384-w)>>14);
+          edge = ((edge*5)>>3)+((((edge*3)>>3)*w)>>14);
+          if(rho<edge){
+            c = (k%ns)*3;
+            l = 70+idiv(rho*186,edge);
+            if(edge-rho<px+12) white = 90;
+          }
+        }
+        break;
+      }
+      case PT_GALAXY: {
+        int32_t dx = fx*2-1024;
+        int32_t dy = fy*2-1024;
+        int32_t rho = isqrt(dx*dx+dy*dy);
+        int32_t h = hash(col,i,p.c);
+        if(rho<1024){
+          int32_t w = (isin(((angle(dy,dx)*p.a)&65535)+isqrt(rho<<10)*p.b)+16384)>>7;
+          l = (w*w)>>8;
+          l = ((l*(1024-rho))>>10)+(l>>2)*(rho<900 ? 1 : 0);
+          l = cap((l*(150+(h>>9)))>>7,256);
+          s = rho>>2;
+          white = shine(rho,70);
+          if(h<l*12) white = white+130;
+        }
+        else if(h<500) white = 120;
+        break;
+      }
+      case PT_FIREWORKS:
+        for(int32_t k=0; k<2 && c<0; k++){
+          int32_t u = U+k*32768;
+          int32_t v = V+k*32768;
+          int32_t q = hash(u>>16,v>>16,p.a+k*7);
+          if(q<p.c){
+            int32_t size = 360+(q&127);
+            int32_t dx = ((u>>6)&1023)-size-hash(u>>16,v>>16,p.a+30)%(1024-size*2);
+            int32_t dy = ((v>>6)&1023)-size-hash(u>>16,v>>16,p.a+31)%(1024-size*2);
+            int32_t rho = isqrt(dx*dx+dy*dy);
+            if(rho<size){
+              int32_t t = (angle(dy,dx)+q)&65535;
+              t = t*p.b;
+              int32_t reach = (size*(190+(hash(t>>16,q,8)>>10)))>>8;
+              int32_t off = idiv((absi((t&65535)-32768)>>4)*rho,p.b*652);
+              int32_t w = 7+(px>>1);
+              q = q>>7;
+              if(rho<reach && off<w+5){
+                l = idiv(rho*176,reach)+80;
+                c = (q%ns)*3;
+                if(rho*8>reach*7) { c = ((q+1)%ns)*3; white = 110; l = 256; }
+                else if(off>=w) c = -1;
+              }
+              if(rho<40+(px>>1)){ c = (q%ns)*3; l = 256; white = 150; }
+            }
+          }
+        }
+        break;
+      case PT_SKYLINE: {
+        int32_t q = 65535-V;                  // height above the ground
+        for(int32_t k=0; k<2 && c<0; k++){    // the front row, then the one behind it
+          int32_t u = k==0 ? U : U+(U>>2)+40000;
+          int32_t id = u>>16;
+          int32_t f = (u>>6)&1023;
+          int32_t h = hash(id,k,p.a);
+          int32_t left = k==0 ? (h&127)+20 : h&63;
+          int32_t right = 1004-((h>>7)&127);
+          int32_t top = k==0 ? 9000+((h*5)>>3) : 26000+((h*9)>>4);
+          int32_t col1 = ((id+k)%ns)*3;
+          int32_t mid = (left+right)>>1;
+          int32_t w = (kx>>6)+6;
+          if((h&3)==0 && q>=top && q<top+7000 && absi(f-mid)<w){ c = col1; l = k==0 ? 256 : 90; }
+          if(q<top && f>=left && f<right){
+            c = col1;
+            l = k==0 ? 22 : 12;
+            if(q>top-ky-500 || f<left+w || f>=right-w) l = k==0 ? 256 : 70;
+            else if(k==0){
+              int32_t wx = idiv((f-left)*p.c,right-left);
+              int32_t ix = (f-left)*p.c-wx*(right-left);
+              int32_t wy = (top-q)>>12;
+              int32_t z = hash(id*16+wx,wy,p.a+9);
+              if(z<p.b && ix*4>right-left && ((top-q)&4095)>1300){ c = ((z&7)%ns)*3; l = 230; }
+            }
+          }
+        }
+        break;
+      }
+      case PT_FIGURES: {
+        int32_t h = hash(cx,cy,p.c);
+        int32_t k = p.a<5 ? p.a : (h>>3)%5;
+        int32_t dx = idiv((fx-512)*1024,p.b);
+        int32_t dy = idiv((fy-512)*1024,p.b);
+        int32_t q = inFigure(k,dx,dy,idiv(px*1024,p.b));
+        if(q>0){
+          c = ((h+q-1)%ns)*3;
+          l = cap(120+((absi(dx)+absi(dy))>>3),256);
+          if(q==2) l = 256;
+        }
+        break;
+      }
+    }
+    if(s>=0){
+      s = s*3;
+      r = r+(((p.ramp[s]-r)*l)>>8);
+      g = g+(((p.ramp[s+1]-g)*l)>>8);
+      b = b+(((p.ramp[s+2]-b)*l)>>8);
+    }
+    else if(c>=0){
+      r = (p.stop[c]*l)>>8;
+      g = (p.stop[c+1]*l)>>8;
+      b = (p.stop[c+2]*l)>>8;
+    }
+    if(white>0){ r = r+white; g = g+white; b = b+white; }
+    out[o] = cap(r,255);
+    out[o+1] = cap(g,255);
+    out[o+2] = cap(b,255);
+    o = o+3;
+    V = V+ky;
+  }
+}
+
 // One column: n LEDs, three bytes (r,g,b) each, into out.
 static void renderPattern(const Pattern& p, int32_t col, int32_t cols, int32_t n, int32_t tMs, uint8_t* out){
   int32_t type = p.type;
+  if(type>=PT_AURORA){ renderScene(p, col, cols, n, out); return; }
   int32_t ns = p.stops;
   int32_t kx = idiv(p.sx*256, cols);
   int32_t ky = idiv(p.sy*256, n);
@@ -1477,7 +1899,10 @@ static void renderPattern(const Pattern& p, int32_t col, int32_t cols, int32_t n
    statement, no casts, divisions through idiv(), and products that can exceed
    32 bits through wmul(). */
 const PT = { PT_RAINBOW:0, PT_GRADIENT:1, PT_PLASMA:2, PT_STRIPES:3, PT_CHECKER:4, PT_SPARKLE:5, PT_LINES:6, PT_SQUARES:7,
-             PT_TRIANGLES:8, PT_TRUCHET:9, PT_MEMPHIS:10, PT_CHEVRON:11, PT_FLUID:12, PT_VORONOI:13, PT_LATTICE:14 };
+             PT_TRIANGLES:8, PT_TRUCHET:9, PT_MEMPHIS:10, PT_CHEVRON:11, PT_FLUID:12, PT_VORONOI:13, PT_LATTICE:14,
+             // from here on: renderScene()
+             PT_AURORA:15, PT_FLAMES:16, PT_LIGHTNING:17, PT_WAVES:18, PT_BRAID:19, PT_MANDALA:20, PT_GALAXY:21, PT_FIREWORKS:22,
+             PT_NEBULA:23, PT_SCALES:24, PT_SKYLINE:25, PT_FIGURES:26 };
 const SIN_TABLE = Array.from({length:256}, (_,i)=> Math.round(Math.sin(i*Math.PI/128)*1024));
 const renderPattern = (()=>{
   const js = PATTERN_ENGINE_C
@@ -1531,6 +1956,19 @@ function patternRecipe(pd){
     case 'fluid': r.type=PT.PT_FLUID; size(P.scale*10,P.scale*10); r.a=I(P.detail); r.b=I(P.contrast*10.24); r.c=I(P.cycleSeconds*1000); if(n<2) r.stop=[...r.stop,...r.stop]; break;
     case 'lattice': r.type=PT.PT_LATTICE; size(2.5/P.scaleX,2.5/P.scaleY); r.a=I(P.bandWidth*40.96); r.b=Math.max(1,I(P.medallion)); r.c=I(P.texture*39.32); break;
     case 'chevron-tile': r.type=PT.PT_CHEVRON; size(10/P.scaleX,10/P.scaleY); r.a=I(P.markerSize*5.12); r.b=I(P.seamWidth*5.12); break;
+    case 'aurora': r.type=PT.PT_AURORA; size(P.waves,1); r.a=I(P.seed); r.b=I(P.rays*2.4); r.c=I(P.height*655.36); r.ramp=stopRamp(); break;
+    case 'flames': r.type=PT.PT_FLAMES; size(P.tongues,3); r.a=I(P.seed); r.b=I(256*100*1.35/P.height); r.ramp=stopRamp(); break;
+    case 'lightning': r.type=PT.PT_LIGHTNING; size(P.zigzags,1); r.a=I(P.seed)*200; r.b=I(P.glow*50+200); r.c=I(P.bolts)*3; break;
+    case 'waves': r.type=PT.PT_WAVES; size(P.repeat,1); r.a=I(P.seed); r.b=I(P.glow*50+200); r.c=I(P.count); break;
+    case 'dna': r.type=PT.PT_BRAID; size(P.turns,1); r.a=I(P.thickness*327.68); r.b=I(P.rungs); r.c=1; break;
+    case 'braid': r.type=PT.PT_BRAID; size(P.turns/3,I(P.rows)); r.a=I(P.thickness*327.68); r.c=0; break;
+    case 'mandala': r.type=PT.PT_MANDALA; size(P.count,1); r.a=I(P.petals); r.b=I(P.rings); break;
+    case 'galaxy': r.type=PT.PT_GALAXY; size(P.count,1); r.a=I(P.arms); r.b=I(P.twist); r.c=I(P.seed); r.ramp=stopRamp(); break;
+    case 'fireworks': r.type=PT.PT_FIREWORKS; size(P.cellsX,P.cellsY); r.a=I(P.seed)*40; r.b=I(P.rays); r.c=I(P.density*655.36); break;
+    case 'nebula': r.type=PT.PT_NEBULA; size(P.scale*1.5,P.scale); r.a=I(P.seed); r.b=I(P.clouds*7); r.c=I(P.stars*20); r.ramp=stopRamp(); break;
+    case 'scales': r.type=PT.PT_SCALES; size(P.cellsX,P.cellsY); r.a=I(P.shift*256); r.b=I(P.seed); r.ramp=stopRamp(); break;
+    case 'skyline': r.type=PT.PT_SKYLINE; size(P.houses,1); r.a=I(P.seed)*20; r.b=I(P.lit*655.36); r.c=I(P.windows); break;
+    case 'figures': r.type=PT.PT_FIGURES; size(P.cellsX,P.cellsY); r.a=I(P.figure); r.b=I(P.size*5.12); r.c=I(P.seed); break;
   }
   [r.bgR,r.bgG,r.bgB] = r.bg;
   return r;
@@ -1554,6 +1992,14 @@ const patternDraft = {
   background: '#000000',
   params: {}
 };
+// A pattern may come with colours that suit it. They are used until the user picks a colour.
+const DEFAULT_STOPS = patternDraft.stops.slice();
+let offeredStops = DEFAULT_STOPS.join();
+function offerPalette(force){
+  if(!force && patternDraft.stops.join()!==offeredStops) return;
+  patternDraft.stops = (patternDef(patternDraft.type).palette || DEFAULT_STOPS).slice();
+  offeredStops = patternDraft.stops.join();
+}
 function ensureDraftParams(){
   patternDef(patternDraft.type).params.forEach(p=>{ if(!(p.key in patternDraft.params)) patternDraft.params[p.key] = p.def; });
 }
@@ -1605,7 +2051,7 @@ function syncHueSwatches(){
 }
 function renderPatternBuilder(){
   const sel = document.getElementById('pat-type');
-  if(!sel.options.length) sel.innerHTML = PATTERN_TYPES.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+  if(!sel.options.length) sel.innerHTML = ['Pictures','Shapes and colours'].map(g=> `<optgroup label="${g}">${PATTERN_TYPES.filter(p=>(p.group||'Shapes and colours')===g).map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}</optgroup>`).join('');
   sel.value = patternDraft.type;
   const def = patternDef(patternDraft.type);
   document.getElementById('pat-desc').textContent = def.desc;
@@ -1653,9 +2099,12 @@ function renderPatternBuilder(){
     document.getElementById('pat-duoA').addEventListener('input', e=>{ patternDraft.stops[0]=e.target.value; renderPatThumb(); });
     document.getElementById('pat-duoB').addEventListener('input', e=>{ patternDraft.stops[1]=e.target.value; renderPatThumb(); });
   } else {
-    colorWrap.innerHTML = `<div class="field" style="grid-column:1/-1;"><label class="field-label">Palette (2–6 colours)</label><div class="stopedit" id="pat-stopedit"></div></div>
+    colorWrap.innerHTML = `<div class="field" style="grid-column:1/-1;"><label class="field-label">Palette (2–6 colours)</label><div class="stopedit" id="pat-stopedit"></div>
+        ${def.palette ? `<button class="btn" type="button" id="pat-suggested" style="margin-top:8px;">Use the suggested colours</button>` : ''}</div>
       ${def.needsBackground ? `<div class="field"><label class="field-label">Background colour</label><input type="color" value="${patternDraft.background}" id="pat-bg2" style="width:44px;height:34px;padding:0;border:1px solid var(--line);cursor:pointer;"></div>` : ''}`;
     renderStopEditor();
+    const sug = document.getElementById('pat-suggested');
+    if(sug) sug.addEventListener('click', ()=>{ offerPalette(true); renderPatternBuilder(); });
     const bg2 = document.getElementById('pat-bg2');
     if(bg2) bg2.addEventListener('input', e=>{ patternDraft.background=e.target.value; renderPatThumb(); });
   }
@@ -1725,7 +2174,7 @@ function patThumbAnimTick(ts){
   requestAnimationFrame(patThumbAnimTick);
 }
 requestAnimationFrame(patThumbAnimTick);
-document.getElementById('pat-type').addEventListener('change', e=>{ patternDraft.type=e.target.value; patternDraft.params={}; renderPatternBuilder(); });
+document.getElementById('pat-type').addEventListener('change', e=>{ patternDraft.type=e.target.value; patternDraft.params={}; offerPalette(); renderPatternBuilder(); });
 document.getElementById('pat-name').addEventListener('input', e=> patternDraft.name = e.target.value);
 document.getElementById('addPatternBtn').addEventListener('click', ()=>{
   const rec = { id: nextImageId++, name: patternDraft.name || patternDef(patternDraft.type).name, type:'pattern',
