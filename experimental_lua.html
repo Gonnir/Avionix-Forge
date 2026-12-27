@@ -71,7 +71,8 @@ header{min-height:58px;border-bottom:1px solid var(--border);background:rgba(19,
 .palette-footer{padding:10px;border-top:1px solid var(--border)}
 
 .editor{background:var(--bg-2);position:relative;overflow:hidden;display:flex;flex-direction:column}
-.editor-toolbar{min-height:42px;border-bottom:1px solid var(--border);background:rgba(19,24,32,.6);display:flex;flex-wrap:wrap;align-items:center;padding:8px 16px;gap:8px 12px}
+#undoBtn:disabled,#redoBtn:disabled{opacity:.35;cursor:default}
+.editor-toolbar{min-height:42px;border-bottom:1px solid var(--border);background:rgba(19,24,32,.6);display:flex;flex-wrap:wrap;align-items:center;padding:8px 16px;gap:8px 5px}
 .editor-viewport{flex:1;overflow:auto;padding:40px;display:flex;position:relative;background-image:linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);background-size:24px 24px;cursor:grab}
 .editor-viewport.panning{cursor:grabbing}
 #screen{position:relative;background:#040810;border:1px solid var(--border-bright);box-shadow:0 0 0 8px #1a212c,0 0 0 9px #2a3340,0 25px 70px rgba(0,0,0,.7);flex-shrink:0;transform-origin:center center;margin:auto}
@@ -302,6 +303,8 @@ header{min-height:58px;border-bottom:1px solid var(--border);background:rgba(19,
       <button class="btn btn-ghost btn-icon" id="overhangToggle" title="Show/hide instrument parts that hang off the edge of the screen"><i class="fa fa-eye"></i></button>
       <button class="btn btn-ghost btn-icon" id="selectionBoxToggle" title="Show/hide the selection outline and name label on the selected instrument"><i class="fa fa-vector-square"></i></button>
       <div class="spacer"></div>
+      <button class="btn btn-ghost btn-icon" id="undoBtn" title="Undo (Ctrl+Z)" disabled><i class="fa fa-rotate-left"></i></button>
+      <button class="btn btn-ghost btn-icon" id="redoBtn" title="Redo (Ctrl+Y)" disabled><i class="fa fa-rotate-right"></i></button>
       <span style="font-size:11px;color:var(--muted);cursor:pointer;user-select:none" id="instrumentCount" title="Click to select instrument">0 instruments</span>
       <button class="btn btn-ghost" id="clearBtn"><i class="fa fa-trash"></i> Clear</button>
     </div>
@@ -6953,6 +6956,7 @@ const INDICATOR_OPS=['<','>','<=','>=','==','!='];
 // LUA CODE GENERATION (EdgeTX / ELRS telemetry widget)
 // ============================================================
 function generateCode(){
+  designHistory.later();   // whatever changes the code may be a step to undo
   document.getElementById('codeContent').innerHTML=highlightCode(buildLuaCode());
 }
 
@@ -7953,4 +7957,109 @@ window.addEventListener('load',init);
 })();
 </script>
 
+<script>
+// ============================================================
+// UNDO / REDO
+// ============================================================
+// The history keeps snapshots of the design (everything a saved project
+// holds). After every click, drag or input the design is compared with the
+// last snapshot, so a change needs no code of its own to become undoable.
+const designHistory=(function(){
+  const LIMIT=100;               // steps kept
+  const undoStack=[], redoStack=[];
+  const images=new Map(), imageList=[];  // background pictures are kept once, not in every snapshot
+  let current=null, timer=null;
+
+  function snapshot(){
+    return JSON.stringify({
+      screenW:state.screenW, screenH:state.screenH,
+      panelId:state.panelId, screenBgColor:state.screenBgColor,
+      customTemplates:state.customTemplates,
+      instruments:state.instruments.map(i=>({id:i.id,type:i.type,x:i.x,y:i.y,w:i.w,h:i.h,config:i.config}))
+    },(key,v)=>{
+      if(typeof v!=='string'||v.length<2000) return v;
+      if(!images.has(v)){ images.set(v,imageList.length); imageList.push(v); }
+      return {__image:images.get(v)};
+    });
+  }
+  const read=s=>JSON.parse(s,(key,v)=>v&&typeof v==='object'&&v.__image!==undefined?imageList[v.__image]:v);
+
+  // A drag or an open dialog is one step: wait until it is finished.
+  const busy=()=>!!dragState||!!document.querySelector('.modal-backdrop.open,.modal-overlay.active');
+
+  function updateButtons(){
+    document.getElementById('undoBtn').disabled=!undoStack.length;
+    document.getElementById('redoBtn').disabled=!redoStack.length;
+  }
+  // Records the change made since the last step, if there is one.
+  function commit(){
+    clearTimeout(timer); timer=null;
+    if(current===null||busy()) return;
+    const now=snapshot();
+    if(now===current) return;
+    undoStack.push(current);
+    if(undoStack.length>LIMIT) undoStack.shift();
+    redoStack.length=0;
+    current=now;
+    updateButtons();
+  }
+  // Typing, sliders and held arrow keys: one step once they come to rest.
+  function later(){
+    if(current===null) return;
+    clearTimeout(timer);
+    timer=setTimeout(commit,500);
+  }
+
+  function restore(text){
+    const before=new Map(read(current).instruments.map(i=>[i.id,JSON.stringify(i)]));
+    const d=read(text);
+    let select=selectedInstruments().map(i=>i.id);
+    const changed=d.instruments.filter(i=>before.get(i.id)!==JSON.stringify(i)).map(i=>i.id);
+    if(changed.length&&changed.length<d.instruments.length) select=changed; // show what came back
+    state.instruments.forEach(i=>i.element&&i.element.remove());
+    state.instruments=[]; state.selectedId=null; clearMultiSelect();
+    state.screenW=d.screenW; state.screenH=d.screenH;
+    state.panelId=d.panelId; state.screenBgColor=d.screenBgColor;
+    state.customTemplates=d.customTemplates;
+    applyResolution();
+    const nextId=state.nextId;
+    d.instruments.forEach(i=>{ state.nextId=i.id; addInstrument(i.type,i.x,i.y,i.w,i.h,i.config); });
+    state.nextId=nextId;
+    renderPalette(); refreshAllInstruments(); updateInstrumentCount();
+    selectMany(select.filter(id=>d.instruments.some(i=>i.id===id)));
+    generateCode();
+    current=snapshot();
+    clearTimeout(timer); timer=null;
+    updateButtons();
+  }
+  function step(from,to){
+    if(busy()) return;
+    commit();                    // a change still waiting is the one to undo
+    if(!from.length) return;
+    to.push(current);
+    restore(from.pop());
+  }
+  const undo=()=>step(undoStack,redoStack), redo=()=>step(redoStack,undoStack);
+
+  window.addEventListener('load',()=>{   // after init()
+    current=snapshot();
+    document.getElementById('undoBtn').addEventListener('click',undo);
+    document.getElementById('redoBtn').addEventListener('click',redo);
+    updateButtons();
+  });
+  document.addEventListener('pointerdown',()=>{ if(timer) commit(); },true);
+  for(const type of ['pointerup','click','change']) document.addEventListener(type,()=>setTimeout(commit,0));
+  document.addEventListener('input',later);
+  document.addEventListener('keydown',e=>{
+    if(!(e.ctrlKey||e.metaKey)||e.altKey) return;
+    const k=e.key.toLowerCase();
+    const back=k==='z'&&!e.shiftKey, forward=k==='y'||(k==='z'&&e.shiftKey);
+    if(!back&&!forward) return;
+    if(busy()||e.target.id==='paletteSearch') return;   // the field's own undo
+    e.preventDefault();
+    if(back) undo(); else redo();
+  });
+  return {later};
+})();
+</script>
 </html>
