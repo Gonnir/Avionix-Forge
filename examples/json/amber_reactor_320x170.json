@@ -1,0 +1,451 @@
+{
+ "screenW": 320,
+ "screenH": 170,
+ "orientation": 90,
+ "panelId": "170x320",
+ "screenBgColor": "#0a0502",
+ "hw": {
+  "board": "rp2040",
+  "speed": "133",
+  "uart": "Serial1",
+  "baud": "57600",
+  "debugSerial": "Serial",
+  "rx": "1",
+  "tx": "0",
+  "cs": "5",
+  "dc": "4",
+  "rst": "6",
+  "sck": "2",
+  "mosi": "3",
+  "bl": "7",
+  "spiMhz": "62.5",
+  "rgbLed": "on",
+  "rgbLedPin": "16",
+  "demoMode": "on",
+  "colorDepth": "16",
+  "useFramebuffer": "auto",
+  "sda": "4",
+  "scl": "5",
+  "i2cAddr": "0x3C"
+ },
+ "instruments": [
+  {
+   "type": "shape-line",
+   "x": 0,
+   "y": 116,
+   "w": 320,
+   "h": 1,
+   "config": {
+    "lineColor": "#1a0c04",
+    "lineWidth": 1,
+    "x1Pct": 0,
+    "y1Pct": 0,
+    "x2Pct": 100,
+    "y2Pct": 0
+   }
+  },
+  {
+   "type": "shape-line",
+   "x": 0,
+   "y": 130,
+   "w": 320,
+   "h": 1,
+   "config": {
+    "lineColor": "#1a0c04",
+    "lineWidth": 1,
+    "x1Pct": 0,
+    "y1Pct": 0,
+    "x2Pct": 100,
+    "y2Pct": 0
+   }
+  },
+  {
+   "type": "shape-line",
+   "x": 0,
+   "y": 148,
+   "w": 320,
+   "h": 1,
+   "config": {
+    "lineColor": "#1a0c04",
+    "lineWidth": 1,
+    "x1Pct": 0,
+    "y1Pct": 0,
+    "x2Pct": 100,
+    "y2Pct": 0
+   }
+  },
+  {
+   "type": "shape-line",
+   "x": 0,
+   "y": 166,
+   "w": 320,
+   "h": 1,
+   "config": {
+    "lineColor": "#1a0c04",
+    "lineWidth": 1,
+    "x1Pct": 0,
+    "y1Pct": 0,
+    "x2Pct": 100,
+    "y2Pct": 0
+   }
+  },
+  {
+   "type": "shape-line",
+   "x": 0,
+   "y": 100,
+   "w": 132,
+   "h": 70,
+   "config": {
+    "lineColor": "#1a0c04",
+    "lineWidth": 1,
+    "x1Pct": 100,
+    "y1Pct": 0,
+    "x2Pct": 0,
+    "y2Pct": 100
+   }
+  },
+  {
+   "type": "shape-line",
+   "x": 40,
+   "y": 100,
+   "w": 99,
+   "h": 70,
+   "config": {
+    "lineColor": "#1a0c04",
+    "lineWidth": 1,
+    "x1Pct": 100,
+    "y1Pct": 0,
+    "x2Pct": 0,
+    "y2Pct": 100
+   }
+  },
+  {
+   "type": "shape-line",
+   "x": 80,
+   "y": 100,
+   "w": 66,
+   "h": 70,
+   "config": {
+    "lineColor": "#1a0c04",
+    "lineWidth": 1,
+    "x1Pct": 100,
+    "y1Pct": 0,
+    "x2Pct": 0,
+    "y2Pct": 100
+   }
+  },
+  {
+   "type": "shape-line",
+   "x": 120,
+   "y": 100,
+   "w": 33,
+   "h": 70,
+   "config": {
+    "lineColor": "#1a0c04",
+    "lineWidth": 1,
+    "x1Pct": 100,
+    "y1Pct": 0,
+    "x2Pct": 0,
+    "y2Pct": 100
+   }
+  },
+  {
+   "type": "shape-line",
+   "x": 160,
+   "y": 100,
+   "w": 1,
+   "h": 70,
+   "config": {
+    "lineColor": "#1a0c04",
+    "lineWidth": 1,
+    "x1Pct": 0,
+    "y1Pct": 0,
+    "x2Pct": 0,
+    "y2Pct": 100
+   }
+  },
+  {
+   "type": "shape-line",
+   "x": 167,
+   "y": 100,
+   "w": 34,
+   "h": 70,
+   "config": {
+    "lineColor": "#1a0c04",
+    "lineWidth": 1,
+    "x1Pct": 0,
+    "y1Pct": 0,
+    "x2Pct": 100,
+    "y2Pct": 100
+   }
+  },
+  {
+   "type": "shape-line",
+   "x": 174,
+   "y": 100,
+   "w": 67,
+   "h": 70,
+   "config": {
+    "lineColor": "#1a0c04",
+    "lineWidth": 1,
+    "x1Pct": 0,
+    "y1Pct": 0,
+    "x2Pct": 100,
+    "y2Pct": 100
+   }
+  },
+  {
+   "type": "shape-line",
+   "x": 181,
+   "y": 100,
+   "w": 100,
+   "h": 70,
+   "config": {
+    "lineColor": "#1a0c04",
+    "lineWidth": 1,
+    "x1Pct": 0,
+    "y1Pct": 0,
+    "x2Pct": 100,
+    "y2Pct": 100
+   }
+  },
+  {
+   "type": "hud-frame",
+   "x": 0,
+   "y": 0,
+   "w": 320,
+   "h": 62,
+   "config": {
+    "lineColor": "#8a4a14",
+    "accentColor": "#ff9d3a",
+    "fillColor": "#030c1d",
+    "innerColor": "#2a1405",
+    "chamfer": 10,
+    "lineWidth": 1,
+    "bracketLen": 16,
+    "showInner": true,
+    "innerGap": 3,
+    "cutTL": true,
+    "cutTR": true,
+    "cutBR": true,
+    "cutBL": true,
+    "rotation": 0
+   }
+  },
+  {
+   "type": "artificial-horizon",
+   "x": 5,
+   "y": 4,
+   "w": 310,
+   "h": 54,
+   "config": {
+    "mavSource": "ATTITUDE.roll",
+    "mavSource2": "ATTITUDE.pitch",
+    "ahShape": "rectangle",
+    "bgColor": "#6b3208",
+    "groundColor": "#140a04",
+    "lineColor": "#ff9d3a",
+    "refColor": "#ffd93a",
+    "borderColor": "#8a4a14",
+    "showPitchLadder": true,
+    "showRollTicks": false,
+    "showRollTriangle": false,
+    "rotation": 0,
+    "borderWidth": 1,
+    "refSymbolStyle": "wings-dot"
+   }
+  },
+  {
+   "type": "groundspeed-dial",
+   "x": 4,
+   "y": 64,
+   "w": 100,
+   "h": 100,
+   "config": {
+    "mavSource": "VFR_HUD.groundspeed",
+    "bgColor": "#120803",
+    "pointerColor": "#ff9d3a",
+    "arcColor": "#ff9d3a",
+    "trackColor": "#2a1405",
+    "tickColor": "#8a4a14",
+    "labelColor": "#d9a066",
+    "hubColor": "#8a4a14",
+    "borderColor": "#8a4a14",
+    "maxSpeed": 120,
+    "sweepAngle": 240,
+    "startAngle": 150,
+    "majorStep": 40,
+    "minorStep": 20,
+    "needleLength": 38,
+    "showHub": true,
+    "showValue": true,
+    "showUnit": false,
+    "showLabel": false,
+    "showLabels": true,
+    "label": "GND SPD",
+    "rotation": 0,
+    "textColor": "#fff1dc"
+   }
+  },
+  {
+   "type": "altimeter-dial",
+   "x": 216,
+   "y": 64,
+   "w": 100,
+   "h": 100,
+   "config": {
+    "mavSource": "VFR_HUD.alt",
+    "tickEdgeDistance": 0,
+    "labelInset": 0,
+    "bgColor": "#120803",
+    "handColor100": "#fff1dc",
+    "handColor1000": "#ff9d3a",
+    "digitalColor": "#ff9d3a",
+    "tickColor": "#d9a066",
+    "labelColor": "#fff1dc",
+    "borderColor": "#8a4a14",
+    "hubColor": "#8a4a14",
+    "showHub": true,
+    "showDigital": true,
+    "showLabels": true,
+    "rotation": 0,
+    "pointerColor": "#ff9d3a",
+    "textColor": "#fff1dc"
+   }
+  },
+  {
+   "type": "segment-ring",
+   "x": 110,
+   "y": 64,
+   "w": 100,
+   "h": 100,
+   "config": {
+    "mavSource": "VFR_HUD.throttle",
+    "min": 0,
+    "max": 100,
+    "unit": "%",
+    "label": "",
+    "digits": 0,
+    "color": "#ff9d3a",
+    "endColor": "#ff5a1f",
+    "trackColor": "#2a1405",
+    "bgColor": "transparent",
+    "tipColor": "#fff1dc",
+    "ringColor": "#8a4a14",
+    "labelColor": "#d9a066",
+    "textColor": "#fff1dc",
+    "segments": 16,
+    "sweepAngle": 100,
+    "startOffset": -90,
+    "ringThickness": 6,
+    "segWidth": 3,
+    "showValue": false,
+    "showUnit": false,
+    "showLabel": false,
+    "showInnerRing": false,
+    "showEndTicks": true,
+    "mirrored": false,
+    "rotation": 0
+   }
+  },
+  {
+   "type": "segment-ring",
+   "x": 110,
+   "y": 64,
+   "w": 100,
+   "h": 100,
+   "config": {
+    "mavSource": "SYS_STATUS.battery_remaining",
+    "min": 0,
+    "max": 100,
+    "unit": "%",
+    "label": "",
+    "digits": 0,
+    "color": "#ff3b3b",
+    "endColor": "#ff9d3a",
+    "trackColor": "#2a1405",
+    "bgColor": "transparent",
+    "tipColor": "#fff1dc",
+    "ringColor": "#8a4a14",
+    "labelColor": "#d9a066",
+    "textColor": "#fff1dc",
+    "segments": 16,
+    "sweepAngle": 100,
+    "startOffset": 90,
+    "ringThickness": 6,
+    "segWidth": 3,
+    "showValue": false,
+    "showUnit": false,
+    "showLabel": false,
+    "showInnerRing": false,
+    "showEndTicks": true,
+    "mirrored": true,
+    "rotation": 0
+   }
+  },
+  {
+   "type": "compass",
+   "x": 125,
+   "y": 79,
+   "w": 70,
+   "h": 70,
+   "config": {
+    "mavSource": "VFR_HUD.heading",
+    "showLabels": true,
+    "showHeadingText": false,
+    "showTicks": true,
+    "tickEdgeDistance": 0,
+    "labelInset": 0,
+    "bgColor": "#120803",
+    "pointerColor": "#ff9d3a",
+    "textColor": "#fff1dc",
+    "northColor": "#ff3b3b",
+    "tickColor": "#8a4a14",
+    "borderColor": "#8a4a14",
+    "hubColor": "#8a4a14",
+    "showHub": true,
+    "rotation": 0,
+    "labelColor": "#d9a066"
+   }
+  },
+  {
+   "type": "hud-frame",
+   "x": 104,
+   "y": 148,
+   "w": 112,
+   "h": 22,
+   "config": {
+    "lineColor": "#8a4a14",
+    "accentColor": "#ff9d3a",
+    "fillColor": "#030c1d",
+    "innerColor": "#2a1405",
+    "chamfer": 7,
+    "lineWidth": 1,
+    "bracketLen": 10,
+    "showInner": false,
+    "innerGap": 3,
+    "cutTL": true,
+    "cutTR": true,
+    "cutBR": false,
+    "cutBL": false,
+    "rotation": 0
+   }
+  },
+  {
+   "type": "mode-indicator",
+   "x": 112,
+   "y": 151,
+   "w": 96,
+   "h": 16,
+   "config": {
+    "mavSource": "HEARTBEAT.custom_mode",
+    "bgColor": "#120803",
+    "borderColor": "transparent",
+    "textColor": "#ff9d3a",
+    "showText": true,
+    "rotation": 0
+   }
+  }
+ ],
+ "customTemplates": []
+}
