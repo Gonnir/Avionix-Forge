@@ -1,0 +1,197 @@
+{
+ "screenW": 128,
+ "screenH": 64,
+ "orientation": 0,
+ "panelId": "128x64",
+ "screenBgColor": "#000000",
+ "hw": {
+  "board": "rp2040",
+  "speed": "133",
+  "protocol": "mavlink",
+  "uart": "Serial1",
+  "baud": "57600",
+  "debugSerial": "Serial",
+  "rx": "1",
+  "tx": "0",
+  "cs": "5",
+  "dc": "4",
+  "rst": "6",
+  "sck": "2",
+  "mosi": "3",
+  "bl": "7",
+  "spiMhz": "62.5",
+  "rgbLed": "on",
+  "rgbLedPin": "16",
+  "demoMode": "on",
+  "colorDepth": "1",
+  "useFramebuffer": "auto",
+  "sda": "4",
+  "scl": "5",
+  "i2cAddr": "0x3C",
+  "blMode": "on",
+  "blFixedValue": 100,
+  "blRcSource": "RC_CHANNELS.chan7_raw",
+  "contrastMode": "default",
+  "contrastFixedValue": 50,
+  "contrastRcSource": "RC_CHANNELS.chan8_raw",
+  "st7796Library": "arduino_gfx"
+ },
+ "instruments": [
+  {
+   "type": "artificial-horizon",
+   "x": 41,
+   "y": 13,
+   "w": 46,
+   "h": 46,
+   "config": {
+    "mavSource": "ATTITUDE.roll",
+    "mavSource2": "ATTITUDE.pitch",
+    "ahShape": "circle",
+    "bgColor": "#ffffff",
+    "groundColor": "#000000",
+    "lineColor": "#ffffff",
+    "refColor": "#ffffff",
+    "borderColor": "#ffffff",
+    "showPitchLadder": false,
+    "showRollTicks": true,
+    "showRollTriangle": false,
+    "rotation": 0,
+    "borderWidth": 1,
+    "refSymbolStyle": "wings-dot"
+   }
+  },
+  {
+   "type": "heading-tape",
+   "x": 30,
+   "y": 0,
+   "w": 68,
+   "h": 11,
+   "config": {
+    "mavSource": "VFR_HUD.heading",
+    "bgColor": "#000000",
+    "pointerColor": "#ffffff",
+    "textColor": "#ffffff",
+    "tickColor": "#ffffff",
+    "borderColor": "#ffffff",
+    "boxBgColor": "#ffffff",
+    "showValue": true,
+    "showLabels": false,
+    "rotation": 0,
+    "valueTextColor": "#000000"
+   }
+  },
+  {
+   "type": "airspeed-tape",
+   "x": 1,
+   "y": 13,
+   "w": 24,
+   "h": 48,
+   "config": {
+    "mavSource": "VFR_HUD.airspeed",
+    "min": 0,
+    "max": 50,
+    "unit": "",
+    "bgColor": "#000000",
+    "pointerColor": "#ffffff",
+    "textColor": "#ffffff",
+    "tickColor": "#ffffff",
+    "borderColor": "#ffffff",
+    "boxBgColor": "#ffffff",
+    "valueTextColor": "#000000",
+    "showValue": true,
+    "showUnit": false,
+    "showLabels": false,
+    "rotation": 0
+   }
+  },
+  {
+   "type": "altimeter-tape",
+   "x": 103,
+   "y": 13,
+   "w": 24,
+   "h": 48,
+   "config": {
+    "mavSource": "VFR_HUD.alt",
+    "min": 0,
+    "max": 200,
+    "unit": "",
+    "bgColor": "#000000",
+    "pointerColor": "#ffffff",
+    "textColor": "#ffffff",
+    "tickColor": "#ffffff",
+    "borderColor": "#ffffff",
+    "boxBgColor": "#ffffff",
+    "valueTextColor": "#000000",
+    "showValue": true,
+    "showUnit": false,
+    "showLabels": false,
+    "rotation": 0
+   }
+  },
+  {
+   "type": "static-text",
+   "x": 1,
+   "y": 3,
+   "w": 28,
+   "h": 8,
+   "config": {
+    "text": "SPD",
+    "textColor": "#ffffff",
+    "bgColor": "transparent",
+    "borderColor": "#3a4555",
+    "showBorder": false,
+    "align": "center",
+    "rotation": 0,
+    "textSize": "8"
+   }
+  },
+  {
+   "type": "static-text",
+   "x": 100,
+   "y": 3,
+   "w": 28,
+   "h": 8,
+   "config": {
+    "text": "ALT",
+    "textColor": "#ffffff",
+    "bgColor": "transparent",
+    "borderColor": "#3a4555",
+    "showBorder": false,
+    "align": "center",
+    "rotation": 0,
+    "textSize": "8"
+   }
+  },
+  {
+   "type": "shape-line",
+   "x": 27,
+   "y": 13,
+   "w": 1,
+   "h": 48,
+   "config": {
+    "lineColor": "#ffffff",
+    "lineWidth": 1,
+    "x1Pct": 0,
+    "y1Pct": 0,
+    "x2Pct": 0,
+    "y2Pct": 100
+   }
+  },
+  {
+   "type": "shape-line",
+   "x": 100,
+   "y": 13,
+   "w": 1,
+   "h": 48,
+   "config": {
+    "lineColor": "#ffffff",
+    "lineWidth": 1,
+    "x1Pct": 0,
+    "y1Pct": 0,
+    "x2Pct": 0,
+    "y2Pct": 100
+   }
+  }
+ ],
+ "customTemplates": []
+}

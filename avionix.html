@@ -675,7 +675,9 @@ const STANDARD_INSTRUMENTS = [
   {type:'shape-triangle',name:'Triangle',desc:'Decorative panel shape',icon:'fa-caret-up',category:'Decoration',defaultSize:{w:80,h:70},defaults:{fillColor:'#1c232e',outlineColor:'#3a4555',outlineWidth:2,rotation:0}},
   {type:'shape-line',name:'Line',desc:'Decorative line, any angle via endpoints',icon:'fa-slash',category:'Decoration',defaultSize:{w:100,h:40},defaults:{lineColor:'#3a4555',lineWidth:2,x1Pct:0,y1Pct:50,x2Pct:100,y2Pct:50}},
   {type:'shape-screw',name:'Screw Head',desc:'Panel rivet / screw detail',icon:'fa-compact-disc',category:'Decoration',defaultSize:{w:20,h:20},defaults:{headColor:'#8a94a3',slotColor:'#3a4555',slotStyle:'flat',rotation:0}},
+  {type:'hud-frame',name:'HUD Frame',desc:'Sci-fi cut-corner frame with accent brackets (lines only, very cheap)',icon:'fa-vector-square',category:'Decoration',defaultSize:{w:120,h:60},defaults:{lineColor:'#1b4f9c',accentColor:'#38e8ff',fillColor:'transparent',innerColor:'#0f2f5e',chamfer:10,lineWidth:1,bracketLen:16,showInner:true,innerGap:3,cutTL:true,cutTR:false,cutBR:true,cutBL:false,rotation:0}},
   {type:'template-image',name:'Background Template',desc:'Reference image to trace/align instruments over - editor only, not included in the exported sketch',icon:'fa-image',category:'Decoration',defaultSize:{w:200,h:150},defaults:{imageData:'',locked:false,rotation:0,opacity:100}}
+  ,{type:'segment-ring',name:'Segment Ring',desc:'Segmented sci-fi ring gauge with colour gradient',icon:'fa-circle-notch',defaultSize:{w:80,h:80},defaults:{mavSource:'VFR_HUD.throttle',min:0,max:100,unit:'%',label:'THR',digits:0,color:'#38e8ff',endColor:'#2f7bff',trackColor:'#0b1f3a',bgColor:'transparent',tipColor:'#ffffff',ringColor:'#1b4f9c',labelColor:'#7fb8ff',textColor:'#e8f6ff',segments:24,sweepAngle:270,startOffset:0,ringThickness:8,segWidth:0,showValue:true,showUnit:true,showLabel:true,showInnerRing:true,showEndTicks:true,mirrored:false,rotation:0}}
   ,{type:'stick-position',name:'Stick Position',desc:'RC transmitter stick position (2 channels)',icon:'fa-square-full',defaultSize:{w:100,h:100},defaults:{mavSourceH:'RC_CHANNELS.chan1_raw',mavSourceV:'RC_CHANNELS.chan2_raw',reverseH:false,reverseV:false,squareColor:'#040810',squareBorderColor:'#3a4555',squareBorderWidth:2,circleColor:'#5fe88a',circleBorderColor:'#1a3d2e',circleBorderWidth:2,circleSize:20,rotation:0}}
 ];
 
@@ -1911,7 +1913,7 @@ function renderProperties(){
   const isTemplateImage = inst.type==='template-image';
   const rotationUnsupported = ['altimeter-tape','airspeed-tape','tape','heading-tape','heading-arc','vsi-tape',
     'groundspeed-tape','mode-indicator','bar-gauge','text-value','home-distance','static-text','status-text',
-    'shape-line' /* angle is already fully controlled by its endpoint percentages */].includes(inst.type);
+    'shape-line' /* angle is already fully controlled by its endpoint percentages */,'segment-ring','hud-frame'].includes(inst.type);
   if(rotationUnsupported && c.rotation){ c.rotation=0; if(inst.element) inst.element.style.transform='rotate(0deg)'; }
 
   let html=`
@@ -1955,6 +1957,8 @@ function renderProperties(){
       <button class="btn" id="replaceTemplateImageBtn" style="width:100%;margin-top:6px"><i class="fa fa-image"></i> Replace Image</button>
       <span class="field-hint" style="display:block;margin-top:8px">Editor only - this is not included in the exported .ino, and always renders behind every real instrument regardless of layer order.</span>
     </div>`;
+  } else if(inst.type==='hud-frame'){
+    // Purely decorative - no data source.
   } else if(inst.type==='home-arrow'){
     // Home Arrow computes its bearing entirely from GPS position vs. home
     // position internally - there's no user-selectable data source for it
@@ -1987,7 +1991,7 @@ function renderProperties(){
     if(unitPresetKey) html+=unitPresetField(unitPresetKey,c);
     html+=`<div class="field-row"><div class="field"><label class="field-label">Min</label><input type="number" data-cfg="min" value="${c.min||0}"></div><div class="field"><label class="field-label">Max</label><input type="number" data-cfg="max" value="${numOr(c.max,100)}"></div></div>`;
     if(inst.type!=='vsi') html+=`<div class="field"><label class="field-label">Unit</label><input type="text" data-cfg="unit" value="${escAttr(c.unit)}"></div>`; // the round VSI has no unit text
-  } else if(inst.type==='arc-gauge'||inst.type==='bar-gauge'||inst.type==='text-value'||inst.type==='dial'){
+  } else if(inst.type==='arc-gauge'||inst.type==='bar-gauge'||inst.type==='text-value'||inst.type==='dial'||inst.type==='segment-ring'){
     html+=`<div class="field"><label class="field-label">Label</label><input type="text" data-cfg="label" value="${escAttr(c.label)}"></div>`;
     html+=mavlinkField('MAVLink Source','mavSource',c.mavSource,c);
     if(c.mavSource==='CELL_VOLTAGE'){
@@ -2355,6 +2359,40 @@ function renderProperties(){
     html+=`<div class="field-row"><div class="field"><label class="field-label">Start X (%)</label><input type="number" data-cfg="x1Pct" value="${c.x1Pct!==undefined?c.x1Pct:0}" min="0" max="100"></div><div class="field"><label class="field-label">Start Y (%)</label><input type="number" data-cfg="y1Pct" value="${c.y1Pct!==undefined?c.y1Pct:50}" min="0" max="100"></div></div>`;
     html+=`<div class="field-row"><div class="field"><label class="field-label">End X (%)</label><input type="number" data-cfg="x2Pct" value="${c.x2Pct!==undefined?c.x2Pct:100}" min="0" max="100"></div><div class="field"><label class="field-label">End Y (%)</label><input type="number" data-cfg="y2Pct" value="${c.y2Pct!==undefined?c.y2Pct:50}" min="0" max="100"></div></div>`;
     html+=`<div style="font-size:10px;color:var(--muted);margin-top:4px">Position within the instrument's own box, as a percentage of its width/height - this is what gives the line its angle, rather than a separate rotation control.</div>`;
+  } else if(inst.type==='segment-ring'){
+    const numF=(label,key,def,min,max)=>`<div class="field"><label class="field-label">${label}</label><input type="number" data-cfg="${key}" value="${c[key]!==undefined?c[key]:def}" min="${min}" max="${max}"></div>`;
+    html+=colorField('Lit Segments (start)','color',c.color||'#38e8ff');
+    html+=colorField('Lit Segments (end, gradient)','endColor',c.endColor||c.color||'#2f7bff');
+    html+=colorField('Unlit Segments','trackColor',c.trackColor||'#0b1f3a');
+    html+=colorField('Leading Segment Highlight','tipColor',c.tipColor||'transparent');
+    html+=colorField('Inner Ring / End Ticks','ringColor',c.ringColor||'#1b4f9c');
+    html+=colorField('Value Text','textColor',c.textColor||'#e8f6ff');
+    html+=colorField('Label Color','labelColor',c.labelColor||'#7fb8ff');
+    html+=colorField('Background','bgColor',c.bgColor||'transparent');
+    html+=`<div class="field-row">${numF('Segments','segments',24,3,90)}${numF('Sweep (deg)','sweepAngle',270,30,360)}</div>`;
+    html+=`<div class="field-row">${numF('Ring Thickness (px)','ringThickness',8,2,60)}${numF('Segment Width (px, 0=auto)','segWidth',0,0,30)}</div>`;
+    html+=numF('Start Offset (deg)','startOffset',0,-180,180);
+    html+=checkboxField('showValue','Show Digital Value',c.showValue!==false);
+    html+=checkboxField('showUnit','Show Unit',c.showUnit!==false);
+    html+=checkboxField('showLabel','Show Label',c.showLabel!==false);
+    html+=checkboxField('showInnerRing','Show Inner Ring',c.showInnerRing!==false);
+    html+=checkboxField('showEndTicks','Show End Ticks',c.showEndTicks!==false);
+    html+=checkboxField('mirrored','Mirrored (fills from the far end)',!!c.mirrored);
+    html+=gaugeTextSection(c,[['value','Value'],['label','Label']]);
+  } else if(inst.type==='hud-frame'){
+    const numF=(label,key,def,min,max)=>`<div class="field"><label class="field-label">${label}</label><input type="number" data-cfg="${key}" value="${c[key]!==undefined?c[key]:def}" min="${min}" max="${max}"></div>`;
+    html+=colorField('Frame Color','lineColor',c.lineColor||'#1b4f9c');
+    html+=colorField('Accent (brackets + cut corners)','accentColor',c.accentColor||'#38e8ff');
+    html+=colorField('Fill','fillColor',c.fillColor||'transparent');
+    html+=colorField('Inner Frame Color','innerColor',c.innerColor||'#0f2f5e');
+    html+=`<div class="field-row">${numF('Corner Cut (px)','chamfer',10,0,60)}${numF('Line Width (px)','lineWidth',1,1,6)}</div>`;
+    html+=`<div class="field-row">${numF('Bracket Length (px)','bracketLen',16,0,80)}${numF('Inner Gap (px)','innerGap',3,1,20)}</div>`;
+    html+=checkboxField('showInner','Show Inner Frame',c.showInner!==false);
+    html+=checkboxField('cutTL','Cut Top-Left Corner',!!c.cutTL);
+    html+=checkboxField('cutTR','Cut Top-Right Corner',!!c.cutTR);
+    html+=checkboxField('cutBR','Cut Bottom-Right Corner',!!c.cutBR);
+    html+=checkboxField('cutBL','Cut Bottom-Left Corner',!!c.cutBL);
+    html+=`<div style="font-size:10px;color:var(--muted);margin-top:4px">Drawn with plain lines only, so it costs almost nothing on the RP2040. Fill is solid colour (or transparent).</div>`;
   } else if(inst.type==='shape-screw'){
     html+=colorField('Head Color','headColor',c.headColor||'#8a94a3');
     html+=colorField('Slot Color','slotColor',c.slotColor||'#3a4555');
@@ -3784,6 +3822,8 @@ function drawInstrument(ctx,inst){
     case 'stick-position': drawStickPosition(ctx,w,h,gm(c.mavSourceH),gm(c.mavSourceV),c); break;
     case 'shape-line': drawShapeLine(ctx,w,h,c); break;
     case 'shape-screw': drawShapeScrew(ctx,w,h,c); break;
+    case 'segment-ring': drawSegmentRing(ctx,w,h,gm(c.mavSource),c); break;
+    case 'hud-frame': drawHudFrame(ctx,w,h,c); break;
   }
 }
 
@@ -3862,6 +3902,166 @@ function drawShapeLine(ctx,w,h,c){
   for(let i=0;i<lw;i++){
     const off=i-(lw-1)/2;
     bresenhamLine(ctx, x1+px*off, y1+py*off, x2+px*off, y2+py*off, color);
+  }
+}
+// ---- Sci-fi additions: HUD frame + segmented ring ---------------------------
+// Both are built only from straight thick lines, and their geometry is a pure
+// function of (w, h, config) - the code generator calls the very same
+// functions and writes the resulting whole-pixel coordinates straight into
+// the sketch, so the preview cannot drift from the panel.
+function jsThickLine(ctx,x1,y1,x2,y2,lw,color){
+  if(!color||color==='transparent') return;
+  const dx=x2-x1, dy=y2-y1, len=Math.sqrt(dx*dx+dy*dy);
+  const px=len>0?-dy/len:0, py=len>0?dx/len:1;
+  for(let i=0;i<lw;i++){
+    const off=i-(lw-1)/2;
+    bresenhamLine(ctx,Math.trunc(x1+px*off),Math.trunc(y1+py*off),Math.trunc(x2+px*off),Math.trunc(y2+py*off),color);
+  }
+}
+function hudFrameCuts(w,h,c,inset){
+  const cs=Math.max(0,Math.round(c.chamfer!==undefined?+c.chamfer:10)-inset);
+  const lim=Math.max(0,Math.floor(Math.min(w,h)/2)-inset-1);
+  const cut=k=>c[k]?Math.min(cs,lim):0;
+  return {tl:cut('cutTL'),tr:cut('cutTR'),br:cut('cutBR'),bl:cut('cutBL')};
+}
+function hudFramePoints(w,h,c,inset){
+  const k=hudFrameCuts(w,h,c,inset);
+  const x0=inset,y0=inset,x1=w-1-inset,y1=h-1-inset;
+  return [[x0,y0+k.tl],[x0+k.tl,y0],[x1-k.tr,y0],[x1,y0+k.tr],[x1,y1-k.br],[x1-k.br,y1],[x0+k.bl,y1],[x0,y1-k.bl]];
+}
+// Every line segment of the frame as {a,b,x1,y1,x2,y2,lw,kind} in draw order.
+function hudFrameSegments(w,h,c){
+  const lw=Math.max(1,Math.round(c.lineWidth!==undefined?+c.lineWidth:1));
+  const out=[];
+  const innerGap=Math.max(1,Math.round(c.innerGap!==undefined?+c.innerGap:3));
+  if(c.showInner!==false && Math.min(w,h)>2*(innerGap+2)){
+    const P=hudFramePoints(w,h,c,innerGap);
+    for(let i=0;i<8;i++){
+      const A=P[i],B=P[(i+1)%8];
+      if(i%2===0 && A[0]===B[0] && A[1]===B[1]) continue;
+      if(i%2===1 && A[0]===B[0] && A[1]===B[1]) continue;
+      out.push({x1:A[0],y1:A[1],x2:B[0],y2:B[1],lw:1,kind:'inner'});
+    }
+  }
+  const P=hudFramePoints(w,h,c,0);
+  for(let i=0;i<8;i++){
+    const A=P[i],B=P[(i+1)%8];
+    const diag=(i%2===0);
+    if(A[0]===B[0] && A[1]===B[1]) continue;
+    out.push({x1:A[0],y1:A[1],x2:B[0],y2:B[1],lw,kind:diag?'accent':'line'});
+  }
+  const bl=Math.max(0,Math.round(c.bracketLen!==undefined?+c.bracketLen:16));
+  if(bl>0){
+    for(let i=1;i<8;i+=2){
+      const A=P[i],B=P[(i+1)%8];
+      const dx=Math.sign(B[0]-A[0]), dy=Math.sign(B[1]-A[1]);
+      const L=Math.abs(B[0]-A[0])+Math.abs(B[1]-A[1]);
+      if(L<2) continue;
+      const n=Math.min(bl,Math.floor(L/2));
+      out.push({x1:A[0],y1:A[1],x2:A[0]+dx*n,y2:A[1]+dy*n,lw:lw+1,kind:'accent'});
+      out.push({x1:B[0],y1:B[1],x2:B[0]-dx*n,y2:B[1]-dy*n,lw:lw+1,kind:'accent'});
+    }
+  }
+  return out;
+}
+function drawHudFrame(ctx,w,h,c){
+  const fill=c.fillColor||'transparent';
+  if(fill!=='transparent'){
+    const k=hudFrameCuts(w,h,c,0);
+    ctx.fillStyle=fill;
+    for(let y=0;y<h;y++){
+      const li=y<k.tl?k.tl-y:(y>h-1-k.bl?y-(h-1-k.bl):0);
+      const ri=y<k.tr?k.tr-y:(y>h-1-k.br?y-(h-1-k.br):0);
+      if(w-li-ri>0) ctx.fillRect(li,y,w-li-ri,1);
+    }
+  }
+  const col={line:c.lineColor||'#1b4f9c',accent:c.accentColor||'#38e8ff',inner:c.innerColor||'#0f2f5e'};
+  hudFrameSegments(w,h,c).forEach(s=>jsThickLine(ctx,s.x1,s.y1,s.x2,s.y2,s.lw,col[s.kind]));
+}
+function segmentRingGeometry(w,h,c){
+  const n=Math.max(3,Math.min(90,Math.round(+c.segments||24)));
+  const sweep=Math.max(30,Math.min(360,+c.sweepAngle||270));
+  const start=90+(360-sweep)/2+(parseFloat(c.startOffset)||0);
+  const cx=Math.floor(w/2), cy=Math.floor(h/2);
+  const rOut=Math.max(6,Math.floor(Math.min(w,h)/2)-2);
+  const th=Math.max(2,Math.min(rOut-2,Math.round(c.ringThickness!==undefined?+c.ringThickness:8)));
+  const rIn=rOut-th;
+  const rad=d=>d*Math.PI/180;
+  const pt=(a,r)=>[cx+Math.round(Math.cos(rad(a))*r), cy+Math.round(Math.sin(rad(a))*r)];
+  const segs=[];
+  for(let i=0;i<n;i++){
+    const a=start+(i+0.5)*sweep/n;
+    segs.push([...pt(a,rIn),...pt(a,rOut)]);
+  }
+  let lw=Math.round(+c.segWidth||0);
+  if(lw<1) lw=Math.max(1,Math.floor(2*Math.PI*rOut*(sweep/360)/n*0.62));
+  const ticks=[[...pt(start,rIn-3),...pt(start,rOut+1)],[...pt(start+sweep,rIn-3),...pt(start+sweep,rOut+1)]];
+  return {n,sweep,start,cx,cy,rOut,rIn,segs,lw,ticks,innerR:rIn-4};
+}
+// Opaque result of painting colour 'top' at alpha a (0..1) over colour 'base'.
+function mixHex(base,top,a){
+  const ok=v=>typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v);
+  if(!ok(base)||!ok(top)) return base;
+  const ch=(v,i)=>parseInt(v.slice(1+2*i,3+2*i),16);
+  return '#'+[0,1,2].map(i=>Math.round(ch(base,i)+(ch(top,i)-ch(base,i))*a).toString(16).padStart(2,'0')).join('');
+}
+function segmentRingColors(c,n){
+  const col=[];
+  for(let i=0;i<n;i++){
+    const t=n>1?i/(n-1):0;
+    col.push(c.endColor&&c.endColor!==c.color?mixHex(c.color||'#38e8ff',c.endColor,t):(c.color||'#38e8ff'));
+  }
+  return col;
+}
+function drawSegmentRing(ctx,w,h,value,c){
+  const g=segmentRingGeometry(w,h,c);
+  if(c.bgColor&&c.bgColor!=='transparent'){ ctx.fillStyle=c.bgColor; ctx.fillRect(0,0,w,h); }
+  const min=+c.min||0, max=(c.max!==undefined&&c.max!=='')?+c.max:100;
+  const v=Math.max(min,Math.min(max,value));
+  const span=(max-min)===0?1:(max-min);
+  const lit=Math.floor(((v-min)/span)*g.n+0.5);
+  const track=c.trackColor||'#0b1f3a';
+  const cols=segmentRingColors(c,g.n);
+  const tip=c.tipColor||'transparent';
+  for(let i=0;i<g.n;i++){
+    const on=c.mirrored?(i>=g.n-lit):(i<lit);
+    let col=on?cols[i]:track;
+    const isTip=on&&lit>0&&(c.mirrored?(i===g.n-lit):(i===lit-1));
+    if(isTip&&tip!=='transparent') col=tip;
+    if(col==='transparent') continue;
+    const s=g.segs[i];
+    jsThickLine(ctx,s[0],s[1],s[2],s[3],g.lw,(typeof col==='string'&&col.startsWith('#'))?fillColor(ctx,col):col);
+  }
+  const ringCol=c.ringColor||'#1b4f9c';
+  if(ringCol!=='transparent'){
+    if(c.showInnerRing!==false && g.innerR>=3) bresenhamCircle(ctx,g.cx,g.cy,g.innerR,ringCol);
+    if(c.showEndTicks!==false && g.sweep<360) g.ticks.forEach(t=>bresenhamLine(ctx,t[0],t[1],t[2],t[3],ringCol));
+  }
+  // ---- text (same cell maths as the sketch) ----
+  const txtCol=c.textColor||'#e8f6ff';
+  const unit=c.unit||'';
+  const labelOn=c.showLabel!==false && !!c.label && (c.labelColor||'')!=='transparent';
+  const valOn=c.showValue!==false && txtCol!=='transparent';
+  const innerR=Math.max(4,g.innerR);
+  let vCellH=0, lCellH=0;
+  let vSize=gSize(c,'value',Math.max(8,innerR*0.55));
+  ctx.font=`bold ${vSize}px JetBrains Mono`;
+  const vcell=fontCell(ctx);
+  ctx.font=`${gSize(c,'label',8)}px Space Grotesk`;
+  const lcell=fontCell(ctx);
+  const lh=labelOn?lcell.h:0;
+  const vy=g.cy-Math.floor(vcell.h/2)-(labelOn&&valOn?Math.floor((lh+2)/2):0);
+  if(valOn){
+    const txt=v.toFixed(Math.round(+c.digits||0))+((c.showUnit!==false&&unit)?unit:'');
+    ctx.font=`bold ${vSize}px JetBrains Mono`;
+    ctx.fillStyle=txtCol; ctx.textAlign='left'; ctx.textBaseline='top';
+    gText(ctx,c,'value',txt,g.cx-Math.floor(txt.length*vcell.w/2),vy);
+  }
+  if(labelOn){
+    ctx.font=`${gSize(c,'label',8)}px Space Grotesk`;
+    ctx.fillStyle=c.labelColor||'#7fb8ff'; ctx.textAlign='left'; ctx.textBaseline='top';
+    const ly=valOn?vy+vcell.h+2:g.cy-Math.floor(lcell.h/2);
+    gText(ctx,c,'label',c.label,g.cx-Math.floor(String(c.label).length*lcell.w/2),ly);
   }
 }
 function drawShapeScrew(ctx,w,h,c){
@@ -8279,7 +8479,7 @@ function generateInstrumentCode(inst, i) {
   L.push(`  int cx = x + w/2, cy = y + h/2;`);
   L.push(`  int r  = min(w, h)/2 - 2;`);
   const ROTATION_UNSUPPORTED_TYPES = ['altimeter-tape','airspeed-tape','tape','heading-tape','heading-arc','vsi-tape',
-    'groundspeed-tape','mode-indicator','bar-gauge','text-value','home-distance','static-text','status-text','shape-line'];
+    'groundspeed-tape','mode-indicator','bar-gauge','text-value','home-distance','static-text','status-text','shape-line','segment-ring','hud-frame'];
   const effectiveRot = ROTATION_UNSUPPORTED_TYPES.includes(inst.type) ? 0 : (c.rotation || 0);
   L.push(`  float rot = ${effectiveRot};`);
 
@@ -8375,7 +8575,7 @@ function generateInstrumentCode(inst, i) {
   //    that border right after it was drawn - it would flash into view on
   //    the very first frame, then be gone for good, since _staticDone
   //    prevents it from ever being redrawn.
-  const OWN_BACKGROUND_TYPES = ['artificial-horizon','vsi','turn-coordinator','altimeter-dial','groundspeed-dial','compass','dial','home-arrow','shape-rectangle','shape-circle','shape-oval','shape-triangle','shape-screw','shape-line','altimeter-tape','airspeed-tape','tape','groundspeed-tape','vsi-tape','heading-tape','heading-arc','mode-indicator','arc-gauge','bar-gauge','static-text','text-value','home-distance','radar','status-text'];
+  const OWN_BACKGROUND_TYPES = ['artificial-horizon','vsi','turn-coordinator','altimeter-dial','groundspeed-dial','compass','dial','home-arrow','shape-rectangle','shape-circle','shape-oval','shape-triangle','shape-screw','shape-line','segment-ring','hud-frame','altimeter-tape','airspeed-tape','tape','groundspeed-tape','vsi-tape','heading-tape','heading-arc','mode-indicator','arc-gauge','bar-gauge','static-text','text-value','home-distance','radar','status-text'];
   const isCircularShape = inst.type==='dial'
     || ((inst.type==='indicator'||inst.type==='home-arrow') && c.shape!=='rectangle');
   if(!OWN_BACKGROUND_TYPES.includes(inst.type)){
@@ -9668,6 +9868,78 @@ function generateInstrumentCode(inst, i) {
     L.push(`  // would eventually make it disappear.`);
     L.push(`  uint16_t lnColor = ${lineC};`);
     L.push(`  if (lnColor != C_TRANSPARENT) thickLine(x + w*${x1p.toFixed(4)}f, y + h*${y1p.toFixed(4)}f, x + w*${x2p.toFixed(4)}f, y + h*${y2p.toFixed(4)}f, ${lw}, lnColor);`);
+  }
+  else if (inst.type === 'hud-frame') {
+    const k = hudFrameCuts(inst.w, inst.h, c, 0);
+    L.push(`  // --- HUD Frame (lines only; geometry fixed at design time) ---`);
+    L.push(`  uint16_t hfLine = ${hexTo565Const(c.lineColor||'#1b4f9c')};`);
+    L.push(`  uint16_t hfAccent = ${hexTo565Const(c.accentColor||'#38e8ff')};`);
+    L.push(`  uint16_t hfInner = ${hexTo565Const(c.innerColor||'#0f2f5e')};`);
+    L.push(`  uint16_t hfFill = ${hexTo565Const(c.fillColor||'transparent')};`);
+    L.push(`  if (hfFill != C_TRANSPARENT) {`);
+    L.push(`    for (int yy = 0; yy < h; yy++) {`);
+    L.push(`      int li = yy < ${k.tl} ? ${k.tl} - yy : (yy > h-1-${k.bl} ? yy - (h-1-${k.bl}) : 0);`);
+    L.push(`      int ri = yy < ${k.tr} ? ${k.tr} - yy : (yy > h-1-${k.br} ? yy - (h-1-${k.br}) : 0);`);
+    L.push(`      if (w - li - ri > 0) GFX.drawFastHLine(x + li, y + yy, w - li - ri, hfFill);`);
+    L.push(`    }`);
+    L.push(`  }`);
+    const varOf = {line:'hfLine', accent:'hfAccent', inner:'hfInner'};
+    hudFrameSegments(inst.w, inst.h, c).forEach(sg=>{
+      L.push(`  if (${varOf[sg.kind]} != C_TRANSPARENT) thickLine(x + ${sg.x1}, y + ${sg.y1}, x + ${sg.x2}, y + ${sg.y2}, ${sg.lw}, ${varOf[sg.kind]});`);
+    });
+  }
+  else if (inst.type === 'segment-ring') {
+    const g = segmentRingGeometry(inst.w, inst.h, c);
+    const cols = segmentRingColors(c, g.n).map(h=>hexTo565Const(h));
+    const min = +c.min||0, max = (c.max!==undefined&&c.max!=='')?+c.max:100;
+    const unit = (c.showUnit!==false && c.unit) ? String(c.unit).slice(0,8) : '';
+    const labelOn = c.showLabel!==false && !!c.label;
+    const innerR = Math.max(4, g.innerR);
+    const valueDX = Math.round(gDX(c,'value')), valueDY = Math.round(gDY(c,'value'));
+    const labelDX = Math.round(gDX(c,'label')), labelDY = Math.round(gDY(c,'label'));
+    L.push(`  // --- Segment Ring (segment end-points are fixed at design time) ---`);
+    L.push(`  float value = ${mavFetch(c.mavSource)};`);
+    L.push(`  float minV = ${min}, maxV = ${max};`);
+    L.push(`  int digits = ${Math.round(+c.digits||0)};`);
+    L.push(bgFillLine(c,'rect'));
+    L.push(`  static const int16_t SEG[${g.n}][4] = {${g.segs.map(sg=>'{'+sg.join(',')+'}').join(',')}};`);
+    L.push(`  static const uint16_t SEGC[${g.n}] = {${cols.join(',')}};`);
+    L.push(`  uint16_t segTrack = ${hexTo565Const(c.trackColor||'#0b1f3a')};`);
+    L.push(`  uint16_t segTip   = ${hexTo565Const(c.tipColor||'transparent')};`);
+    L.push(`  uint16_t segRing  = ${hexTo565Const(c.ringColor||'#1b4f9c')};`);
+    L.push(`  uint16_t segText  = ${hexTo565Const(c.textColor||'#e8f6ff')};`);
+    L.push(`  float v = constrain(value, minV, maxV);`);
+    L.push(`  float span = maxV - minV; if (span == 0) span = 1;`);
+    L.push(`  int lit = (int)(((v - minV) / span) * ${g.n} + 0.5f);`);
+    L.push(`  for (int i = 0; i < ${g.n}; i++) {`);
+    L.push(`    bool on = ${c.mirrored?`(i >= ${g.n} - lit)`:'(i < lit)'};`);
+    L.push(`    uint16_t col = on ? SEGC[i] : segTrack;`);
+    L.push(`    if (on && lit > 0 && segTip != C_TRANSPARENT && i == ${c.mirrored?`${g.n} - lit`:'lit - 1'}) col = segTip;`);
+    L.push(`    if (col != C_TRANSPARENT) thickLine(x + SEG[i][0], y + SEG[i][1], x + SEG[i][2], y + SEG[i][3], ${g.lw}, col);`);
+    L.push(`  }`);
+    L.push(`  if (segRing != C_TRANSPARENT) {`);
+    if(c.showInnerRing!==false && g.innerR>=3) L.push(`    GFX.drawCircle(cx, cy, ${g.innerR}, segRing);`);
+    if(c.showEndTicks!==false && g.sweep<360) g.ticks.forEach(t=>L.push(`    GFX.drawLine(x + ${t[0]}, y + ${t[1]}, x + ${t[2]}, y + ${t[3]}, segRing);`));
+    L.push(`  }`);
+    if(c.showValue!==false || labelOn){
+      L.push(`  int vSz = gfxSizeF(${sizeExpr(c,'value',`max(8.0f, ${innerR}*0.55f)`)});`);
+      L.push(`  int lSz = gfxSizeF(${sizeExpr(c,'label','8.0f')});`);
+      L.push(`  int vCw = gfxCharW(vSz), vCh = gfxCharH(vSz);`);
+      L.push(`  int lCw = gfxCharW(lSz), lCh = gfxCharH(lSz);`);
+      L.push(`  bool lblOn = ${b(labelOn)} && labelColor != C_TRANSPARENT;`);
+      L.push(`  bool valOn = ${b(c.showValue)} && segText != C_TRANSPARENT;`);
+      L.push(`  int vy = cy - vCh/2 - ((lblOn && valOn) ? (lCh + 2)/2 : 0);`);
+      L.push(`  if (valOn) {`);
+      L.push(`    char vbuf[32]; dtostrf(v, 1, digits, vbuf);${unit?` strcat(vbuf, "${escCString(unit)}");`:''}`);
+      L.push(`    GFX.setTextColor(segText); GFX.setTextSize(vSz);`);
+      L.push(`    GFX.setCursor(cx - ((int)strlen(vbuf) * vCw)/2 + (${valueDX}), vy + (${valueDY})); GFX.print(vbuf);`);
+      L.push(`  }`);
+      L.push(`  if (lblOn) {`);
+      L.push(`    const char* lbl = "${escCString(String(c.label||''))}";`);
+      L.push(`    GFX.setTextColor(labelColor); GFX.setTextSize(lSz);`);
+      L.push(`    GFX.setCursor(cx - ((int)strlen(lbl) * lCw)/2 + (${labelDX}), (valOn ? vy + vCh + 2 : cy - lCh/2) + (${labelDY})); GFX.print(lbl);`);
+      L.push(`  }`);
+    }
   }
   else if (inst.type === 'shape-screw') {
     const headC = hexTo565Const(c.headColor||'#8a94a3');
