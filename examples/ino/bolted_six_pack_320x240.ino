@@ -11779,12 +11779,10 @@ void draw_altimeter_dial_219(int x, int y, int w, int h) {
   uint16_t ladderLineColorUp   = 0xFFFF;
   uint16_t ladderLineColorDown = 0xFFFF;
   uint16_t refColor   = 0xFCE7;
-  uint16_t hand100    = 0xFFFF;
-  uint16_t hand1000   = 0xFFFF;
   uint16_t digColor   = 0xF77C;
 
 
-  // --- Altimeter (analog dial) ---
+  // --- Altimeter (analog dial): hands for 1, 10 and 100 per number ---
   float altRaw = mav.relAlt, altitude = nz(altRaw);
   int edgeDist = 0;
   int labelInset = -8;
@@ -11817,15 +11815,20 @@ void draw_altimeter_dial_219(int x, int y, int w, int h) {
   uint16_t minorTickColor = 0xF77C;
   for (int i = 0; i < 50; i++) { uint16_t tc = (i % 5 == 0) ? tickColor : minorTickColor; if (tc != C_TRANSPARENT) GFX.drawLine(_tx1[i], _ty1[i], _tx2[i], _ty2[i], tc); }
   if (showLabels) for (int i = 0; i < 10; i++) { char lb[2] = {(char)('0'+i), 0}; drawTxt(lb, 8.00f, _lx[i], _ly[i], 1, 1, labelColor); }
-  float alt100 = fmodf(altitude, 1000.0f);
-  float ang100 = (-90 + (alt100 / 1000.0f) * 360 + rot) * RAD;
-  if (hand100 != C_TRANSPARENT) { float h100Len = r-10.0f, h100Back = r*0.12f;
-    GFX.drawLine(cx-cosFast(ang100)*h100Back, cy-sinFast(ang100)*h100Back, cx+cosFast(ang100)*h100Len, cy+sinFast(ang100)*h100Len, hand100); }
-  float alt1000 = fmodf(altitude, 10000.0f);
-  float ang1000 = (-90 + (alt1000 / 10000.0f) * 360 + rot) * RAD;
-  if (hand1000 != C_TRANSPARENT) { float h1000Len = 22, h1000Back = r*0.15f;
-    GFX.drawLine(cx-cosFast(ang1000)*h1000Back, cy-sinFast(ang1000)*h1000Back, cx+cosFast(ang1000)*h1000Len, cy+sinFast(ang1000)*h1000Len, hand1000); }
-  if (showHub) { if (hubColor != C_TRANSPARENT) GFX.fillCircle(cx, cy, 5, hubColor); if (hand1000 != C_TRANSPARENT) GFX.drawCircle(cx, cy, 5, hand1000); }
+  // turn: altitude of one full turn, wid: hand width in pixels
+  auto altHand = [&](float turn, float len, float back, int wid, uint16_t col) {
+    if (col == C_TRANSPARENT) return;
+    float a = (-90 + (fmodf(altitude, turn) / turn) * 360 + rot) * RAD, ca = cosFast(a), sa = sinFast(a);
+    bool steep = fabsf(sa) > fabsf(ca);
+    for (int k = -((wid-1)/2), n = 0; n < wid; k++, n++) {
+      int ox = steep ? k : 0, oy = steep ? 0 : k;
+      GFX.drawLine(cx+ox-ca*back, cy+oy-sa*back, cx+ox+ca*len, cy+oy+sa*len, col);
+    }
+  };
+  altHand(1000.0f, fmaxf(10.0f, r*0.42f), 0.0f, 3, 0xFFFF);
+  altHand(100.0f, fmaxf(14.0f, r*0.64f), 0.0f, 2, 0xFFFF);
+  altHand(10.0f, r-10.0f, r*0.12f, 1, 0xFFFF);
+  if (showHub) { int hr = constrain((int)(r*0.16f), 3, 5); if (hubColor != C_TRANSPARENT) GFX.fillCircle(cx, cy, hr, hubColor); if (0xFFFF != C_TRANSPARENT) GFX.drawCircle(cx, cy, hr, 0xFFFF); }
   if (showDigital) { char dbuf[16]; snprintf(dbuf, sizeof(dbuf), "%ld %s", lroundf(altitude), "m"); if (isnan(altRaw)) strcpy(dbuf, "--"); drawTxt(dbuf, r*0.14f, cx, cy + r*0.55f, 1, 1, digColor, C_TRANSPARENT, 3, 2); }
 }
 
