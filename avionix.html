@@ -653,7 +653,7 @@ const STANDARD_INSTRUMENTS = [
   {type:'artificial-horizon',name:'Artificial Horizon',desc:'Attitude indicator',icon:'fa-circle-half-stroke',defaultSize:{w:120,h:120},defaults:{mavSource:'ATTITUDE.roll',mavSource2:'ATTITUDE.pitch',ahShape:'circle',bgColor:'#3a6db5',groundColor:'#6b4226',lineColor:'#ffffff',refColor:'#ff9d3a',borderColor:'#3a4555',showPitchLadder:true,showRollTicks:true,showRollTriangle:true,rotation:0}},
   {type:'turn-coordinator',name:'Turn Coordinator',desc:'Turn rate & slip',icon:'fa-arrows-rotate',defaultSize:{w:120,h:120},defaults:{mavSource:'ATTITUDE.roll',slipSource:'SIM_STATE.slip',bgColor:'#040810',pointerColor:'#ff9d3a',markColor:'#ffffff',tubeColor:'#1c232e',ballColor:'#ffffff',borderColor:'#3a4555',rotation:0}},
   {type:'compass',name:'Compass',desc:'Heading rose',icon:'fa-compass',defaultSize:{w:120,h:120},defaults:{mavSource:'VFR_HUD.heading',showLabels:true,showHeadingText:true,showTicks:true,tickEdgeDistance:0,labelInset:0,bgColor:'#040810',pointerColor:'#ff9d3a',textColor:'#ffffff',northColor:'#ff5c5c',tickColor:'#ffffff',borderColor:'#3a4555',hubColor:'#3a4555',showHub:true,rotation:0}},
-  {type:'altimeter-dial',name:'Altimeter Dial',desc:'Traditional altimeter',icon:'fa-clock',defaultSize:{w:120,h:120},defaults:{mavSource:'VFR_HUD.alt',tickEdgeDistance:0,labelInset:0,bgColor:'#040810',handColor100:'#ffffff',handColor1000:'#ff9d3a',digitalColor:'#5fe88a',tickColor:'#e8eef5',labelColor:'#e8eef5',borderColor:'#3a4555',hubColor:'#3a4555',showHub:true,showDigital:true,showLabels:true,rotation:0}},
+  {type:'altimeter-dial',name:'Altimeter Dial',desc:'Three hands: 1, 10 and 100 m',icon:'fa-clock',defaultSize:{w:120,h:120},defaults:{mavSource:'VFR_HUD.alt',tickEdgeDistance:0,labelInset:0,bgColor:'#040810',handColor1:'#ffffff',handColor10:'#4dd2c9',handColor100:'#ff9d3a',digitalColor:'#5fe88a',tickColor:'#e8eef5',labelColor:'#e8eef5',borderColor:'#3a4555',hubColor:'#3a4555',showHub:true,showDigital:true,showLabels:true,rotation:0}},
   {type:'altimeter-tape',name:'Altimeter Tape',desc:'Vertical altitude',icon:'fa-ruler-vertical',defaultSize:{w:60,h:200},defaults:{mavSource:'VFR_HUD.alt',min:0,max:1000,unit:'m',bgColor:'#040810',pointerColor:'#4dd2c9',textColor:'#ffffff',tickColor:'#7a8898',borderColor:'#2a3340',boxBgColor:'#4dd2c9',valueTextColor:'#040810',showValue:true,showUnit:true,showLabels:true,rotation:0}},
   {type:'vsi-tape',name:'VSI Tape',desc:'Vertical speed tape',icon:'fa-ruler-vertical',defaultSize:{w:60,h:200},defaults:{mavSource:'VFR_HUD.climb',min:-10,max:10,unit:'m/s',bgColor:'#040810',pointerColor:'#4dd2c9',textColor:'#ffffff',tickColor:'#7a8898',borderColor:'#2a3340',boxBgColor:'#4dd2c9',valueTextColor:'#040810',showValue:true,showUnit:true,showLabels:true,rotation:0}},
   {type:'static-text',name:'Static Text',desc:'Custom fixed text label',icon:'fa-font',defaultSize:{w:100,h:30},defaults:{text:'Label',textColor:'#ffffff',bgColor:'transparent',borderColor:'#3a4555',showBorder:false,align:'center',rotation:0}},
@@ -978,7 +978,7 @@ function init(){
 function addDefaultInstruments(){
   addInstrument('artificial-horizon',10,10,100,100,{mavSource:'ATTITUDE.roll',mavSource2:'ATTITUDE.pitch',ahShape:'circle',bgColor:'#3a6db5',groundColor:'#6b4226',lineColor:'#ffffff',refColor:'#ff9d3a',showPitchLadder:true,rotation:0});
   addInstrument('compass',120,10,90,90,{mavSource:'VFR_HUD.heading',showLabels:true,showHeadingText:true,showTicks:true,tickEdgeDistance:0,labelInset:0,bgColor:'#040810',pointerColor:'#ff9d3a',textColor:'#ffffff',tickColor:'#ffffff',borderColor:'#3a4555',hubColor:'#3a4555',showHub:true,rotation:0});
-  addInstrument('altimeter-dial',220,10,100,100,{mavSource:'VFR_HUD.alt',tickEdgeDistance:0,labelInset:0,bgColor:'#040810',handColor100:'#ffffff',handColor1000:'#ff9d3a',digitalColor:'#5fe88a',tickColor:'#e8eef5',labelColor:'#e8eef5',borderColor:'#3a4555',hubColor:'#3a4555',showHub:true,showDigital:true,showLabels:true,rotation:0});
+  addInstrument('altimeter-dial',220,10,100,100,{mavSource:'VFR_HUD.alt',tickEdgeDistance:0,labelInset:0,bgColor:'#040810',handColor1:'#ffffff',handColor10:'#4dd2c9',handColor100:'#ff9d3a',digitalColor:'#5fe88a',tickColor:'#e8eef5',labelColor:'#e8eef5',borderColor:'#3a4555',hubColor:'#3a4555',showHub:true,showDigital:true,showLabels:true,rotation:0});
   addInstrument('turn-coordinator',10,120,100,100,{mavSource:'ATTITUDE.roll',slipSource:'SIM_STATE.slip',bgColor:'#040810',pointerColor:'#ff9d3a',markColor:'#ffffff',tubeColor:'#1c232e',ballColor:'#ffffff',rotation:0});
   addInstrument('arc-gauge',265,120,50,50,{mavSource:'SYS_STATUS.voltage',min:9,max:13,unit:'V',label:'BAT',color:'#5fe88a',bgColor:'#040810',trackColor:'#2a3340',labelColor:'#e8eef5',tickColor:'#7a8898',digits:1,arcSweep:'270',sweepAngle:270,valuePos:'center',showLabels:false,rotation:0});
   state.selectedId=null;
@@ -1161,7 +1161,33 @@ function fitToView(){
 // ============================================================
 // INSTRUMENT MANAGEMENT
 // ============================================================
+// The altimeter used to have two hands (100 and 1000 per number). Now it has
+// three (1, 10 and 100). Older designs keep their look: the colour of the long
+// hand goes to the 1s hand, the colour of the short one to the 100s hand.
+function upgradeAltimeter(c){
+  if(!c||c.handColor1!==undefined) return c;
+  const long=c.handColor100||'#ffffff', short=c.handColor1000||'#ff9d3a';
+  const hex=/^#[0-9a-f]{6}$/i, ch=(v,i)=>parseInt(v.substr(i,2),16);
+  c.handColor1=long;
+  c.handColor10=hex.test(long)&&hex.test(short)?'#'+[1,3,5].map(i=>Math.round((ch(long,i)+ch(short,i))/2).toString(16).padStart(2,'0')).join(''):long;
+  c.handColor100=short;
+  if(c.hand100Len!==undefined) c.hand1Len=c.hand100Len;
+  if(c.hand100Back!==undefined) c.hand1Back=c.hand100Back;
+  ['hand100Len','hand100Back','hand1000Len','hand1000Back','handColor1000'].forEach(k=>delete c[k]);
+  return c;
+}
+// Shared by the preview and the generated code: value of one number on the
+// dial, colour, length, tail and width. The longest hand is drawn last.
+function altimeterHands(c){
+  const v=(k,d)=>c[k]!==undefined&&c[k]!==''?String(c[k]):d;
+  return [
+    {per:100,color:c.handColor100||'#ff9d3a',len:v('hand100Len','max(10,r*0.42)'),back:v('hand100Back','0'),width:Math.max(1,Math.min(9,parseInt(c.hand100Width)||3))},
+    {per:10, color:c.handColor10||'#4dd2c9', len:v('hand10Len','max(14,r*0.64)'), back:v('hand10Back','0'), width:Math.max(1,Math.min(9,parseInt(c.hand10Width)||2))},
+    {per:1,  color:c.handColor1||'#ffffff',  len:v('hand1Len','r-10'),            back:v('hand1Back','r*0.12'), width:Math.max(1,Math.min(9,parseInt(c.hand1Width)||1))}
+  ];
+}
 function addInstrument(type,x,y,w,h,config){
+  if(type==='altimeter-dial') upgradeAltimeter(config);
   const inst={id:state.nextId++,type,x,y,w,h,config:{...config}};
   if(inst.config.rotation===undefined) inst.config.rotation=0;
   state.instruments.push(inst);
@@ -2094,8 +2120,10 @@ function renderProperties(){
     html+=`<div class="field"><label class="field-label">Border Width (px)</label><input type="number" data-cfg="borderWidth" value="${c.borderWidth!==undefined?c.borderWidth:1}" min="0" max="20"></div>`;
   } else if(inst.type==='altimeter-dial'){
     html+=colorField('Background','bgColor',c.bgColor||'#040810');
-    html+=colorField('100s Hand Color','handColor100',c.handColor100||'#ffffff');
-    html+=colorField('1000s Hand Color','handColor1000',c.handColor1000||'#ff9d3a');
+    upgradeAltimeter(c);
+    html+=colorField('1s Hand Color','handColor1',c.handColor1||'#ffffff');
+    html+=colorField('10s Hand Color','handColor10',c.handColor10||'#4dd2c9');
+    html+=colorField('100s Hand Color','handColor100',c.handColor100||'#ff9d3a');
     html+=colorField('Digital Color','digitalColor',c.digitalColor||'#5fe88a');
     html+=colorField('Tick Color','tickColor',c.tickColor||'#e8eef5');
     html+=colorField('Minor Tick Color','minorTickColor',c.minorTickColor||'#5a6878');
@@ -2111,10 +2139,11 @@ function renderProperties(){
     html+=`<div class="field-row"><div class="field"><label class="field-label">Major Tick Length</label><input type="number" data-cfg="majorTickLen" value="${c.majorTickLen!==undefined?c.majorTickLen:12}" min="1" max="40"></div><div class="field"><label class="field-label">Minor Tick Length</label><input type="number" data-cfg="minorTickLen" value="${c.minorTickLen!==undefined?c.minorTickLen:5}" min="1" max="40"></div></div>`;
     html+=`<div class="field"><label class="field-label">Border Width (px)</label><input type="number" data-cfg="borderWidth" value="${c.borderWidth!==undefined?c.borderWidth:2}" min="0" max="20"></div>`;
     html+=gaugeTextSection(c,[['digital','Digital Readout'],['scale','Tick Numbers']],true);
-    html+=`<div class="prop-section-title" style="font-size:10px;margin-top:6px"><i class="fa fa-clock"></i> 100s Hand</div>`;
-    html+=`<div class="field-row"><div class="field"><label class="field-label">Length (px from center)</label><input type="number" data-cfg="hand100Len" value="${c.hand100Len!==undefined?c.hand100Len:''}" placeholder="auto" min="1" max="200"></div><div class="field"><label class="field-label">Back Overhang (px)</label><input type="number" data-cfg="hand100Back" value="${c.hand100Back!==undefined?c.hand100Back:''}" placeholder="auto" min="0" max="100"></div></div>`;
-    html+=`<div class="prop-section-title" style="font-size:10px;margin-top:6px"><i class="fa fa-clock"></i> 1000s Hand</div>`;
-    html+=`<div class="field-row"><div class="field"><label class="field-label">Length (px from center)</label><input type="number" data-cfg="hand1000Len" value="${c.hand1000Len!==undefined?c.hand1000Len:''}" placeholder="auto" min="1" max="200"></div><div class="field"><label class="field-label">Back Overhang (px)</label><input type="number" data-cfg="hand1000Back" value="${c.hand1000Back!==undefined?c.hand1000Back:''}" placeholder="auto" min="0" max="100"></div></div>`;
+    [[1,1],[10,2],[100,3]].forEach(([n,wd])=>{
+      const f=(label,key,ph,min,max)=>`<div class="field"><label class="field-label">${label}</label><input type="number" data-cfg="${key}" value="${c[key]!==undefined?c[key]:''}" placeholder="${ph}" min="${min}" max="${max}"></div>`;
+      html+=`<div class="prop-section-title" style="font-size:10px;margin-top:6px"><i class="fa fa-clock"></i> ${n}s Hand (px)</div>`;
+      html+=`<div class="field-row">${f('Length','hand'+n+'Len','auto',1,200)}${f('Tail','hand'+n+'Back','auto',0,100)}${f('Width','hand'+n+'Width',wd,1,9)}</div>`;
+    });
   } else if(inst.type==='altimeter-tape'||inst.type==='airspeed-tape'||inst.type==='vsi-tape'||inst.type==='tape'||inst.type==='heading-tape'){
     html+=colorField('Background','bgColor',c.bgColor||'#040810');
     html+=colorField('Pointer Color','pointerColor',c.pointerColor||'#4dd2c9');
@@ -5056,6 +5085,7 @@ function drawCompass(ctx,w,h,heading,c){
 }
 
 function drawAltimeterDial(ctx,w,h,altitude,c){
+  upgradeAltimeter(c);
   const cx=FL(w/2),cy=FL(h/2);
   const r=Math.max(8,FL(Math.min(w,h)/2)-2);
   const edgeDist=c.tickEdgeDistance||0;
@@ -5085,23 +5115,21 @@ function drawAltimeterDial(ctx,w,h,altitude,c){
     }
   }
 
-  const alt100=altitude%1000;
-  const ang100=-Math.PI/2+(alt100/1000)*Math.PI*2;
-  const hand100Len=c.hand100Len!==undefined?c.hand100Len:r-10;
-  const hand100Back=c.hand100Back!==undefined?c.hand100Back:r*0.12;
-  bresenhamLine(ctx, cx-Math.cos(ang100)*hand100Back, cy-Math.sin(ang100)*hand100Back,
-                     cx+Math.cos(ang100)*hand100Len,  cy+Math.sin(ang100)*hand100Len, c.handColor100||'#ffffff');
-
-  const alt1000=altitude%10000;
-  const ang1000=-Math.PI/2+(alt1000/10000)*Math.PI*2;
-  const hand1000Len=c.hand1000Len!==undefined?c.hand1000Len:r-22;
-  const hand1000Back=c.hand1000Back!==undefined?c.hand1000Back:r*0.15;
-  bresenhamLine(ctx, cx-Math.cos(ang1000)*hand1000Back, cy-Math.sin(ang1000)*hand1000Back,
-                     cx+Math.cos(ang1000)*hand1000Len,  cy+Math.sin(ang1000)*hand1000Len, c.handColor1000||'#ff9d3a');
+  // One number on the dial is 1, 10 or 100; a full turn is ten times that.
+  const px=e=>e.startsWith('max(')?Math.max(...e.slice(4,-1).split(',').map(px)):e.startsWith('r*')?r*parseFloat(e.slice(2)):e.startsWith('r-')?r-parseFloat(e.slice(2)):parseFloat(e)||0;
+  altimeterHands(c).forEach(hd=>{
+    const turn=hd.per*10, a=-Math.PI/2+((altitude%turn)/turn)*Math.PI*2, ca=Math.cos(a), sa=Math.sin(a);
+    const len=px(hd.len), back=px(hd.back), steep=Math.abs(sa)>Math.abs(ca), k0=-FL((hd.width-1)/2);
+    for(let k=k0;k<k0+hd.width;k++){
+      const ox=steep?k:0, oy=steep?0:k;
+      bresenhamLine(ctx, cx+ox-ca*back, cy+oy-sa*back, cx+ox+ca*len, cy+oy+sa*len, hd.color);
+    }
+  });
 
   if(c.showHub!==false){
-    bresenhamFillCircle(ctx,cx,cy,5,c.hubColor||'#3a4555');
-    bresenhamCircle(ctx,cx,cy,5,c.handColor1000||'#ff9d3a');
+    const hr=Math.max(3,Math.min(5,FL(r*0.16)));
+    bresenhamFillCircle(ctx,cx,cy,hr,c.hubColor||'#3a4555');
+    bresenhamCircle(ctx,cx,cy,hr,c.handColor100||'#ff9d3a');
   }
 
   if(c.showDigital!==false)
@@ -8886,8 +8914,6 @@ function generateInstrumentCode(inst, i) {
     if(c.ballColor) L.push(`  uint16_t ballColor  = ${hexTo565Const(c.ballColor)};`);
   }
   if(c.arcColor||inst.type==='groundspeed-dial') L.push(`  uint16_t arcColor   = ${hexTo565Const(c.arcColor)};`);
-  if(c.handColor100||inst.type==='altimeter-dial')  L.push(`  uint16_t hand100    = ${hexTo565Const(c.handColor100||'#ffffff')};`);
-  if(c.handColor1000||inst.type==='altimeter-dial') L.push(`  uint16_t hand1000   = ${hexTo565Const(c.handColor1000||'#ff9d3a')};`);
   if(c.digitalColor||inst.type==='altimeter-dial')  L.push(`  uint16_t digColor   = ${hexTo565Const(c.digitalColor||'#5fe88a')};`);
   if(inst.type==='compass'||inst.type==='heading-tape'||inst.type==='heading-arc') L.push(`  uint16_t northColor = ${hexTo565Const(c.northColor||'#ff5c5c')};`);
   else if(c.northColor) L.push(`  uint16_t northColor = ${hexTo565Const(c.northColor)};`);
@@ -9276,7 +9302,8 @@ function generateInstrumentCode(inst, i) {
     L.push(`  }`);
   }
   else if (inst.type === 'altimeter-dial') {
-    L.push(`  // --- Altimeter (analog dial) ---`);
+    upgradeAltimeter(c);
+    L.push(`  // --- Altimeter (analog dial): hands for 1, 10 and 100 per number ---`);
     L.push(`  float altRaw = ${mavRaw(c.mavSource)}, altitude = nz(altRaw);`);
     L.push(`  int edgeDist = ${c.tickEdgeDistance||0};`);
     L.push(`  int labelInset = ${c.labelInset||0};`);
@@ -9309,15 +9336,19 @@ function generateInstrumentCode(inst, i) {
     L.push(`  uint16_t minorTickColor = ${hexTo565Const(c.minorTickColor||'#5a6878')};`);
     L.push(`  for (int i = 0; i < 50; i++) { uint16_t tc = (i % 5 == 0) ? tickColor : minorTickColor; if (tc != C_TRANSPARENT) GFX.drawLine(_tx1[i], _ty1[i], _tx2[i], _ty2[i], tc); }`);
     L.push(`  if (showLabels) for (int i = 0; i < 10; i++) { char lb[2] = {(char)('0'+i), 0}; ${txt('lb','scale','r*0.16f','_lx[i]','_ly[i]',1,1,'labelColor')} }`);
-    L.push(`  float alt100 = fmodf(altitude, 1000.0f);`);
-    L.push(`  float ang100 = (-90 + (alt100 / 1000.0) * 360 + rot) * PI / 180;`);
-    L.push(`  if (hand100 != C_TRANSPARENT) { float h100Len = ${c.hand100Len!==undefined?c.hand100Len:'r-10.0f'}, h100Back = ${c.hand100Back!==undefined?c.hand100Back:'r*0.12f'};`);
-    L.push(`    GFX.drawLine(cx-cosf(ang100)*h100Back, cy-sinf(ang100)*h100Back, cx+cosf(ang100)*h100Len, cy+sinf(ang100)*h100Len, hand100); }`);
-    L.push(`  float alt1000 = fmodf(altitude, 10000.0f);`);
-    L.push(`  float ang1000 = (-90 + (alt1000 / 10000.0) * 360 + rot) * PI / 180;`);
-    L.push(`  if (hand1000 != C_TRANSPARENT) { float h1000Len = ${c.hand1000Len!==undefined?c.hand1000Len:'r-22.0f'}, h1000Back = ${c.hand1000Back!==undefined?c.hand1000Back:'r*0.15f'};`);
-    L.push(`    GFX.drawLine(cx-cosf(ang1000)*h1000Back, cy-sinf(ang1000)*h1000Back, cx+cosf(ang1000)*h1000Len, cy+sinf(ang1000)*h1000Len, hand1000); }`);
-    L.push(`  if (showHub) { if (hubColor != C_TRANSPARENT) GFX.fillCircle(cx, cy, 5, hubColor); if (hand1000 != C_TRANSPARENT) GFX.drawCircle(cx, cy, 5, hand1000); }`);
+    L.push(`  // turn: altitude of one full turn, wid: hand width in pixels`);
+    L.push(`  auto altHand = [&](float turn, float len, float back, int wid, uint16_t col) {`);
+    L.push(`    if (col == C_TRANSPARENT) return;`);
+    L.push(`    float a = (-90 + (fmodf(altitude, turn) / turn) * 360 + rot) * PI / 180, ca = cosf(a), sa = sinf(a);`);
+    L.push(`    bool steep = fabsf(sa) > fabsf(ca);`);
+    L.push(`    for (int k = -((wid-1)/2), n = 0; n < wid; k++, n++) {`);
+    L.push(`      int ox = steep ? k : 0, oy = steep ? 0 : k;`);
+    L.push(`      GFX.drawLine(cx+ox-ca*back, cy+oy-sa*back, cx+ox+ca*len, cy+oy+sa*len, col);`);
+    L.push(`    }`);
+    L.push(`  };`);
+    const cpp=e=>e.startsWith('max(')?`fmaxf(${e.slice(4,-1).split(',').map(cpp).join(', ')})`:e.startsWith('r*')?e+'f':e.startsWith('r-')?e+'.0f':(parseFloat(e)||0).toFixed(1)+'f';
+    altimeterHands(c).forEach(hd=>L.push(`  altHand(${hd.per*10}.0f, ${cpp(hd.len)}, ${cpp(hd.back)}, ${hd.width}, ${hexTo565Const(hd.color)});`));
+    L.push(`  if (showHub) { int hr = constrain((int)(r*0.16f), 3, 5); if (hubColor != C_TRANSPARENT) GFX.fillCircle(cx, cy, hr, hubColor); if (${hexTo565Const(c.handColor100||'#ff9d3a')} != C_TRANSPARENT) GFX.drawCircle(cx, cy, hr, ${hexTo565Const(c.handColor100||'#ff9d3a')}); }`);
     L.push(`  if (showDigital) { char dbuf[16]; snprintf(dbuf, sizeof(dbuf), "%ld %s", lroundf(altitude), ${cstr(c.unit||'m')}); if (isnan(altRaw)) strcpy(dbuf, "--"); ${txt('dbuf','digital','r*0.14f','cx','cy + r*0.55f',1,1,'digColor',valueBox,3,2)} }`);
   }
   else if (inst.type === 'altimeter-tape' || inst.type === 'airspeed-tape' || inst.type === 'tape' || inst.type === 'groundspeed-tape' || inst.type === 'vsi-tape') {
