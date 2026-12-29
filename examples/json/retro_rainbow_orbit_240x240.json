@@ -1,0 +1,454 @@
+{
+  "screenW": 240,
+  "screenH": 240,
+  "orientation": 0,
+  "panelId": "240x240",
+  "screenBgColor": "#08061a",
+  "hw": {
+    "board": "rp2040",
+    "speed": "133",
+    "uart": "Serial1",
+    "baud": "57600",
+    "debugSerial": "Serial",
+    "rx": "1",
+    "tx": "0",
+    "cs": "5",
+    "dc": "4",
+    "rst": "6",
+    "sck": "2",
+    "mosi": "3",
+    "bl": "7",
+    "spiMhz": "62.5",
+    "rgbLed": "on",
+    "rgbLedPin": "16",
+    "demoMode": "on",
+    "colorDepth": "16",
+    "useFramebuffer": "auto",
+    "sda": "4",
+    "scl": "5",
+    "i2cAddr": "0x3C"
+  },
+  "instruments": [
+    {
+      "type": "segment-ring",
+      "x": 1,
+      "y": 1,
+      "w": 238,
+      "h": 238,
+      "config": {
+        "mavSource": "VFR_HUD.throttle",
+        "min": 0,
+        "max": 100,
+        "unit": "",
+        "label": "",
+        "digits": 0,
+        "color": "#ff2e88",
+        "endColor": "#ffb01f",
+        "trackColor": "#2b0f2e",
+        "bgColor": "transparent",
+        "tipColor": "#ffffff",
+        "ringColor": "transparent",
+        "labelColor": "transparent",
+        "textColor": "transparent",
+        "segments": 72,
+        "sweepAngle": 270,
+        "startOffset": 0,
+        "ringThickness": 11,
+        "segWidth": 3,
+        "showValue": false,
+        "showUnit": false,
+        "showLabel": false,
+        "showInnerRing": false,
+        "showEndTicks": false,
+        "mirrored": false,
+        "rotation": 0
+      }
+    },
+    {
+      "type": "segment-ring",
+      "x": 16,
+      "y": 16,
+      "w": 208,
+      "h": 208,
+      "config": {
+        "mavSource": "SYS_STATUS.battery_remaining",
+        "min": 0,
+        "max": 100,
+        "unit": "",
+        "label": "",
+        "digits": 0,
+        "color": "#ffe93d",
+        "endColor": "#2dff8e",
+        "trackColor": "#1f2b14",
+        "bgColor": "transparent",
+        "tipColor": "#ffffff",
+        "ringColor": "transparent",
+        "labelColor": "transparent",
+        "textColor": "transparent",
+        "segments": 64,
+        "sweepAngle": 270,
+        "startOffset": 0,
+        "ringThickness": 11,
+        "segWidth": 3,
+        "showValue": false,
+        "showUnit": false,
+        "showLabel": false,
+        "showInnerRing": false,
+        "showEndTicks": false,
+        "mirrored": false,
+        "rotation": 0
+      }
+    },
+    {
+      "type": "segment-ring",
+      "x": 31,
+      "y": 31,
+      "w": 178,
+      "h": 178,
+      "config": {
+        "mavSource": "RC_CHANNELS.rssi",
+        "min": 0,
+        "max": 100,
+        "unit": "",
+        "label": "",
+        "digits": 0,
+        "color": "#22e6ff",
+        "endColor": "#8a4dff",
+        "trackColor": "#10203c",
+        "bgColor": "transparent",
+        "tipColor": "#ffffff",
+        "ringColor": "transparent",
+        "labelColor": "transparent",
+        "textColor": "transparent",
+        "segments": 56,
+        "sweepAngle": 270,
+        "startOffset": 0,
+        "ringThickness": 11,
+        "segWidth": 3,
+        "showValue": false,
+        "showUnit": false,
+        "showLabel": false,
+        "showInnerRing": false,
+        "showEndTicks": false,
+        "mirrored": false,
+        "rotation": 0
+      }
+    },
+    {
+      "type": "artificial-horizon",
+      "x": 49,
+      "y": 45,
+      "w": 143,
+      "h": 143,
+      "config": {
+        "mavSource": "ATTITUDE.roll",
+        "mavSource2": "ATTITUDE.pitch",
+        "ahShape": "circle",
+        "bgColor": "#2b6bff",
+        "groundColor": "#ff5a36",
+        "lineColor": "#ffffff",
+        "refColor": "#ffe93d",
+        "borderColor": "#ffffff",
+        "borderWidth": 2,
+        "showPitchLadder": true,
+        "showRollTicks": true,
+        "showRollTriangle": true,
+        "refSymbolStyle": "wings-dot",
+        "rotation": 0
+      }
+    },
+    {
+      "type": "shape-rectangle",
+      "x": 66,
+      "y": 176,
+      "w": 108,
+      "h": 64,
+      "config": {
+        "fillColor": "#08061a",
+        "outlineColor": "transparent",
+        "outlineWidth": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "type": "shape-rectangle",
+      "x": 66,
+      "y": 176,
+      "w": 18,
+      "h": 4,
+      "config": {
+        "fillColor": "#ff2e88",
+        "outlineColor": "transparent",
+        "outlineWidth": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "type": "shape-rectangle",
+      "x": 84,
+      "y": 176,
+      "w": 18,
+      "h": 4,
+      "config": {
+        "fillColor": "#ffb01f",
+        "outlineColor": "transparent",
+        "outlineWidth": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "type": "shape-rectangle",
+      "x": 102,
+      "y": 176,
+      "w": 18,
+      "h": 4,
+      "config": {
+        "fillColor": "#ffe93d",
+        "outlineColor": "transparent",
+        "outlineWidth": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "type": "shape-rectangle",
+      "x": 120,
+      "y": 176,
+      "w": 18,
+      "h": 4,
+      "config": {
+        "fillColor": "#2dff8e",
+        "outlineColor": "transparent",
+        "outlineWidth": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "type": "shape-rectangle",
+      "x": 138,
+      "y": 176,
+      "w": 18,
+      "h": 4,
+      "config": {
+        "fillColor": "#22e6ff",
+        "outlineColor": "transparent",
+        "outlineWidth": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "type": "shape-rectangle",
+      "x": 156,
+      "y": 176,
+      "w": 18,
+      "h": 4,
+      "config": {
+        "fillColor": "#8a4dff",
+        "outlineColor": "transparent",
+        "outlineWidth": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "type": "static-text",
+      "x": 62,
+      "y": 184,
+      "w": 42,
+      "h": 10,
+      "config": {
+        "text": "SPEED",
+        "textColor": "#22e6ff",
+        "bgColor": "transparent",
+        "borderColor": "transparent",
+        "showBorder": false,
+        "align": "center",
+        "textSize": "8",
+        "rotation": 0
+      }
+    },
+    {
+      "type": "text-value",
+      "x": 62,
+      "y": 195,
+      "w": 42,
+      "h": 18,
+      "config": {
+        "mavSource": "VFR_HUD.airspeed",
+        "mavMultiply": 1,
+        "min": 0,
+        "max": 100,
+        "unit": "",
+        "digits": 0,
+        "color": "#ffffff",
+        "bgColor": "transparent",
+        "label": "",
+        "showLabel": false,
+        "showUnit": false,
+        "showBorder": false,
+        "borderColor": "transparent",
+        "valueAlign": "center",
+        "valueSize": "16",
+        "labelColor": "#ffffff",
+        "valueDY": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "type": "static-text",
+      "x": 104,
+      "y": 184,
+      "w": 76,
+      "h": 10,
+      "config": {
+        "text": "ALT",
+        "textColor": "#ffe93d",
+        "bgColor": "transparent",
+        "borderColor": "transparent",
+        "showBorder": false,
+        "align": "center",
+        "textSize": "8",
+        "rotation": 0
+      }
+    },
+    {
+      "type": "text-value",
+      "x": 104,
+      "y": 195,
+      "w": 76,
+      "h": 26,
+      "config": {
+        "mavSource": "GLOBAL_POSITION_INT.relative_alt",
+        "mavMultiply": 1,
+        "min": 0,
+        "max": 100,
+        "unit": "",
+        "digits": 0,
+        "color": "#ffffff",
+        "bgColor": "transparent",
+        "label": "",
+        "showLabel": false,
+        "showUnit": false,
+        "showBorder": false,
+        "borderColor": "transparent",
+        "valueAlign": "center",
+        "valueSize": "24",
+        "labelColor": "#ffffff",
+        "valueDY": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "type": "mode-indicator",
+      "x": 66,
+      "y": 223,
+      "w": 108,
+      "h": 14,
+      "config": {
+        "mavSource": "HEARTBEAT.custom_mode",
+        "bgColor": "transparent",
+        "borderColor": "transparent",
+        "borderWidth": 0,
+        "textColor": "#ff7ac0",
+        "showText": true,
+        "modeSize": "8",
+        "rotation": 0
+      }
+    },
+    {
+      "type": "static-text",
+      "x": 6,
+      "y": 216,
+      "w": 26,
+      "h": 10,
+      "config": {
+        "text": "THR",
+        "textColor": "#ff5a9c",
+        "bgColor": "transparent",
+        "borderColor": "transparent",
+        "showBorder": false,
+        "align": "center",
+        "textSize": "8",
+        "rotation": 0
+      }
+    },
+    {
+      "type": "static-text",
+      "x": 6,
+      "y": 227,
+      "w": 26,
+      "h": 10,
+      "config": {
+        "text": "BAT",
+        "textColor": "#c9ff57",
+        "bgColor": "transparent",
+        "borderColor": "transparent",
+        "showBorder": false,
+        "align": "center",
+        "textSize": "8",
+        "rotation": 0
+      }
+    },
+    {
+      "type": "static-text",
+      "x": 34,
+      "y": 227,
+      "w": 26,
+      "h": 10,
+      "config": {
+        "text": "SIG",
+        "textColor": "#22e6ff",
+        "bgColor": "transparent",
+        "borderColor": "transparent",
+        "showBorder": false,
+        "align": "center",
+        "textSize": "8",
+        "rotation": 0
+      }
+    },
+    {
+      "type": "text-value",
+      "x": 176,
+      "y": 214,
+      "w": 60,
+      "h": 10,
+      "config": {
+        "mavSource": "SYS_STATUS.voltage",
+        "mavMultiply": 1,
+        "min": 0,
+        "max": 100,
+        "unit": "",
+        "digits": 1,
+        "color": "#ffffff",
+        "bgColor": "transparent",
+        "label": "",
+        "showLabel": false,
+        "showUnit": false,
+        "showBorder": false,
+        "borderColor": "transparent",
+        "valueAlign": "center",
+        "valueSize": "8",
+        "labelColor": "#ffffff",
+        "valueDY": 1,
+        "rotation": 0
+      }
+    },
+    {
+      "type": "static-text",
+      "x": 176,
+      "y": 226,
+      "w": 60,
+      "h": 10,
+      "config": {
+        "text": "VOLTS",
+        "textColor": "#c9ff57",
+        "bgColor": "transparent",
+        "borderColor": "transparent",
+        "showBorder": false,
+        "align": "center",
+        "textSize": "8",
+        "rotation": 0
+      }
+    }
+  ],
+  "customTemplates": [],
+  "ledStrips": []
+}

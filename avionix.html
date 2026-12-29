@@ -677,6 +677,7 @@ const STANDARD_INSTRUMENTS = [
   {type:'shape-screw',name:'Screw Head',desc:'Panel rivet / screw detail',icon:'fa-compact-disc',category:'Decoration',defaultSize:{w:20,h:20},defaults:{headColor:'#8a94a3',slotColor:'#3a4555',slotStyle:'flat',rotation:0}},
   {type:'hud-frame',name:'HUD Frame',desc:'Sci-fi cut-corner frame with accent brackets (lines only, very cheap)',icon:'fa-vector-square',category:'Decoration',defaultSize:{w:120,h:60},defaults:{lineColor:'#1b4f9c',accentColor:'#38e8ff',fillColor:'transparent',innerColor:'#0f2f5e',chamfer:10,lineWidth:1,bracketLen:16,showInner:true,innerGap:3,cutTL:true,cutTR:false,cutBR:true,cutBL:false,rotation:0}},
   {type:'template-image',name:'Background Template',desc:'Reference image to trace/align instruments over - editor only, not included in the exported sketch',icon:'fa-image',category:'Decoration',defaultSize:{w:200,h:150},defaults:{imageData:'',locked:false,rotation:0,opacity:100}}
+  ,{type:'attitude-sphere',name:'Attitude Sphere',desc:'3D globe turning with yaw, pitch and roll',icon:'fa-globe',defaultSize:{w:140,h:160},defaults:{mavSource:'ATTITUDE.roll',mavSource2:'ATTITUDE.pitch',mavSource3:'VFR_HUD.heading',skyColor:'#1c6dff',groundColor:'#7a1fd0',gridColor:'#8fe9ff',horizonColor:'#ffffff',northColor:'#ff5c5c',yawColor:'#38e8ff',pitchColor:'#ffe14d',rollColor:'#ff4fd8',refColor:'#ff9d3a',ringColor:'#2a4a7a',labelColor:'#9fb4d0',bgColor:'transparent',showHighlight:true,showYawRing:true,showLadder:true,showRollScale:true,showValues:true,rotation:0}}
   ,{type:'segment-ring',name:'Segment Ring',desc:'Segmented sci-fi ring gauge with colour gradient',icon:'fa-circle-notch',defaultSize:{w:80,h:80},defaults:{mavSource:'VFR_HUD.throttle',min:0,max:100,unit:'%',label:'THR',digits:0,color:'#38e8ff',endColor:'#2f7bff',trackColor:'#0b1f3a',bgColor:'transparent',tipColor:'#ffffff',ringColor:'#1b4f9c',labelColor:'#7fb8ff',textColor:'#e8f6ff',segments:24,sweepAngle:270,startOffset:0,ringThickness:8,segWidth:0,showValue:true,showUnit:true,showLabel:true,showInnerRing:true,showEndTicks:true,mirrored:false,rotation:0}}
   ,{type:'stick-position',name:'Stick Position',desc:'RC transmitter stick position (2 channels)',icon:'fa-square-full',defaultSize:{w:100,h:100},defaults:{mavSourceH:'RC_CHANNELS.chan1_raw',mavSourceV:'RC_CHANNELS.chan2_raw',reverseH:false,reverseV:false,squareColor:'#040810',squareBorderColor:'#3a4555',squareBorderWidth:2,circleColor:'#5fe88a',circleBorderColor:'#1a3d2e',circleBorderWidth:2,circleSize:20,rotation:0}}
 ];
@@ -1913,7 +1914,7 @@ function renderProperties(){
   const isTemplateImage = inst.type==='template-image';
   const rotationUnsupported = ['altimeter-tape','airspeed-tape','tape','heading-tape','heading-arc','vsi-tape',
     'groundspeed-tape','mode-indicator','bar-gauge','text-value','home-distance','static-text','status-text',
-    'shape-line' /* angle is already fully controlled by its endpoint percentages */,'segment-ring','hud-frame'].includes(inst.type);
+    'shape-line' /* angle is already fully controlled by its endpoint percentages */,'segment-ring','hud-frame','attitude-sphere'].includes(inst.type);
   if(rotationUnsupported && c.rotation){ c.rotation=0; if(inst.element) inst.element.style.transform='rotate(0deg)'; }
 
   let html=`
@@ -1976,6 +1977,10 @@ function renderProperties(){
   } else if(inst.type==='artificial-horizon'){
     html+=mavlinkField('Roll Source','mavSource',c.mavSource,c);
     html+=mavlinkField('Pitch Source','mavSource2',c.mavSource2,c);
+  } else if(inst.type==='attitude-sphere'){
+    html+=mavlinkField('Yaw Source','mavSource3',c.mavSource3,c);
+    html+=mavlinkField('Pitch Source','mavSource2',c.mavSource2,c);
+    html+=mavlinkField('Roll Source','mavSource',c.mavSource,c);
   } else if(inst.type==='turn-coordinator'){
     html+=mavlinkField('Roll/Rate Source','mavSource',c.mavSource,c);
     html+=mavlinkField('Slip Source','slipSource',c.slipSource,c);
@@ -2359,6 +2364,26 @@ function renderProperties(){
     html+=`<div class="field-row"><div class="field"><label class="field-label">Start X (%)</label><input type="number" data-cfg="x1Pct" value="${c.x1Pct!==undefined?c.x1Pct:0}" min="0" max="100"></div><div class="field"><label class="field-label">Start Y (%)</label><input type="number" data-cfg="y1Pct" value="${c.y1Pct!==undefined?c.y1Pct:50}" min="0" max="100"></div></div>`;
     html+=`<div class="field-row"><div class="field"><label class="field-label">End X (%)</label><input type="number" data-cfg="x2Pct" value="${c.x2Pct!==undefined?c.x2Pct:100}" min="0" max="100"></div><div class="field"><label class="field-label">End Y (%)</label><input type="number" data-cfg="y2Pct" value="${c.y2Pct!==undefined?c.y2Pct:50}" min="0" max="100"></div></div>`;
     html+=`<div style="font-size:10px;color:var(--muted);margin-top:4px">Position within the instrument's own box, as a percentage of its width/height - this is what gives the line its angle, rather than a separate rotation control.</div>`;
+  } else if(inst.type==='attitude-sphere'){
+    html+=colorField('Sky','skyColor',c.skyColor||'#1c6dff');
+    html+=colorField('Ground','groundColor',c.groundColor||'#7a1fd0');
+    html+=colorField('Grid Lines','gridColor',c.gridColor||'#8fe9ff');
+    html+=colorField('Horizon Line','horizonColor',c.horizonColor||'#ffffff');
+    html+=colorField('North','northColor',c.northColor||'#ff5c5c');
+    html+=colorField('Yaw (ring around the globe)','yawColor',c.yawColor||'#38e8ff');
+    html+=colorField('Pitch (ladder on the globe)','pitchColor',c.pitchColor||'#ffe14d');
+    html+=colorField('Roll (scale and pointer)','rollColor',c.rollColor||'#ff4fd8');
+    html+=colorField('Aircraft Symbol','refColor',c.refColor||'#ff9d3a');
+    html+=colorField('Outer Ring','ringColor',c.ringColor||'#2a4a7a');
+    html+=colorField('Label Color','labelColor',c.labelColor||'#9fb4d0');
+    html+=colorField('Background','bgColor',c.bgColor||'transparent');
+    html+=checkboxField('showHighlight','Show Light Spot',c.showHighlight!==false);
+    html+=checkboxField('showYawRing','Show Yaw Ring',c.showYawRing!==false);
+    html+=checkboxField('showLadder','Show Pitch Ladder',c.showLadder!==false);
+    html+=checkboxField('showRollScale','Show Roll Scale',c.showRollScale!==false);
+    html+=checkboxField('showValues','Show Values',c.showValues!==false);
+    html+=gaugeTextSection(c,[['value','Values']]);
+    html+=`<div style="font-size:10px;color:var(--muted);margin-top:4px">The globe is drawn pixel by pixel, so its size decides how much time a frame takes. Large globes slow the display down.</div>`;
   } else if(inst.type==='segment-ring'){
     const numF=(label,key,def,min,max)=>`<div class="field"><label class="field-label">${label}</label><input type="number" data-cfg="${key}" value="${c[key]!==undefined?c[key]:def}" min="${min}" max="${max}"></div>`;
     html+=colorField('Lit Segments (start)','color',c.color||'#38e8ff');
@@ -2533,7 +2558,7 @@ function renderProperties(){
           inst.element.style.pointerEvents = v ? 'none' : '';
         }
         if(key==='tickSweep' || key==='arcSweep') renderProperties();
-        if(key==='mavSource'||key==='mavSource2') renderProperties(); // show/hide CELL_VOLTAGE cell count / Custom Value fields
+        if(key==='mavSource'||key==='mavSource2'||key==='mavSource3') renderProperties(); // show/hide CELL_VOLTAGE cell count / Custom Value fields
         // Repaint immediately rather than relying on the continuous
         // animation loop's next tick to pick this up - that loop stops
         // scheduling itself entirely once telemetry simulation is paused,
@@ -2700,7 +2725,7 @@ function mavlinkField(label,key,value,cfg){
   // fixed custom value or unit multiplier doesn't fit an instrument that
   // needs two live, correlated inputs at once. Field names carry the same
   // suffix as the source key itself, so roll and pitch never share storage.
-  const suffix = key==='mavSource2' ? '2' : (key==='mavSource' ? '' : null);
+  const suffix = key==='mavSource3' ? '3' : key==='mavSource2' ? '2' : (key==='mavSource' ? '' : null);
   if(suffix!==null && cfg){
     if(value==='CUSTOM_VALUE'){
       html+=`<div class="field"><label class="field-label">Custom Value</label><input type="number" data-cfg="customValue${suffix}" value="${cfg['customValue'+suffix]!==undefined?cfg['customValue'+suffix]:0}" step="any"><span class="field-hint">A fixed number instead of live telemetry - useful for a reference marker or testing an instrument's appearance.</span></div>`;
@@ -3822,6 +3847,7 @@ function drawInstrument(ctx,inst){
     case 'stick-position': drawStickPosition(ctx,w,h,gm(c.mavSourceH),gm(c.mavSourceV),c); break;
     case 'shape-line': drawShapeLine(ctx,w,h,c); break;
     case 'shape-screw': drawShapeScrew(ctx,w,h,c); break;
+    case 'attitude-sphere': drawAttitudeSphere(ctx,w,h,gm(c.mavSource3,'3'),gm(c.mavSource2,'2'),gm(c.mavSource),c,inst.config); break;
     case 'segment-ring': drawSegmentRing(ctx,w,h,gm(c.mavSource),c); break;
     case 'hud-frame': drawHudFrame(ctx,w,h,c); break;
   }
@@ -3978,6 +4004,319 @@ function drawHudFrame(ctx,w,h,c){
   const col={line:c.lineColor||'#1b4f9c',accent:c.accentColor||'#38e8ff',inner:c.innerColor||'#0f2f5e'};
   hudFrameSegments(w,h,c).forEach(s=>jsThickLine(ctx,s.x1,s.y1,s.x2,s.y2,s.lw,col[s.kind]));
 }
+// ---- Attitude Sphere ----
+// A globe seen from outside, like the ball of a spacecraft attitude indicator:
+// the middle of its face is where the nose points. The sketch has the same
+// functions (ATT_SPHERE_CPP); both use whole numbers for the globe itself.
+const ATT_LEVELS=12;   // shades from the dark side to the highlight
+function attSphereGeometry(w,h,c){
+  const vCh=textCell(gSize(c,'value',8)).ch;
+  const strip=c.showValues!==false?8+vCh+3:0, aH=Math.max(12,h-strip);
+  const R=Math.max(8,FL(Math.min(w,aH)/2)-2);
+  const r=Math.max(5,FL(R*(c.showRollScale!==false?0.76:c.showYawRing!==false?0.86:1)));
+  const H=c.showRollScale!==false?FL((r+R-4)/2):FL((r+R)/2);
+  return {cx:FL(w/2),cy:FL(aH/2),R,r,H,strip,vCh};
+}
+// 6 rows of shades: sky, ground, grid on sky, grid on ground, horizon, north. null = not drawn.
+function attSpherePalette(raw){
+  const solid=(v,def)=>{ const p=parseColorValue(v||def); return p.base==='transparent'?null:(p.hex||(p.base==='checker'?'#ffffff':'#888888')); };
+  const sky=solid(raw.skyColor,'#1c6dff'), gnd=solid(raw.groundColor,'#7a1fd0'), grid=solid(raw.gridColor,'#8fe9ff');
+  const hor=solid(raw.horizonColor,'#ffffff'), north=solid(raw.northColor,'#ff5c5c');
+  if(isMonoPanel()) // two colours only: white lines on a black sky, black lines on a white ground
+    return ['#000000','#ffffff','#ffffff','#000000','#ffffff','#ffffff'].flatMap(k=>Array(ATT_LEVELS).fill(k));
+  const shade=(col,k,dark)=>{
+    if(!col) return null;
+    const t=k/(ATT_LEVELS-1);
+    if(t<0.7) return mixHex('#000000',col,dark+(1-dark)*t/0.7);
+    return raw.showHighlight===false ? col : mixHex(col,'#ffffff',(t-0.7)/0.3*0.6);
+  };
+  const gridOn=(bg,k)=>grid?mixHex(shade(bg||grid,k,0.2),shade(grid,k,0.3),0.62):shade(bg,k,0.2);
+  const row=f=>Array.from({length:ATT_LEVELS},(_,k)=>f(k));
+  return [...row(k=>shade(sky,k,0.2)),...row(k=>shade(gnd,k,0.2)),...row(k=>gridOn(sky,k)),...row(k=>gridOn(gnd,k)),
+    ...row(k=>shade(hor,k,0.45)||shade(sky,k,0.2)),...row(k=>shade(north,k,0.45)||gridOn(sky,k))];
+}
+function attIsqrt(v){ return Math.floor(Math.sqrt(v)); }
+function attSphereBody(ctx,cx,cy,r,M,pal){
+  const row=new Uint8Array(2*r+1), depth=new Int16Array(r+2), T=Math.trunc;
+  const s30=r*32768, s60=r*56756, s75=r*63303, KL=T((ATT_LEVELS*256+(r>>1))/r), KD=T(32768/r);
+  const lw=[]; for(let i=0;i<9;i++) lw.push(T(16*T(65536*(r<40?0.7:0.9))/Math.max(2*i+1,9)));
+  for(let dy=-r;dy<=r;dy++){
+    const rem=r*r-dy*dy, half=attIsqrt(rem);
+    let dz=attIsqrt(rem*256);                       // depth, 1/16 pixel
+    const n0=dy*M[1]*16, e0=dy*M[4]*16, u0=dy*M[7]*16, l0=dy*-2150*16;
+    for(let odd=0;odd<2;odd++) for(let dx=odd;dx<=half;dx+=2){
+      if(odd){                                       // between two equal pixels: the same
+        const a=r+dx, b=r-dx;
+        if(dx<half&&row[a-1]===row[a+1]&&row[b-1]===row[b+1]){ row[a]=row[a-1]; row[b]=row[b-1]; continue; }
+        dz=(depth[dx-1]+(dx<half?depth[dx+1]:0))>>1;
+      }
+      if(dx){                                        // square root from the neighbour's (Newton)
+        const t=(rem-dx*dx)*256;
+        if(dz<1) dz=1; dz=(dz+T(t/dz))>>1;
+        if(dz<r*8){ if(dz<1) dz=1; dz=(dz+T(t/dz))>>1; }
+      }
+      if(!odd) depth[dx]=dz;
+      const nz=n0+dz*M[2], ez=e0+dz*M[5], uz=u0+dz*M[8], lz=l0+dz*2990;
+      const w=lw[Math.min(8,(dz*KD)>>16)];
+      for(let side=dx?-1:1;side<=1;side+=2){
+        const d=side*dx*16, n=nz+d*M[0], e=ez+d*M[3], u=uz+d*M[6], a=u<0?-u:u;
+        let k=u<0?1:0;
+        if(a<w) k=4;
+        else if(Math.abs(a-s30)<w||Math.abs(a-s60)<(w>>1)) k+=2;
+        else if(a<s75){
+          let p=n<0?-n:n, q=e<0?-e:e;
+          if(q<w&&n>0) k=5;
+          else { if(p<q){ const t=p; p=q; q=t; } if(q<w||Math.abs((q>>6)*443-(p>>6)*256)<(w>>6)*512) k+=2; }
+        }
+        let lev=(((lz-d*1840)>>8)*KL)>>16;
+        lev=lev<0?0:lev>ATT_LEVELS-1?ATT_LEVELS-1:lev;
+        row[r+side*dx]=k*ATT_LEVELS+lev;
+      }
+    }
+    for(let x=r-half;x<=r+half;){                    // runs of one colour
+      const col=pal[row[x]], from=x;
+      do x++; while(x<=r+half&&pal[row[x]]===col);
+      if(col){ ctx.fillStyle=col; ctx.fillRect(cx-r+from,cy+dy,x-from,1); }
+    }
+  }
+}
+function drawAttitudeSphere(ctx,w,h,yaw,pitch,roll,c,raw){
+  const g=attSphereGeometry(w,h,c), {cx,cy,R,r,H}=g, on=v=>v!==false, visible=v=>v&&v!=='rgba(0,0,0,0)';
+  if(parseColorValue(raw.bgColor).base!=='transparent') fRect(ctx,0,0,w,h,c.bgColor);
+  const rad=Math.PI/180, sr=Math.sin(roll*rad), cr=Math.cos(roll*rad), sp=Math.sin(pitch*rad), cp=Math.cos(pitch*rad), sy=Math.sin(yaw*rad), cyw=Math.cos(yaw*rad);
+  // Right, forward (level) and up as seen on the screen: x right, y down, z towards the viewer.
+  const Rt=[cr,-sr,0], F=[sp*sr,sp*cr,cp], U=[-cp*sr,-cp*cr,sp];
+  const q=v=>FL(v*4096+0.5), M=[];
+  for(let k=0;k<3;k++) M.push(q(F[k]*cyw-Rt[k]*sy));
+  for(let k=0;k<3;k++) M.push(q(F[k]*sy+Rt[k]*cyw));
+  for(let k=0;k<3;k++) M.push(q(U[k]));
+  const small=R<46?6:8;
+  const line=(x0,y0,x1,y1,col)=>{ if(visible(col)) bresenhamLine(ctx,FL(x0+0.01),FL(y0+0.01),FL(x1+0.01),FL(y1+0.01),col); }; // +0.01: exact halves round the same everywhere
+  const yawC=c.yawColor||'#38e8ff', dimHex=parseColorValue(raw.yawColor||'#38e8ff').hex;
+  const yawDim=isMonoPanel()||!dimHex?yawC:quantizeColor(mixHex('#000000',dimHex,0.45));
+  const yawRing=front=>{
+    if(!on(c.showYawRing)||!visible(yawC)) return;
+    const at=(deg,rr)=>{ const s=Math.sin(deg*rad)*rr, t=Math.cos(deg*rad)*rr; return [cx+Rt[0]*s+F[0]*t, cy+Rt[1]*s+F[1]*t, Rt[2]*s+F[2]*t]; };
+    const col=front?yawC:yawDim;
+    let p=at(0,H);
+    for(let i=1;i<=60;i++){
+      const n=at(i*6,H), z=p[2]+n[2];
+      if((z>=0)===front){ line(p[0],p[1],n[0],n[1],col); if(front) line(p[0],p[1]+1,n[0],n[1]+1,col); }
+      p=n;
+    }
+    for(let i=0;i<12;i++){
+      const p=at(i*30-yaw,H);
+      if((p[2]>=0)!==front) continue;
+      if(i%3===0) drawTxt(ctx,'NESW'[i/3],small,p[0],p[1],1,1,i===0?(c.northColor||'#ff5c5c'):col,'#000000',1,0);
+      else fRect(ctx,FL(p[0])-1,FL(p[1])-1,3,4,col);
+    }
+  };
+  yawRing(false);
+  attSphereBody(ctx,cx,cy,r,M,attSpherePalette(raw).map(v=>v&&quantizeColor(v)));
+  if(on(c.showLadder)){
+    const col=c.pitchColor||'#ffe14d';
+    for(let e=-80;e<=80;e+=10){
+      if(e===0) continue;
+      const s=Math.sin(e*rad)*r, t=Math.cos(e*rad)*r;
+      if(F[2]*t+U[2]*s<r*0.3) continue;
+      const x=cx+F[0]*t+U[0]*s, y=cy+F[1]*t+U[1]*s, len=r*(e%30?0.07:0.17);
+      line(x-Rt[0]*len,y-Rt[1]*len,x+Rt[0]*len,y+Rt[1]*len,col);
+      if(e%30===0&&visible(col)) drawTxt(ctx,Math.abs(e),small,x+Rt[0]*(len+small),y+Rt[1]*(len+small),1,1,col);
+    }
+  }
+  yawRing(true);
+  if(on(c.showRollScale)){
+    const ring=c.ringColor||'#2a4a7a', col=c.rollColor||'#ff4fd8';
+    if(visible(ring)) bresenhamCircle(ctx,cx,cy,R,ring);
+    const bank=roll-360*FL((roll+180)/360);
+    const steps=Math.ceil(Math.abs(bank)/5);
+    if(visible(col)) for(let i=0;i<steps;i++){     // lit arc from the top to the pointer
+      const a0=-bank*i/steps*rad, a1=-bank*(i+1)/steps*rad;
+      for(let k=0;k<3;k++) line(cx+Math.sin(a0)*(R-k),cy-Math.cos(a0)*(R-k),cx+Math.sin(a1)*(R-k),cy-Math.cos(a1)*(R-k),col);
+    }
+    for(const a of [-60,-45,-30,-20,-10,0,10,20,30,45,60]){
+      const sn=Math.sin(a*rad), cs=Math.cos(a*rad), len=a%30?3:6;
+      line(cx+sn*R,cy-cs*R,cx+sn*(R-len),cy-cs*(R-len),col);
+    }
+    if(visible(col)){
+      const bx=cx-sr*(r+1), by=cy-cr*(r+1), hw=R*0.07;
+      bresenhamFillTriangle(ctx,FL(cx-sr*(R-4)),FL(cy-cr*(R-4)),FL(bx-cr*hw),FL(by+sr*hw),FL(bx+cr*hw),FL(by-sr*hw),col);
+    }
+  }
+  const ref=c.refColor||'#ff9d3a';
+  if(visible(ref)){
+    const a=FL(r*0.52), b=FL(r*0.22), t=FL(r*0.12);
+    fRect(ctx,cx-a,cy-1,a-b+1,2,ref); fRect(ctx,cx+b,cy-1,a-b+1,2,ref);
+    fRect(ctx,cx-b-1,cy-1,2,t+1,ref); fRect(ctx,cx+b,cy-1,2,t+1,ref); fRect(ctx,cx-1,cy-1,3,3,ref);
+  }
+  if(g.strip){
+    const pad3=v=>String(v).padStart(3,'0'), sgn=v=>(v>0?'+':'')+v, rnd=v=>FL(v+0.5);
+    const y3=((rnd(yaw)%360)+360)%360, b=rnd(roll-360*FL((roll+180)/360));
+    [['YAW',pad3(y3),yawC],['PITCH',sgn(rnd(pitch)),c.pitchColor||'#ffe14d'],['ROLL',sgn(b),c.rollColor||'#ff4fd8']].forEach(([l,v,col],i)=>{
+      const x=FL(w*(2*i+1)/6);
+      if(visible(c.labelColor||'#9fb4d0')) drawTxt(ctx,l,w<96?6:8,x,h-g.strip+1,1,0,c.labelColor||'#9fb4d0');
+      if(visible(col)) drawTxt(ctx,v,gSize(c,'value',8),x+gDX(c,'value'),h-g.vCh-1+gDY(c,'value'),1,0,col);
+    });
+  }
+}
+// C++ twin of the functions above, once per sketch.
+const ATT_SPHERE_CPP=`
+// ---- Attitude Sphere: a globe that turns with yaw, pitch and roll ----
+struct AttSphere {
+  int r, H, R, strip, vCh;              // globe, yaw ring, outer ring, height of the values
+  bool yawRing, ladder, rollScale;
+  uint16_t yawC, yawDim, northC, pitchC, rollC, ringC, refC, labelC;
+  float valuePx; int valueDX, valueDY;
+  void drawYawRing(int cx, int cy, const float* Rt, const float* F, float yaw, bool front) const;
+  void draw(int x, int y, int w, int h, float yawRaw, float pitchRaw, float rollRaw, const uint16_t* pal) const;
+};
+#define ATT_LEVELS 12   // shades from the dark side to the highlight
+static inline int attIsqrt(uint32_t v) {
+  uint32_t res = 0, bit = 1UL << 30;
+  while (bit > v) bit >>= 2;
+  while (bit) { if (v >= res + bit) { v -= res + bit; res = (res >> 1) + bit; } else res >>= 1; bit >>= 2; }
+  return (int)res;
+}
+static uint8_t attRow[2*ATT_MAX_R + 1];
+static int16_t attDepth[ATT_MAX_R + 2];
+// Whole numbers only; M holds north, east and up in 1/4096. pal: 6 x ATT_LEVELS
+// colours (sky, ground, grid on sky, grid on ground, horizon, north).
+void HOT attSphereBody(int cx, int cy, int r, const int32_t* M, const uint16_t* pal) {
+  const int32_t s30 = r*32768L, s60 = r*56756L, s75 = r*63303L;
+  const int32_t KL = (ATT_LEVELS*256 + (r >> 1)) / r, KD = 32768 / r;
+  int32_t lw[9];
+  for (int i = 0; i < 9; i++) lw[i] = 16 * (r < 40 ? 45875L : 58982L) / max(2*i + 1, 9);
+  for (int dy = -r; dy <= r; dy++) {
+    const int32_t rem = r*r - dy*dy;
+    const int half = attIsqrt(rem);
+    int32_t dz = attIsqrt((uint32_t)rem * 256);       // depth, 1/16 pixel
+    const int32_t n0 = dy*M[1]*16, e0 = dy*M[4]*16, u0 = dy*M[7]*16, l0 = dy*-2150L*16;
+    for (int odd = 0; odd < 2; odd++) for (int dx = odd; dx <= half; dx += 2) {
+      if (odd) {                                      // between two equal pixels: the same
+        uint8_t *a = attRow + r + dx, *b = attRow + r - dx;
+        if (dx < half && a[-1] == a[1] && b[-1] == b[1]) { *a = a[1]; *b = b[1]; continue; }
+        dz = (attDepth[dx-1] + (dx < half ? attDepth[dx+1] : 0)) >> 1;
+      }
+      if (dx) {                                       // square root from the neighbour's (Newton)
+        const int32_t t = (rem - dx*dx) * 256;
+        if (dz < 1) dz = 1;
+        dz = (dz + t/dz) >> 1;
+        if (dz < r*8) { if (dz < 1) dz = 1; dz = (dz + t/dz) >> 1; }
+      }
+      if (!odd) attDepth[dx] = dz;
+      const int32_t nz = n0 + dz*M[2], ez = e0 + dz*M[5], uz = u0 + dz*M[8], lz = l0 + dz*2990;
+      const int32_t wi = (dz*KD) >> 16, w = lw[wi > 8 ? 8 : wi];
+      for (int side = dx ? -1 : 1; side <= 1; side += 2) {
+        const int32_t d = side*dx*16, n = nz + d*M[0], e = ez + d*M[3], u = uz + d*M[6], a = u < 0 ? -u : u;
+        int k = u < 0 ? 1 : 0;
+        if (a < w) k = 4;
+        else if (abs(a - s30) < w || abs(a - s60) < (w >> 1)) k += 2;
+        else if (a < s75) {
+          int32_t p = n < 0 ? -n : n, q = e < 0 ? -e : e;
+          if (q < w && n > 0) k = 5;
+          else {
+            if (p < q) { int32_t t = p; p = q; q = t; }
+            if (q < w || abs((q >> 6)*443 - (p >> 6)*256) < (w >> 6)*512) k += 2;
+          }
+        }
+        int32_t lev = (((lz - d*1840) >> 8) * KL) >> 16;
+        lev = lev < 0 ? 0 : lev > ATT_LEVELS-1 ? ATT_LEVELS-1 : lev;
+        attRow[r + side*dx] = k*ATT_LEVELS + lev;
+      }
+    }
+    for (int x = r - half; x <= r + half; ) {         // runs of one colour
+      const uint16_t col = pal[attRow[x]];
+      const int from = x;
+      do x++; while (x <= r + half && pal[attRow[x]] == col);
+      if (col != C_TRANSPARENT) GFX.drawFastHLine(cx - r + from, cy + dy, x - from, col);
+    }
+  }
+}
+static void attLine(float x0, float y0, float x1, float y1, uint16_t col) {
+  if (col != C_TRANSPARENT) GFX.drawLine(fl(x0 + 0.01f), fl(y0 + 0.01f), fl(x1 + 0.01f), fl(y1 + 0.01f), col);
+}
+// Ring in the plane of the horizon with the compass points; the far half is
+// drawn before the globe, the near half after it.
+void AttSphere::drawYawRing(int cx, int cy, const float* Rt, const float* F, float yaw, bool front) const {
+  if (!yawRing || yawC == C_TRANSPARENT) return;
+  const uint16_t col = front ? yawC : yawDim;
+  float px = cx + F[0]*H, py = cy + F[1]*H, pz = F[2]*H;
+  for (int i = 1; i <= 60; i++) {
+    float a = i*6*PI/180.0f, sn = sinf(a)*H, cs = cosf(a)*H;
+    float x = cx + Rt[0]*sn + F[0]*cs, y = cy + Rt[1]*sn + F[1]*cs, z = F[2]*cs;
+    if ((pz + z >= 0) == front) { attLine(px, py, x, y, col); if (front) attLine(px, py + 1, x, y + 1, col); }
+    px = x; py = y; pz = z;
+  }
+  for (int i = 0; i < 12; i++) {
+    float a = (i*30 - yaw)*PI/180.0f, sn = sinf(a)*H, cs = cosf(a)*H;
+    if ((F[2]*cs >= 0) != front) continue;
+    float x = cx + Rt[0]*sn + F[0]*cs, y = cy + Rt[1]*sn + F[1]*cs;
+    if (i % 3 == 0) { char t[2] = {"NESW"[i/3], 0}; drawTxt(t, R < 46 ? 6 : 8, x, y, 1, 1, i == 0 ? northC : col, 0x0000, 1, 0); }
+    else GFX.fillRect(fl(x) - 1, fl(y) - 1, 3, 4, col);
+  }
+}
+void AttSphere::draw(int x, int y, int w, int h, float yawRaw, float pitchRaw, float rollRaw, const uint16_t* pal) const {
+  const float yaw = nz(yawRaw), pitch = nz(pitchRaw), roll = nz(rollRaw), rad = PI/180.0f;
+  const int cx = x + w/2, cy = y + max(12, h - strip)/2, tpx = R < 46 ? 6 : 8;
+  const float sr = sinf(roll*rad), cr = cosf(roll*rad), sp = sinf(pitch*rad), cp = cosf(pitch*rad), sy = sinf(yaw*rad), cyw = cosf(yaw*rad);
+  // Right, forward (level) and up as seen on the screen: x right, y down, z towards the viewer.
+  const float Rt[3] = {cr, -sr, 0}, F[3] = {sp*sr, sp*cr, cp}, U[3] = {-cp*sr, -cp*cr, sp};
+  int32_t M[9];
+  for (int k = 0; k < 3; k++) {
+    M[k]     = fl((F[k]*cyw - Rt[k]*sy)*4096 + 0.5f);
+    M[k + 3] = fl((F[k]*sy + Rt[k]*cyw)*4096 + 0.5f);
+    M[k + 6] = fl(U[k]*4096 + 0.5f);
+  }
+  drawYawRing(cx, cy, Rt, F, yaw, false);
+  attSphereBody(cx, cy, r, M, pal);
+  if (ladder && pitchC != C_TRANSPARENT) for (int e = -80; e <= 80; e += 10) {
+    if (e == 0) continue;
+    float sn = sinf(e*rad)*r, cs = cosf(e*rad)*r;
+    if (F[2]*cs + U[2]*sn < r*0.3f) continue;
+    float lx = cx + F[0]*cs + U[0]*sn, ly = cy + F[1]*cs + U[1]*sn, len = r*(e % 30 ? 0.07f : 0.17f);
+    attLine(lx - Rt[0]*len, ly - Rt[1]*len, lx + Rt[0]*len, ly + Rt[1]*len, pitchC);
+    if (e % 30 == 0) drawNum(abs(e), tpx, lx + Rt[0]*(len + tpx), ly + Rt[1]*(len + tpx), 1, 1, pitchC);
+  }
+  drawYawRing(cx, cy, Rt, F, yaw, true);
+  const float bank = roll - 360*floorf((roll + 180)/360);
+  if (rollScale) {
+    if (ringC != C_TRANSPARENT) GFX.drawCircle(cx, cy, R, ringC);
+    const int steps = (int)ceilf(fabsf(bank)/5);
+    if (rollC != C_TRANSPARENT) for (int i = 0; i < steps; i++) {   // lit arc from the top to the pointer
+      float a0 = -bank*i/steps*rad, a1 = -bank*(i + 1)/steps*rad, s0 = sinf(a0), c0 = cosf(a0), s1 = sinf(a1), c1 = cosf(a1);
+      for (int k = 0; k < 3; k++) attLine(cx + s0*(R-k), cy - c0*(R-k), cx + s1*(R-k), cy - c1*(R-k), rollC);
+    }
+    static const int8_t TICKS[11] = {-60, -45, -30, -20, -10, 0, 10, 20, 30, 45, 60};
+    for (int i = 0; i < 11; i++) {
+      float sn = sinf(TICKS[i]*rad), cs = cosf(TICKS[i]*rad); int len = TICKS[i] % 30 ? 3 : 6;
+      attLine(cx + sn*R, cy - cs*R, cx + sn*(R-len), cy - cs*(R-len), rollC);
+    }
+    if (rollC != C_TRANSPARENT) {
+      float bx = cx - sr*(r+1), by = cy - cr*(r+1), hw = R*0.07f;
+      GFX.fillTriangle(fl(cx - sr*(R-4)), fl(cy - cr*(R-4)), fl(bx - cr*hw), fl(by + sr*hw), fl(bx + cr*hw), fl(by - sr*hw), rollC);
+    }
+  }
+  if (refC != C_TRANSPARENT) {
+    const int a = fl(r*0.52f), b = fl(r*0.22f), t = fl(r*0.12f);
+    GFX.fillRect(cx-a, cy-1, a-b+1, 2, refC); GFX.fillRect(cx+b, cy-1, a-b+1, 2, refC);
+    GFX.fillRect(cx-b-1, cy-1, 2, t+1, refC); GFX.fillRect(cx+b, cy-1, 2, t+1, refC); GFX.fillRect(cx-1, cy-1, 3, 3, refC);
+  }
+  if (strip) {
+    char v[3][8] = {"---", "---", "---"};
+    const char* const names[3] = {"YAW", "PITCH", "ROLL"};
+    const uint16_t cols[3] = {yawC, pitchC, rollC};
+    if (!isnan(yawRaw))   snprintf(v[0], 8, "%03d", ((fl(yaw + 0.5f) % 360) + 360) % 360);
+    const int p = constrain(fl(pitch + 0.5f), -999, 999), b = fl(bank + 0.5f);
+    if (!isnan(pitchRaw)) snprintf(v[1], 8, p > 0 ? "+%d" : "%d", p);
+    if (!isnan(rollRaw))  snprintf(v[2], 8, b > 0 ? "+%d" : "%d", b);
+    for (int i = 0; i < 3; i++) {
+      int tx = x + w*(2*i + 1)/6;
+      drawTxt(names[i], w < 96 ? 6 : 8, tx, y + h - strip + 1, 1, 0, labelC);
+      drawTxt(v[i], valuePx, tx + valueDX, y + h - vCh - 1 + valueDY, 1, 0, cols[i]);
+    }
+  }
+}
+`;
 function segmentRingGeometry(w,h,c){
   const n=Math.max(3,Math.min(90,Math.round(+c.segments||24)));
   const sweep=Math.max(30,Math.min(360,+c.sweepAngle||270));
@@ -6418,7 +6757,7 @@ function generateSketch(){
   // and overlapping instruments have a related but distinct issue: one's
   // own background fill can leave a neighbour's previously-drawn content
   // uncovered in the shared region.
-  const LIVE_ROTATING_TYPES = new Set(['artificial-horizon','turn-coordinator','compass','altimeter-dial','groundspeed-dial','arc-gauge','heading-arc','radar']);
+  const LIVE_ROTATING_TYPES = new Set(['artificial-horizon','attitude-sphere','turn-coordinator','compass','altimeter-dial','groundspeed-dial','arc-gauge','heading-arc','radar']);
   const hasOverlap = groups.some(g=>g.length>1);
   // A transparent or dithered background lets the previous frame show
   // through its gaps, so moving content over one would leave a ghost trail.
@@ -6631,7 +6970,7 @@ ${SPI_CLOCK_CPP}`:''}`);
     if(inst.type==='mode-indicator' && hw.protocol==='crsf') return []; // text, not a number: redrawn every frame
     return Object.keys(inst.config).filter(k=>(k.startsWith('mavSource')||k==='slipSource')&&inst.config[k]);
   };
-  const shownValue = (c,k) => `nz(${mavExprCpp(c[k],c,k==='mavSource2'?'2':'')}, -99999)`;
+  const shownValue = (c,k) => `nz(${mavExprCpp(c[k],c,k==='mavSource3'?'3':k==='mavSource2'?'2':'')}, -99999)`;
   const statusTextOn = allInsts.some(i=>i.type==='status-text');
   const includes=(panel.gfx?panel.gfx+'\n':'')+panel.include+(isI2CPanel()?'\n#include <Wire.h>':'')+(hw.board==='rp2040'?'\n#include "hardware/clocks.h"  // for the clk_peri re-tie fix in setup()':'')+(!isU8g2&&!isTftESPI?'\n#include <Fonts/TomThumb.h>  // compact font for small instruments':'')+((rgbLedOn||ledStripOn)?'\n#include <Adafruit_NeoPixel.h>':'');
   let code=`// ============================================================
@@ -7153,7 +7492,8 @@ void drawNum(int v, float px, float x, float y, int ha, int va, uint16_t color, 
   char b[12]; snprintf(b, sizeof(b), "%d", v);
   drawTxt(b, px, x, y, ha, va, color, box, padX, padY);
 }
-${allInsts.some(i=>i.type==='radar') ? `
+${allInsts.some(i=>i.type==='attitude-sphere') ? `
+#define ATT_MAX_R ${Math.max(...allInsts.filter(i=>i.type==='attitude-sphere').map(i=>attSphereGeometry(i.w,i.h,i.config).r))}`+ATT_SPHERE_CPP : ''}${allInsts.some(i=>i.type==='radar') ? `
 // Filled circle clipped to the radar's own face, so clouds near the rim don't
 // spill onto the surrounding panel.
 void fillCircleClipped(int bx, int by, int br, int cx, int cy, int r, bool square, uint16_t color) {
@@ -8479,7 +8819,7 @@ function generateInstrumentCode(inst, i) {
   L.push(`  int cx = x + w/2, cy = y + h/2;`);
   L.push(`  int r  = min(w, h)/2 - 2;`);
   const ROTATION_UNSUPPORTED_TYPES = ['altimeter-tape','airspeed-tape','tape','heading-tape','heading-arc','vsi-tape',
-    'groundspeed-tape','mode-indicator','bar-gauge','text-value','home-distance','static-text','status-text','shape-line','segment-ring','hud-frame'];
+    'groundspeed-tape','mode-indicator','bar-gauge','text-value','home-distance','static-text','status-text','shape-line','segment-ring','hud-frame','attitude-sphere'];
   const effectiveRot = ROTATION_UNSUPPORTED_TYPES.includes(inst.type) ? 0 : (c.rotation || 0);
   L.push(`  float rot = ${effectiveRot};`);
 
@@ -9850,6 +10190,25 @@ function generateInstrumentCode(inst, i) {
       if(fillIsDither) L.push(`  if (fillColor != C_TRANSPARENT) ditherFillRotatedTriangle(cx, cy, w - ${ow}, h - ${ow}, rot, fillColor);`);
       else L.push(`  if (fillColor != C_TRANSPARENT) fillRotatedTriangle(cx, cy, w - ${ow}, h - ${ow}, rot, fillColor);`);
       L.push(`  if (${ow} > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<${ow};i++) drawRotatedTriangleOutline(cx, cy, w - i*2, h - i*2, rot, outlineColor);`);
+    } else if(!fillIsDither && !((c.rotation||0)%360)){
+      // An oval never changes, so its rows and its outline are worked out here,
+      // by the same functions the preview uses. Computing them in every frame
+      // costs several milliseconds for a large one.
+      const ocx=FL(inst.w/2), ocy=FL(inst.h/2), rx=inst.w/2-ow/2, ry=inst.h/2-ow/2;
+      if(fillParsed.base!=='transparent'){
+        const rows=[];
+        bresenhamFillEllipse({fillRect:(rx0,ry0,rw)=>{ if(Number.isFinite(rx0+rw)) rows.push([rx0,ry0,rw]); }},ocx,ocy,Math.max(0,rx-ow/2),Math.max(0,ry-ow/2),0,'#ffffff');
+        if(rows.length){
+          L.push(`  static const int16_t ROWS[${rows.length}][2] = {${rows.map(q=>`{${q[0]},${q[2]}}`).join(',')}};   // start and length of each row`);
+          L.push(`  for (int i = 0; i < ${rows.length}; i++) GFX.drawFastHLine(x + ROWS[i][0], y + ${rows[0][1]} + i, ROWS[i][1], fillColor);`);
+        }
+      }
+      if(ow>0 && parseColorValue(c.outlineColor||'#3a4555').base!=='transparent') for(let k=0;k<ow;k++){
+        const ex=rx-k, ey=ry-k, segs=Math.max(24,Math.min(120,Math.floor(Math.max(ex,ey)*0.6))), pts=[];
+        for(let i=0;i<=segs;i++){ const t=(i/segs)*Math.PI*2; pts.push([FL(ocx+Math.cos(t)*ex),FL(ocy+Math.sin(t)*ey)]); }
+        L.push(`  static const int16_t EDGE${k}[${pts.length}][2] = {${pts.map(q=>`{${q[0]},${q[1]}}`).join(',')}};`);
+        L.push(`  for (int i = 1; i < ${pts.length}; i++) GFX.drawLine(x + EDGE${k}[i-1][0], y + EDGE${k}[i-1][1], x + EDGE${k}[i][0], y + EDGE${k}[i][1], outlineColor);`);
+      }
     } else {
       L.push(`  float ovRx = w/2.0f - ${ow}/2.0f, ovRy = h/2.0f - ${ow}/2.0f;`);
       if(fillIsDither) L.push(`  if (fillColor != C_TRANSPARENT) ditherFillRotatedEllipse(cx, cy, max(0.0f,ovRx-${ow}/2.0f), max(0.0f,ovRy-${ow}/2.0f), rot, fillColor);`);
@@ -9887,6 +10246,19 @@ function generateInstrumentCode(inst, i) {
     hudFrameSegments(inst.w, inst.h, c).forEach(sg=>{
       L.push(`  if (${varOf[sg.kind]} != C_TRANSPARENT) thickLine(x + ${sg.x1}, y + ${sg.y1}, x + ${sg.x2}, y + ${sg.y2}, ${sg.lw}, ${varOf[sg.kind]});`);
     });
+  }
+  else if (inst.type === 'attitude-sphere') {
+    const g = attSphereGeometry(inst.w, inst.h, c), on = v => v!==false;
+    const pal = attSpherePalette(c).map(v=>v?hexTo565Const(v):'C_TRANSPARENT');
+    const yawHex = parseColorValue(c.yawColor||'#38e8ff').hex;
+    const yawDim = hexTo565Const(isMonoPanel()||!yawHex ? (c.yawColor||'#38e8ff') : mixHex('#000000',yawHex,0.45));
+    L.push(`  // --- Attitude Sphere (sizes and shades are fixed at design time) ---`);
+    L.push(`  float yaw = ${mavRaw(c.mavSource3,'3')}, pitch = ${mavRaw(c.mavSource2,'2')}, roll = ${mavRaw(c.mavSource)};`);
+    L.push(`  static const uint16_t PAL[${pal.length}] = {${pal.join(',')}};`);
+    L.push(`  static const AttSphere S = {${g.r}, ${g.H}, ${g.R}, ${g.strip}, ${g.vCh}, ${on(c.showYawRing)}, ${on(c.showLadder)}, ${on(c.showRollScale)},`);
+    L.push(`    ${hexTo565Const(c.yawColor||'#38e8ff')}, ${yawDim}, ${hexTo565Const(c.northColor||'#ff5c5c')}, ${hexTo565Const(c.pitchColor||'#ffe14d')}, ${hexTo565Const(c.rollColor||'#ff4fd8')}, ${hexTo565Const(c.ringColor||'#2a4a7a')}, ${hexTo565Const(c.refColor||'#ff9d3a')}, ${hexTo565Const(c.labelColor||'#9fb4d0')},`);
+    L.push(`    ${gSize(c,'value',8).toFixed(1)}f, ${Math.round(gDX(c,'value'))}, ${Math.round(gDY(c,'value'))}};`);
+    L.push(`  S.draw(x, y, w, h, yaw, pitch, roll, PAL);`);
   }
   else if (inst.type === 'segment-ring') {
     const g = segmentRingGeometry(inst.w, inst.h, c);
