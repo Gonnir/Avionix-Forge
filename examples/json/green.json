@@ -7,6 +7,7 @@
   "hw": {
     "board": "rp2040",
     "speed": "133",
+    "protocol": "mavlink",
     "uart": "Serial1",
     "baud": "57600",
     "debugSerial": "Serial",
@@ -21,12 +22,21 @@
     "spiMhz": "62.5",
     "rgbLed": "on",
     "rgbLedPin": "16",
+    "ledStripPin": "",
+    "ledStripCount": "0",
     "demoMode": "on",
     "colorDepth": "16",
     "useFramebuffer": "auto",
     "sda": "4",
     "scl": "5",
-    "i2cAddr": "0x3C"
+    "i2cAddr": "0x3C",
+    "blMode": "on",
+    "blFixedValue": 100,
+    "blRcSource": "RC_CHANNELS.chan7_raw",
+    "contrastMode": "default",
+    "contrastFixedValue": 50,
+    "contrastRcSource": "RC_CHANNELS.chan8_raw",
+    "st7796Library": "arduino_gfx"
   },
   "instruments": [
     {
@@ -272,9 +282,9 @@
     {
       "type": "artificial-horizon",
       "x": 78,
-      "y": 2,
+      "y": 1,
       "w": 164,
-      "h": 163,
+      "h": 164,
       "config": {
         "mavSource": "ATTITUDE.roll",
         "mavSource2": "ATTITUDE.pitch",
@@ -331,9 +341,9 @@
     {
       "type": "shape-rectangle",
       "x": -5,
-      "y": 68,
+      "y": 67,
       "w": 88,
-      "h": 23,
+      "h": 24,
       "config": {
         "fillColor": "#1c232e",
         "outlineColor": "transparent",
@@ -343,9 +353,9 @@
     },
     {
       "type": "arc-gauge",
-      "x": 58,
+      "x": 77,
       "y": 0,
-      "w": 127,
+      "w": 166,
       "h": 166,
       "config": {
         "mavSource": "ATTITUDE.roll",
@@ -381,9 +391,9 @@
     {
       "type": "shape-rectangle",
       "x": 239,
-      "y": 68,
+      "y": 67,
       "w": 88,
-      "h": 23,
+      "h": 24,
       "config": {
         "fillColor": "#1c232e",
         "outlineColor": "transparent",
@@ -393,9 +403,9 @@
     },
     {
       "type": "arc-gauge",
-      "x": 132,
+      "x": 78,
       "y": 0,
-      "w": 136,
+      "w": 166,
       "h": 166,
       "config": {
         "mavSource": "ATTITUDE.roll",
@@ -432,7 +442,7 @@
     {
       "type": "arc-gauge",
       "x": 0,
-      "y": 22,
+      "y": 41,
       "w": 90,
       "h": 90,
       "config": {
@@ -458,16 +468,18 @@
         "rotation": 0,
         "arcSweep": "180",
         "valuePos": "center",
-        "labelDY": -44,
+        "labelDY": -26,
         "showTrack": false,
         "showArc": false,
-        "mavMultiply": -1
+        "mavMultiply": -1,
+        "valueSize": "16",
+        "labelDX": -28
       }
     },
     {
       "type": "arc-gauge",
       "x": 230,
-      "y": 21,
+      "y": 41,
       "w": 90,
       "h": 90,
       "config": {
@@ -496,8 +508,10 @@
         "showTrack": false,
         "showArc": false,
         "showValueBox": true,
-        "labelDY": -44,
-        "mavMultiply": -1
+        "labelDY": -26,
+        "mavMultiply": -1,
+        "valueSize": "16",
+        "labelDX": 28
       }
     },
     {
@@ -699,5 +713,6 @@
         "rotation": 0
       }
     }
-  ]
+  ],
+  "ledStrips": []
 }
