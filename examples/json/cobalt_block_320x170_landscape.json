@@ -185,7 +185,8 @@
     "valueAlign": "center",
     "valueSize": "16",
     "unitSize": "8",
-    "labelSize": "8"
+    "labelSize": "8",
+    "mavMultiply": 3.6
    }
   },
   {
@@ -195,7 +196,7 @@
    "w": 70,
    "h": 9,
    "config": {
-    "text": "SPD m/s",
+    "text": "SPD km/h",
     "textColor": "#7fb8ff",
     "bgColor": "transparent",
     "borderColor": "#3a4555",
@@ -315,7 +316,8 @@
     "valueAlign": "center",
     "valueSize": "16",
     "unitSize": "8",
-    "labelSize": "8"
+    "labelSize": "8",
+    "mavMultiply": 3.6
    }
   },
   {

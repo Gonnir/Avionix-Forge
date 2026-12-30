@@ -6,7 +6,7 @@
 // Color depth : 16-bit RGB565
 // Rotation    : 0 deg  (setRotation = 1)
 // Instruments : 185
-// Generated   : 2026-12-29
+// Generated   : 2026-12-30
 // ============================================================
 
 // ------------------------------------------------------------
@@ -3663,46 +3663,46 @@ void draw_radar_29(int x, int y, int w, int h) {
     // the opposite one, rather than a single field that would eventually
     // scroll off entirely and never come back.
     static const float radarBlobs[][3] = {
-      {-1.543f, -0.030f, 0.117f},
-      {2.160f, 1.401f, 0.051f},
-      {-2.370f, -2.953f, 0.059f},
-      {2.413f, 0.449f, 0.066f},
-      {1.819f, -0.425f, 0.085f},
-      {-0.723f, -0.259f, 0.116f},
-      {2.585f, 0.750f, 0.069f},
-      {-2.023f, -1.637f, 0.045f},
-      {-0.430f, -1.590f, 0.040f},
-      {-2.899f, -2.761f, 0.065f},
-      {1.882f, 2.864f, 0.119f},
-      {-0.670f, 1.995f, 0.044f},
-      {1.478f, -2.610f, 0.056f},
-      {0.500f, 1.457f, 0.082f},
-      {0.538f, 1.651f, 0.084f},
-      {0.844f, 0.802f, 0.076f},
-      {-2.539f, 0.741f, 0.074f},
-      {-1.886f, -1.578f, 0.082f},
-      {-1.448f, -0.187f, 0.053f},
-      {-2.974f, 2.480f, 0.057f},
-      {1.421f, 2.747f, 0.128f},
-      {-1.043f, 0.086f, 0.054f},
-      {0.873f, -1.787f, 0.042f},
-      {-1.941f, -2.038f, 0.062f},
-      {-2.450f, 1.757f, 0.086f},
-      {-2.896f, 2.820f, 0.077f},
-      {1.922f, 0.785f, 0.126f},
-      {1.005f, -1.312f, 0.127f},
-      {0.505f, -2.360f, 0.087f},
-      {0.732f, -2.288f, 0.066f},
-      {-1.306f, -1.171f, 0.050f},
-      {-1.090f, 0.716f, 0.073f},
-      {-0.610f, -2.100f, 0.090f},
-      {-1.733f, -0.006f, 0.119f},
-      {-0.970f, -1.194f, 0.074f},
-      {-1.291f, -2.515f, 0.065f},
-      {-0.442f, 0.591f, 0.120f},
-      {1.252f, 2.931f, 0.125f},
-      {-1.956f, 1.033f, 0.099f},
-      {1.331f, 2.104f, 0.067f}
+      {-1.700f, -2.482f, 0.052f},
+      {0.365f, 0.047f, 0.055f},
+      {0.850f, 0.098f, 0.082f},
+      {-0.720f, 1.941f, 0.119f},
+      {-1.908f, 0.372f, 0.110f},
+      {0.996f, -0.557f, 0.083f},
+      {-1.389f, -0.482f, 0.121f},
+      {1.182f, 2.201f, 0.095f},
+      {1.215f, -2.838f, 0.058f},
+      {-2.829f, 2.329f, 0.054f},
+      {-0.656f, -0.792f, 0.060f},
+      {-2.759f, 2.571f, 0.049f},
+      {2.295f, -2.368f, 0.092f},
+      {-2.831f, -1.116f, 0.066f},
+      {2.097f, -1.760f, 0.070f},
+      {-0.253f, 2.412f, 0.068f},
+      {1.875f, 1.891f, 0.046f},
+      {-0.589f, -0.825f, 0.124f},
+      {-1.377f, 0.232f, 0.124f},
+      {-2.019f, -1.368f, 0.060f},
+      {-0.449f, -2.361f, 0.100f},
+      {-2.951f, 2.489f, 0.092f},
+      {-1.358f, -0.722f, 0.087f},
+      {1.052f, -1.562f, 0.045f},
+      {1.092f, 2.067f, 0.110f},
+      {0.780f, 0.610f, 0.056f},
+      {2.733f, -2.393f, 0.044f},
+      {-2.012f, -0.699f, 0.108f},
+      {0.517f, -0.658f, 0.116f},
+      {-2.315f, 2.102f, 0.061f},
+      {2.230f, 1.131f, 0.058f},
+      {1.930f, 2.840f, 0.071f},
+      {-0.747f, 0.139f, 0.091f},
+      {2.175f, -1.736f, 0.097f},
+      {-0.692f, 1.421f, 0.080f},
+      {1.562f, -1.925f, 0.099f},
+      {2.236f, 2.292f, 0.090f},
+      {-2.261f, -1.664f, 0.123f},
+      {-0.759f, 2.610f, 0.088f},
+      {0.154f, -1.167f, 0.070f}
     };
     for (int bi=0; bi<40; bi++) {
       float bx = radarBlobs[bi][0] + cloudOffX; bx -= 6.0f * roundf(bx/6.0f);
@@ -6570,7 +6570,7 @@ void draw_indicator_103(int x, int y, int w, int h) {
   ;
 
   // --- Indicator lamp ---
-  float _val = mav.airspeed;
+  float _val = mav.groundspeed;
   bool _cond = !isnan(_val) && (_val > 2.0000f);
   uint16_t _indColor = _cond ? 0x6FEF : 0x1103;
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
@@ -6605,7 +6605,7 @@ void draw_indicator_104(int x, int y, int w, int h) {
   ;
 
   // --- Indicator lamp ---
-  float _val = mav.airspeed;
+  float _val = mav.groundspeed;
   bool _cond = !isnan(_val) && (_val > 6.0000f);
   uint16_t _indColor = _cond ? 0x6FEF : 0x1103;
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
@@ -6640,7 +6640,7 @@ void draw_indicator_105(int x, int y, int w, int h) {
   ;
 
   // --- Indicator lamp ---
-  float _val = mav.airspeed;
+  float _val = mav.groundspeed;
   bool _cond = !isnan(_val) && (_val > 10.0000f);
   uint16_t _indColor = _cond ? 0x6FEF : 0x1103;
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
@@ -6675,7 +6675,7 @@ void draw_indicator_106(int x, int y, int w, int h) {
   ;
 
   // --- Indicator lamp ---
-  float _val = mav.airspeed;
+  float _val = mav.groundspeed;
   bool _cond = !isnan(_val) && (_val > 14.0000f);
   uint16_t _indColor = _cond ? 0x6FEF : 0x1103;
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
@@ -6710,7 +6710,7 @@ void draw_indicator_107(int x, int y, int w, int h) {
   ;
 
   // --- Indicator lamp ---
-  float _val = mav.airspeed;
+  float _val = mav.groundspeed;
   bool _cond = !isnan(_val) && (_val > 18.0000f);
   uint16_t _indColor = _cond ? 0x6FEF : 0x1103;
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
@@ -6745,7 +6745,7 @@ void draw_indicator_108(int x, int y, int w, int h) {
   ;
 
   // --- Indicator lamp ---
-  float _val = mav.airspeed;
+  float _val = mav.groundspeed;
   bool _cond = !isnan(_val) && (_val > 22.0000f);
   uint16_t _indColor = _cond ? 0x6FEF : 0x1103;
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
@@ -6780,7 +6780,7 @@ void draw_indicator_109(int x, int y, int w, int h) {
   ;
 
   // --- Indicator lamp ---
-  float _val = mav.airspeed;
+  float _val = mav.groundspeed;
   bool _cond = !isnan(_val) && (_val > 26.0000f);
   uint16_t _indColor = _cond ? 0xFE43 : 0x1103;
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
@@ -6815,7 +6815,7 @@ void draw_indicator_110(int x, int y, int w, int h) {
   ;
 
   // --- Indicator lamp ---
-  float _val = mav.airspeed;
+  float _val = mav.groundspeed;
   bool _cond = !isnan(_val) && (_val > 30.0000f);
   uint16_t _indColor = _cond ? 0xFE43 : 0x1103;
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
@@ -6850,7 +6850,7 @@ void draw_indicator_111(int x, int y, int w, int h) {
   ;
 
   // --- Indicator lamp ---
-  float _val = mav.airspeed;
+  float _val = mav.groundspeed;
   bool _cond = !isnan(_val) && (_val > 34.0000f);
   uint16_t _indColor = _cond ? 0xF9C5 : 0x1103;
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
@@ -6885,7 +6885,7 @@ void draw_indicator_112(int x, int y, int w, int h) {
   ;
 
   // --- Indicator lamp ---
-  float _val = mav.airspeed;
+  float _val = mav.groundspeed;
   bool _cond = !isnan(_val) && (_val > 38.0000f);
   uint16_t _indColor = _cond ? 0xF9C5 : 0x1103;
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
@@ -8099,7 +8099,7 @@ void draw_shape_rectangle_146(int x, int y, int w, int h) {
   if (outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawRect(x+i, y+i, w - i*2, h - i*2, outlineColor);
 }
 
-// ---- text-value #153: VFR_HUD.airspeed ----
+// ---- text-value #153: VFR_HUD.groundspeed ----
 void draw_text_value_147(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8127,7 +8127,7 @@ void draw_text_value_147(int x, int y, int w, int h) {
 
 
   // --- Text value ---
-  float valRaw = mav.airspeed, value = nz(valRaw);
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
   ;
   char vbuf[24]; dtostrf(value, 1, 0, vbuf); if (isnan(valRaw)) strcpy(vbuf, "--");
   drawTxt(vbuf, 16.00f, cx, y + h - 2, 1, 2, color);

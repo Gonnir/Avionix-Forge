@@ -6,7 +6,7 @@
 // Color depth : 16-bit RGB565
 // Rotation    : 0 deg  (setRotation = 0)
 // Instruments : 104
-// Generated   : 2026-12-29
+// Generated   : 2026-12-30
 // ============================================================
 
 // ------------------------------------------------------------
@@ -3108,7 +3108,7 @@ void draw_static_text_31(int x, int y, int w, int h) {
   drawTxt("SPEED", 8.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- text-value #38: VFR_HUD.airspeed ----
+// ---- text-value #38: VFR_HUD.groundspeed ----
 void draw_text_value_32(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3136,13 +3136,13 @@ void draw_text_value_32(int x, int y, int w, int h) {
 
 
   // --- Text value ---
-  float valRaw = mav.airspeed, value = nz(valRaw);
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
   ;
   char vbuf[24]; dtostrf(value, 1, 0, vbuf); if (isnan(valRaw)) strcpy(vbuf, "--");
   drawTxt(vbuf, 24.00f, cx, y + h - 2, 1, 2, color);
 }
 
-// ---- text-value #39: VFR_HUD.airspeed ----
+// ---- text-value #39: VFR_HUD.groundspeed ----
 void draw_text_value_33(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3170,13 +3170,13 @@ void draw_text_value_33(int x, int y, int w, int h) {
 
 
   // --- Text value ---
-  float valRaw = mav.airspeed, value = nz(valRaw);
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
   ;
   char vbuf[24]; dtostrf(value, 1, 0, vbuf); if (isnan(valRaw)) strcpy(vbuf, "--");
   drawTxt(vbuf, 24.00f, cx, y + h - 2, 1, 2, color);
 }
 
-// ---- text-value #40: VFR_HUD.airspeed ----
+// ---- text-value #40: VFR_HUD.groundspeed ----
 void draw_text_value_34(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3204,7 +3204,7 @@ void draw_text_value_34(int x, int y, int w, int h) {
 
 
   // --- Text value ---
-  float valRaw = mav.airspeed, value = nz(valRaw);
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
   ;
   char vbuf[24]; dtostrf(value, 1, 0, vbuf); if (isnan(valRaw)) strcpy(vbuf, "--");
   drawTxt(vbuf, 24.00f, cx, y + h - 2, 1, 2, color);

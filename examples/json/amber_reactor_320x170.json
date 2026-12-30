@@ -271,7 +271,7 @@
     "labelColor": "#d9a066",
     "hubColor": "#8a4a14",
     "borderColor": "#8a4a14",
-    "maxSpeed": 120,
+    "maxSpeed": 160,
     "sweepAngle": 240,
     "startAngle": 150,
     "majorStep": 40,

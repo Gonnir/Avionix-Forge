@@ -2354,10 +2354,10 @@
       "w": 54,
       "h": 54,
       "config": {
-        "mavSource": "VFR_HUD.airspeed",
-        "mavMultiply": 1,
+        "mavSource": "VFR_HUD.groundspeed",
+        "mavMultiply": 3.6,
         "min": 0,
-        "max": 40,
+        "max": 160,
         "unit": "",
         "label": "",
         "labelDY": 31,
@@ -2371,8 +2371,8 @@
         "hubBorderColor": "#333333",
         "borderColor": "transparent",
         "borderWidth": 2,
-        "majorTick": 10,
-        "minorTick": 2,
+        "majorTick": 40,
+        "minorTick": 8,
         "sweepAngle": 270,
         "showArc": false,
         "showValue": false,
@@ -2399,10 +2399,10 @@
       "w": 54,
       "h": 54,
       "config": {
-        "mavSource": "VFR_HUD.airspeed",
-        "mavMultiply": 1,
+        "mavSource": "VFR_HUD.groundspeed",
+        "mavMultiply": 3.6,
         "min": 0,
-        "max": 40,
+        "max": 160,
         "unit": "",
         "label": "",
         "labelDY": 31,
@@ -2416,8 +2416,8 @@
         "hubBorderColor": "#33373a",
         "borderColor": "transparent",
         "borderWidth": 2,
-        "majorTick": 10,
-        "minorTick": 10,
+        "majorTick": 40,
+        "minorTick": 40,
         "sweepAngle": 270,
         "showArc": false,
         "showValue": false,
@@ -2442,7 +2442,7 @@
       "w": 29,
       "h": 8,
       "config": {
-        "text": "M/S",
+        "text": "KM/H",
         "textColor": "#f2efe4",
         "bgColor": "transparent",
         "borderColor": "transparent",
@@ -3843,342 +3843,6 @@
       }
     },
     {
-      "type": "shape-line",
-      "x": 107,
-      "y": 36,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 40,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 44,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 48,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 52,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 56,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 60,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 64,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 68,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 72,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 76,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 80,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 84,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 88,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 92,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 96,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 100,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 104,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 108,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 112,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
-      "type": "shape-line",
-      "x": 107,
-      "y": 116,
-      "w": 105,
-      "h": 4,
-      "config": {
-        "lineColor": "#04120a",
-        "lineWidth": 1,
-        "x1Pct": 0.0,
-        "y1Pct": 0.0,
-        "x2Pct": 100.0,
-        "y2Pct": 0.0,
-        "rotation": 0
-      }
-    },
-    {
       "type": "heading-tape",
       "x": 126,
       "y": 36,
@@ -4219,8 +3883,8 @@
       "w": 30,
       "h": 10,
       "config": {
-        "mavSource": "VFR_HUD.airspeed",
-        "mavMultiply": 1,
+        "mavSource": "VFR_HUD.groundspeed",
+        "mavMultiply": 3.6,
         "min": 0,
         "max": 100,
         "unit": "",
@@ -6409,7 +6073,7 @@
       "w": 13,
       "h": 13,
       "config": {
-        "indicatorSource": "VFR_HUD.airspeed",
+        "indicatorSource": "VFR_HUD.groundspeed",
         "indicatorOp": "<",
         "indicatorThreshold": 12,
         "shape": "rectangle",
@@ -6448,7 +6112,7 @@
       "w": 13,
       "h": 13,
       "config": {
-        "indicatorSource": "VFR_HUD.airspeed",
+        "indicatorSource": "VFR_HUD.groundspeed",
         "indicatorOp": ">",
         "indicatorThreshold": 12,
         "shape": "rectangle",
@@ -6470,7 +6134,7 @@
       "w": 13,
       "h": 13,
       "config": {
-        "indicatorSource": "VFR_HUD.airspeed",
+        "indicatorSource": "VFR_HUD.groundspeed",
         "indicatorOp": ">",
         "indicatorThreshold": 18,
         "shape": "rectangle",
@@ -6509,7 +6173,7 @@
       "w": 13,
       "h": 13,
       "config": {
-        "indicatorSource": "VFR_HUD.airspeed",
+        "indicatorSource": "VFR_HUD.groundspeed",
         "indicatorOp": ">",
         "indicatorThreshold": 18,
         "shape": "rectangle",

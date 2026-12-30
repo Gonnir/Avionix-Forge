@@ -272,8 +272,8 @@
       "w": 42,
       "h": 18,
       "config": {
-        "mavSource": "VFR_HUD.airspeed",
-        "mavMultiply": 1,
+        "mavSource": "VFR_HUD.groundspeed",
+        "mavMultiply": 3.6,
         "min": 0,
         "max": 100,
         "unit": "",

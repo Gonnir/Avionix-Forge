@@ -87,10 +87,10 @@
    "w": 24,
    "h": 48,
    "config": {
-    "mavSource": "VFR_HUD.airspeed",
+    "mavSource": "VFR_HUD.groundspeed",
     "min": 0,
-    "max": 50,
-    "unit": "",
+    "max": 200,
+    "unit": "km/h",
     "bgColor": "#000000",
     "pointerColor": "#ffffff",
     "textColor": "#ffffff",
@@ -101,7 +101,9 @@
     "showValue": true,
     "showUnit": false,
     "showLabels": false,
-    "rotation": 0
+    "rotation": 0,
+    "mavMultiply": 3.6,
+    "labelStep": 20
    }
   },
   {

@@ -6,7 +6,7 @@
 // Color depth : 16-bit RGB565
 // Rotation    : 90 deg  (setRotation = 1)
 // Instruments : 23
-// Generated   : 2026-12-28
+// Generated   : 2026-12-30
 // ============================================================
 
 // ------------------------------------------------------------
@@ -1796,7 +1796,7 @@ void draw_airspeed_tape_5(int x, int y, int w, int h) {
 
 
   // --- Vertical Tape ---
-  float valRaw = mav.airspeed, value = nz(valRaw);
+  float valRaw = (mav.airspeed * 3.600000f), value = nz(valRaw);
   bool showVal    = true;
   bool showUnit   = false;
   bool showLabels = true;
@@ -1804,10 +1804,10 @@ void draw_airspeed_tape_5(int x, int y, int w, int h) {
   bool showPtr    = true;
   GFX.fillRect(x, y, w, h, bgColor);
   if (true && borderColor != C_TRANSPARENT) { for (int bi=0;bi<1;bi++) GFX.drawRect(x+bi, y+bi, w-2*bi, h-2*bi, borderColor); }
-  float range = 50.00f;
+  float range = 200.00f;
   float pxPerUnit = h / max(1.0f, range * 0.4f);
   int midY = y + h/2;
-  float step = range > 500 ? 100 : range > 100 ? 50 : range > 20 ? 5 : 1;
+  float step = 20.00f;
   float startV = floorf((value - range*0.2f) / step) * step;
   float fineStep = step / 1.0f;
   int nSteps = (int)ceilf((range*0.4f)/fineStep) + 2;
@@ -1849,7 +1849,7 @@ void draw_airspeed_tape_5(int x, int y, int w, int h) {
     if (boxBg != C_TRANSPARENT) GFX.fillRect(boxX + (0), midY - bh/2 + (0), boxW, bh, boxBg);
     drawTxt(vbuf, vPx, boxX + charW/2 + (0), midY + (0), 0, 1, 0x0081);
   }
-  if (showUnit) drawTxt("m/s", w*0.12f, x + w/2, y + h - max(6.0f, h*0.04f), 1, 1, tickColor);
+  if (showUnit) drawTxt("km/h", w*0.12f, x + w/2, y + h - max(6.0f, h*0.04f), 1, 1, tickColor);
 }
 
 // ---- groundspeed-tape #12: VFR_HUD.groundspeed ----
@@ -1888,10 +1888,10 @@ void draw_groundspeed_tape_6(int x, int y, int w, int h) {
   bool showPtr    = true;
   GFX.fillRect(x, y, w, h, bgColor);
   if (true && borderColor != C_TRANSPARENT) { for (int bi=0;bi<1;bi++) GFX.drawRect(x+bi, y+bi, w-2*bi, h-2*bi, borderColor); }
-  float range = 120.00f;
+  float range = 200.00f;
   float pxPerUnit = h / max(1.0f, range * 0.4f);
   int midY = y + h/2;
-  float step = range > 500 ? 100 : range > 100 ? 50 : range > 20 ? 5 : 1;
+  float step = 20.00f;
   float startV = floorf((value - range*0.2f) / step) * step;
   float fineStep = step / 1.0f;
   int nSteps = (int)ceilf((range*0.4f)/fineStep) + 2;
@@ -1933,7 +1933,7 @@ void draw_groundspeed_tape_6(int x, int y, int w, int h) {
     if (boxBg != C_TRANSPARENT) GFX.fillRect(boxX + (0), midY - bh/2 + (0), boxW, bh, boxBg);
     drawTxt(vbuf, vPx, boxX + charW/2 + (0), midY + (0), 0, 1, 0x0081);
   }
-  if (showUnit) drawTxt("m/s", w*0.12f, x + w/2, y + h - max(6.0f, h*0.04f), 1, 1, tickColor);
+  if (showUnit) drawTxt("km/h", w*0.12f, x + w/2, y + h - max(6.0f, h*0.04f), 1, 1, tickColor);
 }
 
 // ---- vsi-tape #13: VFR_HUD.climb ----

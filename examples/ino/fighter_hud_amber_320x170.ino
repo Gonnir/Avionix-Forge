@@ -5,8 +5,8 @@
 // Effective   : 320 x 170 px
 // Color depth : 16-bit RGB565
 // Rotation    : 90 deg  (setRotation = 1)
-// Instruments : 161
-// Generated   : 2026-12-29
+// Instruments : 137
+// Generated   : 2026-12-30
 // ============================================================
 
 // ------------------------------------------------------------
@@ -1461,376 +1461,256 @@ float homeBearingDeg() {
 #define INST86_Y 34
 #define INST86_W 159
 #define INST86_H 98
-// [87] shape-line @ (80,36) 158x4
-#define INST87_X 80
-#define INST87_Y 36
-#define INST87_W 158
-#define INST87_H 4
-// [88] shape-line @ (80,40) 158x4
-#define INST88_X 80
-#define INST88_Y 40
-#define INST88_W 158
-#define INST88_H 4
-// [89] shape-line @ (80,44) 158x4
-#define INST89_X 80
-#define INST89_Y 44
-#define INST89_W 158
-#define INST89_H 4
-// [90] shape-line @ (80,48) 158x4
-#define INST90_X 80
-#define INST90_Y 48
-#define INST90_W 158
-#define INST90_H 4
-// [91] shape-line @ (80,52) 158x4
-#define INST91_X 80
-#define INST91_Y 52
-#define INST91_W 158
-#define INST91_H 4
-// [92] shape-line @ (80,56) 158x4
-#define INST92_X 80
-#define INST92_Y 56
-#define INST92_W 158
-#define INST92_H 4
-// [93] shape-line @ (80,60) 158x4
-#define INST93_X 80
-#define INST93_Y 60
-#define INST93_W 158
-#define INST93_H 4
-// [94] shape-line @ (80,64) 158x4
-#define INST94_X 80
-#define INST94_Y 64
-#define INST94_W 158
-#define INST94_H 4
-// [95] shape-line @ (80,68) 158x4
-#define INST95_X 80
-#define INST95_Y 68
-#define INST95_W 158
-#define INST95_H 4
-// [96] shape-line @ (80,72) 158x4
-#define INST96_X 80
-#define INST96_Y 72
-#define INST96_W 158
-#define INST96_H 4
-// [97] shape-line @ (80,76) 158x4
-#define INST97_X 80
-#define INST97_Y 76
-#define INST97_W 158
-#define INST97_H 4
-// [98] shape-line @ (80,80) 158x4
-#define INST98_X 80
-#define INST98_Y 80
-#define INST98_W 158
-#define INST98_H 4
-// [99] shape-line @ (80,84) 158x4
-#define INST99_X 80
-#define INST99_Y 84
-#define INST99_W 158
-#define INST99_H 4
-// [100] shape-line @ (80,88) 158x4
-#define INST100_X 80
-#define INST100_Y 88
-#define INST100_W 158
-#define INST100_H 4
-// [101] shape-line @ (80,92) 158x4
-#define INST101_X 80
-#define INST101_Y 92
-#define INST101_W 158
-#define INST101_H 4
-// [102] shape-line @ (80,96) 158x4
-#define INST102_X 80
-#define INST102_Y 96
-#define INST102_W 158
-#define INST102_H 4
-// [103] shape-line @ (80,100) 158x4
-#define INST103_X 80
-#define INST103_Y 100
-#define INST103_W 158
-#define INST103_H 4
-// [104] shape-line @ (80,104) 158x4
-#define INST104_X 80
-#define INST104_Y 104
-#define INST104_W 158
-#define INST104_H 4
-// [105] shape-line @ (80,108) 158x4
-#define INST105_X 80
-#define INST105_Y 108
-#define INST105_W 158
-#define INST105_H 4
-// [106] shape-line @ (80,112) 158x4
-#define INST106_X 80
-#define INST106_Y 112
-#define INST106_W 158
-#define INST106_H 4
-// [107] shape-line @ (80,116) 158x4
-#define INST107_X 80
-#define INST107_Y 116
-#define INST107_W 158
-#define INST107_H 4
-// [108] shape-line @ (80,120) 158x4
-#define INST108_X 80
-#define INST108_Y 120
-#define INST108_W 158
-#define INST108_H 4
-// [109] shape-line @ (80,124) 158x4
+// [87] airspeed-tape @ (19,20) 44x96
+#define INST87_X 19
+#define INST87_Y 20
+#define INST87_W 44
+#define INST87_H 96
+// [88] altimeter-tape @ (256,20) 44x96
+#define INST88_X 256
+#define INST88_Y 20
+#define INST88_W 44
+#define INST88_H 96
+// [89] heading-tape @ (90,17) 139x16
+#define INST89_X 90
+#define INST89_Y 17
+#define INST89_W 139
+#define INST89_H 16
+// [90] static-text @ (20,121) 20x10
+#define INST90_X 20
+#define INST90_Y 121
+#define INST90_W 20
+#define INST90_H 10
+// [91] indicator @ (42,122) 4x8
+#define INST91_X 42
+#define INST91_Y 122
+#define INST91_W 4
+#define INST91_H 8
+// [92] indicator @ (48,122) 4x8
+#define INST92_X 48
+#define INST92_Y 122
+#define INST92_W 4
+#define INST92_H 8
+// [93] indicator @ (54,122) 4x8
+#define INST93_X 54
+#define INST93_Y 122
+#define INST93_W 4
+#define INST93_H 8
+// [94] indicator @ (60,122) 4x8
+#define INST94_X 60
+#define INST94_Y 122
+#define INST94_W 4
+#define INST94_H 8
+// [95] indicator @ (66,122) 4x8
+#define INST95_X 66
+#define INST95_Y 122
+#define INST95_W 4
+#define INST95_H 8
+// [96] indicator @ (72,122) 4x8
+#define INST96_X 72
+#define INST96_Y 122
+#define INST96_W 4
+#define INST96_H 8
+// [97] static-text @ (20,135) 20x10
+#define INST97_X 20
+#define INST97_Y 135
+#define INST97_W 20
+#define INST97_H 10
+// [98] indicator @ (42,136) 4x8
+#define INST98_X 42
+#define INST98_Y 136
+#define INST98_W 4
+#define INST98_H 8
+// [99] indicator @ (48,136) 4x8
+#define INST99_X 48
+#define INST99_Y 136
+#define INST99_W 4
+#define INST99_H 8
+// [100] indicator @ (54,136) 4x8
+#define INST100_X 54
+#define INST100_Y 136
+#define INST100_W 4
+#define INST100_H 8
+// [101] indicator @ (60,136) 4x8
+#define INST101_X 60
+#define INST101_Y 136
+#define INST101_W 4
+#define INST101_H 8
+// [102] indicator @ (66,136) 4x8
+#define INST102_X 66
+#define INST102_Y 136
+#define INST102_W 4
+#define INST102_H 8
+// [103] indicator @ (72,136) 4x8
+#define INST103_X 72
+#define INST103_Y 136
+#define INST103_W 4
+#define INST103_H 8
+// [104] mode-indicator @ (108,135) 104x12
+#define INST104_X 108
+#define INST104_Y 135
+#define INST104_W 104
+#define INST104_H 12
+// [105] static-text @ (236,121) 24x10
+#define INST105_X 236
+#define INST105_Y 121
+#define INST105_W 24
+#define INST105_H 10
+// [106] text-value @ (262,121) 38x10
+#define INST106_X 262
+#define INST106_Y 121
+#define INST106_W 38
+#define INST106_H 10
+// [107] static-text @ (236,135) 24x10
+#define INST107_X 236
+#define INST107_Y 135
+#define INST107_W 24
+#define INST107_H 10
+// [108] text-value @ (262,135) 38x10
+#define INST108_X 262
+#define INST108_Y 135
+#define INST108_W 38
+#define INST108_H 10
+// [109] indicator @ (80,118) 22x11
 #define INST109_X 80
-#define INST109_Y 124
-#define INST109_W 158
-#define INST109_H 4
-// [110] shape-line @ (80,128) 158x4
+#define INST109_Y 118
+#define INST109_W 22
+#define INST109_H 11
+// [110] static-text @ (80,119) 22x10
 #define INST110_X 80
-#define INST110_Y 128
-#define INST110_W 158
-#define INST110_H 4
-// [111] airspeed-tape @ (19,20) 44x96
-#define INST111_X 19
-#define INST111_Y 20
-#define INST111_W 44
-#define INST111_H 96
-// [112] altimeter-tape @ (256,20) 44x96
-#define INST112_X 256
-#define INST112_Y 20
-#define INST112_W 44
-#define INST112_H 96
-// [113] heading-tape @ (90,17) 139x16
-#define INST113_X 90
-#define INST113_Y 17
-#define INST113_W 139
-#define INST113_H 16
-// [114] static-text @ (20,121) 20x10
-#define INST114_X 20
-#define INST114_Y 121
-#define INST114_W 20
-#define INST114_H 10
-// [115] indicator @ (42,122) 4x8
-#define INST115_X 42
-#define INST115_Y 122
-#define INST115_W 4
-#define INST115_H 8
-// [116] indicator @ (48,122) 4x8
-#define INST116_X 48
-#define INST116_Y 122
-#define INST116_W 4
-#define INST116_H 8
-// [117] indicator @ (54,122) 4x8
-#define INST117_X 54
-#define INST117_Y 122
+#define INST110_Y 119
+#define INST110_W 22
+#define INST110_H 10
+// [111] indicator @ (211,118) 22x11
+#define INST111_X 211
+#define INST111_Y 118
+#define INST111_W 22
+#define INST111_H 11
+// [112] static-text @ (211,119) 22x10
+#define INST112_X 211
+#define INST112_Y 119
+#define INST112_W 22
+#define INST112_H 10
+// [113] shape-line @ (17,16) 6x4
+#define INST113_X 17
+#define INST113_Y 16
+#define INST113_W 6
+#define INST113_H 4
+// [114] shape-line @ (295,16) 6x4
+#define INST114_X 295
+#define INST114_Y 16
+#define INST114_W 6
+#define INST114_H 4
+// [115] shape-line @ (17,150) 6x4
+#define INST115_X 17
+#define INST115_Y 150
+#define INST115_W 6
+#define INST115_H 4
+// [116] shape-line @ (295,150) 6x4
+#define INST116_X 295
+#define INST116_Y 150
+#define INST116_W 6
+#define INST116_H 4
+// [117] shape-line @ (17,17) 4x4
+#define INST117_X 17
+#define INST117_Y 17
 #define INST117_W 4
-#define INST117_H 8
-// [118] indicator @ (60,122) 4x8
-#define INST118_X 60
-#define INST118_Y 122
+#define INST117_H 4
+// [118] shape-line @ (297,17) 4x4
+#define INST118_X 297
+#define INST118_Y 17
 #define INST118_W 4
-#define INST118_H 8
-// [119] indicator @ (66,122) 4x8
-#define INST119_X 66
-#define INST119_Y 122
+#define INST118_H 4
+// [119] shape-line @ (17,149) 4x4
+#define INST119_X 17
+#define INST119_Y 149
 #define INST119_W 4
-#define INST119_H 8
-// [120] indicator @ (72,122) 4x8
-#define INST120_X 72
-#define INST120_Y 122
+#define INST119_H 4
+// [120] shape-line @ (297,149) 4x4
+#define INST120_X 297
+#define INST120_Y 149
 #define INST120_W 4
-#define INST120_H 8
-// [121] static-text @ (20,135) 20x10
-#define INST121_X 20
-#define INST121_Y 135
-#define INST121_W 20
-#define INST121_H 10
-// [122] indicator @ (42,136) 4x8
-#define INST122_X 42
-#define INST122_Y 136
+#define INST120_H 4
+// [121] shape-line @ (17,18) 4x4
+#define INST121_X 17
+#define INST121_Y 18
+#define INST121_W 4
+#define INST121_H 4
+// [122] shape-line @ (299,18) 4x4
+#define INST122_X 299
+#define INST122_Y 18
 #define INST122_W 4
-#define INST122_H 8
-// [123] indicator @ (48,136) 4x8
-#define INST123_X 48
-#define INST123_Y 136
+#define INST122_H 4
+// [123] shape-line @ (17,148) 4x4
+#define INST123_X 17
+#define INST123_Y 148
 #define INST123_W 4
-#define INST123_H 8
-// [124] indicator @ (54,136) 4x8
-#define INST124_X 54
-#define INST124_Y 136
+#define INST123_H 4
+// [124] shape-line @ (299,148) 4x4
+#define INST124_X 299
+#define INST124_Y 148
 #define INST124_W 4
-#define INST124_H 8
-// [125] indicator @ (60,136) 4x8
-#define INST125_X 60
-#define INST125_Y 136
+#define INST124_H 4
+// [125] shape-line @ (17,19) 4x4
+#define INST125_X 17
+#define INST125_Y 19
 #define INST125_W 4
-#define INST125_H 8
-// [126] indicator @ (66,136) 4x8
-#define INST126_X 66
-#define INST126_Y 136
+#define INST125_H 4
+// [126] shape-line @ (300,19) 4x4
+#define INST126_X 300
+#define INST126_Y 19
 #define INST126_W 4
-#define INST126_H 8
-// [127] indicator @ (72,136) 4x8
-#define INST127_X 72
-#define INST127_Y 136
+#define INST126_H 4
+// [127] shape-line @ (17,147) 4x4
+#define INST127_X 17
+#define INST127_Y 147
 #define INST127_W 4
-#define INST127_H 8
-// [128] mode-indicator @ (108,135) 104x12
-#define INST128_X 108
-#define INST128_Y 135
-#define INST128_W 104
-#define INST128_H 12
-// [129] static-text @ (236,121) 24x10
-#define INST129_X 236
-#define INST129_Y 121
-#define INST129_W 24
-#define INST129_H 10
-// [130] text-value @ (262,121) 38x10
-#define INST130_X 262
-#define INST130_Y 121
-#define INST130_W 38
-#define INST130_H 10
-// [131] static-text @ (236,135) 24x10
-#define INST131_X 236
-#define INST131_Y 135
-#define INST131_W 24
-#define INST131_H 10
-// [132] text-value @ (262,135) 38x10
-#define INST132_X 262
-#define INST132_Y 135
-#define INST132_W 38
-#define INST132_H 10
-// [133] indicator @ (80,118) 22x11
-#define INST133_X 80
-#define INST133_Y 118
-#define INST133_W 22
-#define INST133_H 11
-// [134] static-text @ (80,119) 22x10
-#define INST134_X 80
-#define INST134_Y 119
-#define INST134_W 22
-#define INST134_H 10
-// [135] indicator @ (211,118) 22x11
-#define INST135_X 211
-#define INST135_Y 118
-#define INST135_W 22
-#define INST135_H 11
-// [136] static-text @ (211,119) 22x10
-#define INST136_X 211
-#define INST136_Y 119
-#define INST136_W 22
-#define INST136_H 10
-// [137] shape-line @ (17,16) 6x4
-#define INST137_X 17
-#define INST137_Y 16
-#define INST137_W 6
-#define INST137_H 4
-// [138] shape-line @ (295,16) 6x4
-#define INST138_X 295
-#define INST138_Y 16
-#define INST138_W 6
-#define INST138_H 4
-// [139] shape-line @ (17,150) 6x4
-#define INST139_X 17
-#define INST139_Y 150
-#define INST139_W 6
-#define INST139_H 4
-// [140] shape-line @ (295,150) 6x4
-#define INST140_X 295
-#define INST140_Y 150
-#define INST140_W 6
-#define INST140_H 4
-// [141] shape-line @ (17,17) 4x4
-#define INST141_X 17
-#define INST141_Y 17
-#define INST141_W 4
-#define INST141_H 4
-// [142] shape-line @ (297,17) 4x4
-#define INST142_X 297
-#define INST142_Y 17
-#define INST142_W 4
-#define INST142_H 4
-// [143] shape-line @ (17,149) 4x4
-#define INST143_X 17
-#define INST143_Y 149
-#define INST143_W 4
-#define INST143_H 4
-// [144] shape-line @ (297,149) 4x4
-#define INST144_X 297
-#define INST144_Y 149
-#define INST144_W 4
-#define INST144_H 4
-// [145] shape-line @ (17,18) 4x4
-#define INST145_X 17
-#define INST145_Y 18
-#define INST145_W 4
-#define INST145_H 4
-// [146] shape-line @ (299,18) 4x4
-#define INST146_X 299
-#define INST146_Y 18
-#define INST146_W 4
-#define INST146_H 4
-// [147] shape-line @ (17,148) 4x4
-#define INST147_X 17
-#define INST147_Y 148
-#define INST147_W 4
-#define INST147_H 4
-// [148] shape-line @ (299,148) 4x4
-#define INST148_X 299
-#define INST148_Y 148
-#define INST148_W 4
-#define INST148_H 4
-// [149] shape-line @ (17,19) 4x4
-#define INST149_X 17
-#define INST149_Y 19
-#define INST149_W 4
-#define INST149_H 4
-// [150] shape-line @ (300,19) 4x4
-#define INST150_X 300
-#define INST150_Y 19
-#define INST150_W 4
-#define INST150_H 4
-// [151] shape-line @ (17,147) 4x4
-#define INST151_X 17
-#define INST151_Y 147
-#define INST151_W 4
-#define INST151_H 4
-// [152] shape-line @ (300,147) 4x4
-#define INST152_X 300
-#define INST152_Y 147
-#define INST152_W 4
-#define INST152_H 4
-// [153] shape-line @ (17,20) 4x4
-#define INST153_X 17
-#define INST153_Y 20
-#define INST153_W 4
-#define INST153_H 4
-// [154] shape-line @ (300,20) 4x4
-#define INST154_X 300
-#define INST154_Y 20
-#define INST154_W 4
-#define INST154_H 4
-// [155] shape-line @ (17,146) 4x4
-#define INST155_X 17
-#define INST155_Y 146
-#define INST155_W 4
-#define INST155_H 4
-// [156] shape-line @ (300,146) 4x4
-#define INST156_X 300
-#define INST156_Y 146
-#define INST156_W 4
-#define INST156_H 4
-// [157] shape-line @ (17,21) 4x4
-#define INST157_X 17
-#define INST157_Y 21
-#define INST157_W 4
-#define INST157_H 4
-// [158] shape-line @ (300,21) 4x4
-#define INST158_X 300
-#define INST158_Y 21
-#define INST158_W 4
-#define INST158_H 4
-// [159] shape-line @ (17,145) 4x4
-#define INST159_X 17
-#define INST159_Y 145
-#define INST159_W 4
-#define INST159_H 4
-// [160] shape-line @ (300,145) 4x4
-#define INST160_X 300
-#define INST160_Y 145
-#define INST160_W 4
-#define INST160_H 4
+#define INST127_H 4
+// [128] shape-line @ (300,147) 4x4
+#define INST128_X 300
+#define INST128_Y 147
+#define INST128_W 4
+#define INST128_H 4
+// [129] shape-line @ (17,20) 4x4
+#define INST129_X 17
+#define INST129_Y 20
+#define INST129_W 4
+#define INST129_H 4
+// [130] shape-line @ (300,20) 4x4
+#define INST130_X 300
+#define INST130_Y 20
+#define INST130_W 4
+#define INST130_H 4
+// [131] shape-line @ (17,146) 4x4
+#define INST131_X 17
+#define INST131_Y 146
+#define INST131_W 4
+#define INST131_H 4
+// [132] shape-line @ (300,146) 4x4
+#define INST132_X 300
+#define INST132_Y 146
+#define INST132_W 4
+#define INST132_H 4
+// [133] shape-line @ (17,21) 4x4
+#define INST133_X 17
+#define INST133_Y 21
+#define INST133_W 4
+#define INST133_H 4
+// [134] shape-line @ (300,21) 4x4
+#define INST134_X 300
+#define INST134_Y 21
+#define INST134_W 4
+#define INST134_H 4
+// [135] shape-line @ (17,145) 4x4
+#define INST135_X 17
+#define INST135_Y 145
+#define INST135_W 4
+#define INST135_H 4
+// [136] shape-line @ (300,145) 4x4
+#define INST136_X 300
+#define INST136_Y 145
+#define INST136_W 4
+#define INST136_H 4
 
 // ------------------------------------------------------------
 // Section 7 : Arduino entry points
@@ -2062,80 +1942,56 @@ void drawAll() {
   draw_shape_rectangle_84(INST84_X, INST84_Y, INST84_W, INST84_H);
   draw_shape_rectangle_85(INST85_X, INST85_Y, INST85_W, INST85_H);
   draw_artificial_horizon_86(INST86_X, INST86_Y, INST86_W, INST86_H);
-  draw_shape_line_87(INST87_X, INST87_Y, INST87_W, INST87_H);
-  draw_shape_line_88(INST88_X, INST88_Y, INST88_W, INST88_H);
-  draw_shape_line_89(INST89_X, INST89_Y, INST89_W, INST89_H);
-  draw_shape_line_90(INST90_X, INST90_Y, INST90_W, INST90_H);
-  draw_shape_line_91(INST91_X, INST91_Y, INST91_W, INST91_H);
-  draw_shape_line_92(INST92_X, INST92_Y, INST92_W, INST92_H);
-  draw_shape_line_93(INST93_X, INST93_Y, INST93_W, INST93_H);
-  draw_shape_line_94(INST94_X, INST94_Y, INST94_W, INST94_H);
-  draw_shape_line_95(INST95_X, INST95_Y, INST95_W, INST95_H);
-  draw_shape_line_96(INST96_X, INST96_Y, INST96_W, INST96_H);
-  draw_shape_line_97(INST97_X, INST97_Y, INST97_W, INST97_H);
-  draw_shape_line_98(INST98_X, INST98_Y, INST98_W, INST98_H);
-  draw_shape_line_99(INST99_X, INST99_Y, INST99_W, INST99_H);
-  draw_shape_line_100(INST100_X, INST100_Y, INST100_W, INST100_H);
-  draw_shape_line_101(INST101_X, INST101_Y, INST101_W, INST101_H);
-  draw_shape_line_102(INST102_X, INST102_Y, INST102_W, INST102_H);
-  draw_shape_line_103(INST103_X, INST103_Y, INST103_W, INST103_H);
-  draw_shape_line_104(INST104_X, INST104_Y, INST104_W, INST104_H);
-  draw_shape_line_105(INST105_X, INST105_Y, INST105_W, INST105_H);
-  draw_shape_line_106(INST106_X, INST106_Y, INST106_W, INST106_H);
-  draw_shape_line_107(INST107_X, INST107_Y, INST107_W, INST107_H);
-  draw_shape_line_108(INST108_X, INST108_Y, INST108_W, INST108_H);
-  draw_shape_line_109(INST109_X, INST109_Y, INST109_W, INST109_H);
-  draw_shape_line_110(INST110_X, INST110_Y, INST110_W, INST110_H);
-  draw_airspeed_tape_111(INST111_X, INST111_Y, INST111_W, INST111_H);
-  draw_altimeter_tape_112(INST112_X, INST112_Y, INST112_W, INST112_H);
-  draw_heading_tape_113(INST113_X, INST113_Y, INST113_W, INST113_H);
-  draw_static_text_114(INST114_X, INST114_Y, INST114_W, INST114_H);
-  draw_indicator_115(INST115_X, INST115_Y, INST115_W, INST115_H);
-  draw_indicator_116(INST116_X, INST116_Y, INST116_W, INST116_H);
-  draw_indicator_117(INST117_X, INST117_Y, INST117_W, INST117_H);
-  draw_indicator_118(INST118_X, INST118_Y, INST118_W, INST118_H);
-  draw_indicator_119(INST119_X, INST119_Y, INST119_W, INST119_H);
-  draw_indicator_120(INST120_X, INST120_Y, INST120_W, INST120_H);
-  draw_static_text_121(INST121_X, INST121_Y, INST121_W, INST121_H);
-  draw_indicator_122(INST122_X, INST122_Y, INST122_W, INST122_H);
-  draw_indicator_123(INST123_X, INST123_Y, INST123_W, INST123_H);
-  draw_indicator_124(INST124_X, INST124_Y, INST124_W, INST124_H);
-  draw_indicator_125(INST125_X, INST125_Y, INST125_W, INST125_H);
-  draw_indicator_126(INST126_X, INST126_Y, INST126_W, INST126_H);
-  draw_indicator_127(INST127_X, INST127_Y, INST127_W, INST127_H);
-  draw_mode_indicator_128(INST128_X, INST128_Y, INST128_W, INST128_H);
-  draw_static_text_129(INST129_X, INST129_Y, INST129_W, INST129_H);
-  draw_text_value_130(INST130_X, INST130_Y, INST130_W, INST130_H);
-  draw_static_text_131(INST131_X, INST131_Y, INST131_W, INST131_H);
-  draw_text_value_132(INST132_X, INST132_Y, INST132_W, INST132_H);
-  draw_indicator_133(INST133_X, INST133_Y, INST133_W, INST133_H);
-  draw_static_text_134(INST134_X, INST134_Y, INST134_W, INST134_H);
-  draw_indicator_135(INST135_X, INST135_Y, INST135_W, INST135_H);
-  draw_static_text_136(INST136_X, INST136_Y, INST136_W, INST136_H);
-  draw_shape_line_137(INST137_X, INST137_Y, INST137_W, INST137_H);
-  draw_shape_line_138(INST138_X, INST138_Y, INST138_W, INST138_H);
-  draw_shape_line_139(INST139_X, INST139_Y, INST139_W, INST139_H);
-  draw_shape_line_140(INST140_X, INST140_Y, INST140_W, INST140_H);
-  draw_shape_line_141(INST141_X, INST141_Y, INST141_W, INST141_H);
-  draw_shape_line_142(INST142_X, INST142_Y, INST142_W, INST142_H);
-  draw_shape_line_143(INST143_X, INST143_Y, INST143_W, INST143_H);
-  draw_shape_line_144(INST144_X, INST144_Y, INST144_W, INST144_H);
-  draw_shape_line_145(INST145_X, INST145_Y, INST145_W, INST145_H);
-  draw_shape_line_146(INST146_X, INST146_Y, INST146_W, INST146_H);
-  draw_shape_line_147(INST147_X, INST147_Y, INST147_W, INST147_H);
-  draw_shape_line_148(INST148_X, INST148_Y, INST148_W, INST148_H);
-  draw_shape_line_149(INST149_X, INST149_Y, INST149_W, INST149_H);
-  draw_shape_line_150(INST150_X, INST150_Y, INST150_W, INST150_H);
-  draw_shape_line_151(INST151_X, INST151_Y, INST151_W, INST151_H);
-  draw_shape_line_152(INST152_X, INST152_Y, INST152_W, INST152_H);
-  draw_shape_line_153(INST153_X, INST153_Y, INST153_W, INST153_H);
-  draw_shape_line_154(INST154_X, INST154_Y, INST154_W, INST154_H);
-  draw_shape_line_155(INST155_X, INST155_Y, INST155_W, INST155_H);
-  draw_shape_line_156(INST156_X, INST156_Y, INST156_W, INST156_H);
-  draw_shape_line_157(INST157_X, INST157_Y, INST157_W, INST157_H);
-  draw_shape_line_158(INST158_X, INST158_Y, INST158_W, INST158_H);
-  draw_shape_line_159(INST159_X, INST159_Y, INST159_W, INST159_H);
-  draw_shape_line_160(INST160_X, INST160_Y, INST160_W, INST160_H);
+  draw_airspeed_tape_87(INST87_X, INST87_Y, INST87_W, INST87_H);
+  draw_altimeter_tape_88(INST88_X, INST88_Y, INST88_W, INST88_H);
+  draw_heading_tape_89(INST89_X, INST89_Y, INST89_W, INST89_H);
+  draw_static_text_90(INST90_X, INST90_Y, INST90_W, INST90_H);
+  draw_indicator_91(INST91_X, INST91_Y, INST91_W, INST91_H);
+  draw_indicator_92(INST92_X, INST92_Y, INST92_W, INST92_H);
+  draw_indicator_93(INST93_X, INST93_Y, INST93_W, INST93_H);
+  draw_indicator_94(INST94_X, INST94_Y, INST94_W, INST94_H);
+  draw_indicator_95(INST95_X, INST95_Y, INST95_W, INST95_H);
+  draw_indicator_96(INST96_X, INST96_Y, INST96_W, INST96_H);
+  draw_static_text_97(INST97_X, INST97_Y, INST97_W, INST97_H);
+  draw_indicator_98(INST98_X, INST98_Y, INST98_W, INST98_H);
+  draw_indicator_99(INST99_X, INST99_Y, INST99_W, INST99_H);
+  draw_indicator_100(INST100_X, INST100_Y, INST100_W, INST100_H);
+  draw_indicator_101(INST101_X, INST101_Y, INST101_W, INST101_H);
+  draw_indicator_102(INST102_X, INST102_Y, INST102_W, INST102_H);
+  draw_indicator_103(INST103_X, INST103_Y, INST103_W, INST103_H);
+  draw_mode_indicator_104(INST104_X, INST104_Y, INST104_W, INST104_H);
+  draw_static_text_105(INST105_X, INST105_Y, INST105_W, INST105_H);
+  draw_text_value_106(INST106_X, INST106_Y, INST106_W, INST106_H);
+  draw_static_text_107(INST107_X, INST107_Y, INST107_W, INST107_H);
+  draw_text_value_108(INST108_X, INST108_Y, INST108_W, INST108_H);
+  draw_indicator_109(INST109_X, INST109_Y, INST109_W, INST109_H);
+  draw_static_text_110(INST110_X, INST110_Y, INST110_W, INST110_H);
+  draw_indicator_111(INST111_X, INST111_Y, INST111_W, INST111_H);
+  draw_static_text_112(INST112_X, INST112_Y, INST112_W, INST112_H);
+  draw_shape_line_113(INST113_X, INST113_Y, INST113_W, INST113_H);
+  draw_shape_line_114(INST114_X, INST114_Y, INST114_W, INST114_H);
+  draw_shape_line_115(INST115_X, INST115_Y, INST115_W, INST115_H);
+  draw_shape_line_116(INST116_X, INST116_Y, INST116_W, INST116_H);
+  draw_shape_line_117(INST117_X, INST117_Y, INST117_W, INST117_H);
+  draw_shape_line_118(INST118_X, INST118_Y, INST118_W, INST118_H);
+  draw_shape_line_119(INST119_X, INST119_Y, INST119_W, INST119_H);
+  draw_shape_line_120(INST120_X, INST120_Y, INST120_W, INST120_H);
+  draw_shape_line_121(INST121_X, INST121_Y, INST121_W, INST121_H);
+  draw_shape_line_122(INST122_X, INST122_Y, INST122_W, INST122_H);
+  draw_shape_line_123(INST123_X, INST123_Y, INST123_W, INST123_H);
+  draw_shape_line_124(INST124_X, INST124_Y, INST124_W, INST124_H);
+  draw_shape_line_125(INST125_X, INST125_Y, INST125_W, INST125_H);
+  draw_shape_line_126(INST126_X, INST126_Y, INST126_W, INST126_H);
+  draw_shape_line_127(INST127_X, INST127_Y, INST127_W, INST127_H);
+  draw_shape_line_128(INST128_X, INST128_Y, INST128_W, INST128_H);
+  draw_shape_line_129(INST129_X, INST129_Y, INST129_W, INST129_H);
+  draw_shape_line_130(INST130_X, INST130_Y, INST130_W, INST130_H);
+  draw_shape_line_131(INST131_X, INST131_Y, INST131_W, INST131_H);
+  draw_shape_line_132(INST132_X, INST132_Y, INST132_W, INST132_H);
+  draw_shape_line_133(INST133_X, INST133_Y, INST133_W, INST133_H);
+  draw_shape_line_134(INST134_X, INST134_Y, INST134_W, INST134_H);
+  draw_shape_line_135(INST135_X, INST135_Y, INST135_W, INST135_H);
+  draw_shape_line_136(INST136_X, INST136_Y, INST136_W, INST136_H);
   if (showNoData()) drawTxt("NO DATA", 16, 320/2, 170/2, 1, 1, 0xFFFF, 0xC000, 8, 4);
   pushFrame(fb.getBuffer());
 }
@@ -5648,848 +5504,8 @@ void draw_artificial_horizon_86(int x, int y, int w, int h) {
   }
 }
 
-// ---- shape-line #93:  ----
-void draw_shape_line_87(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #94:  ----
-void draw_shape_line_88(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #95:  ----
-void draw_shape_line_89(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #96:  ----
-void draw_shape_line_90(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #97:  ----
-void draw_shape_line_91(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #98:  ----
-void draw_shape_line_92(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #99:  ----
-void draw_shape_line_93(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #100:  ----
-void draw_shape_line_94(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #101:  ----
-void draw_shape_line_95(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #102:  ----
-void draw_shape_line_96(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #103:  ----
-void draw_shape_line_97(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #104:  ----
-void draw_shape_line_98(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #105:  ----
-void draw_shape_line_99(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #106:  ----
-void draw_shape_line_100(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #107:  ----
-void draw_shape_line_101(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #108:  ----
-void draw_shape_line_102(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #109:  ----
-void draw_shape_line_103(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #110:  ----
-void draw_shape_line_104(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #111:  ----
-void draw_shape_line_105(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #112:  ----
-void draw_shape_line_106(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #113:  ----
-void draw_shape_line_107(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #114:  ----
-void draw_shape_line_108(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #115:  ----
-void draw_shape_line_109(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- shape-line #116:  ----
-void draw_shape_line_110(int x, int y, int w, int h) {
-  int cx = x + w/2, cy = y + h/2;
-  int r  = min(w, h)/2 - 2;
-  float rot = 0;
-  // Colors (RGB565)
-  uint16_t bgColor     = C_TRANSPARENT;
-  uint16_t borderColor = 0x3A2A;
-  uint16_t ptrColor    = 0xFCE7;
-  uint16_t txtColor    = 0xFFFF;
-  uint16_t tickColor   = 0x7C53;
-  uint16_t labelColor  = 0xEF7E;
-  uint16_t hubColor    = 0x3A2A;
-  uint16_t color      = 0xFCE7;
-  uint16_t trackColor = C_TRANSPARENT;
-  uint16_t boxBg      = 0x4E99;
-  uint16_t valueBoxColor = 0x1905;
-  uint16_t subTickColor = 0x7C53;
-  uint16_t lineColor  = 0x0000;
-  uint16_t ladderColor= 0x0000;
-  uint16_t ladderColorUp   = 0x0000;
-  uint16_t ladderColorDown = 0x0000;
-  uint16_t ladderLineColorUp   = 0x0000;
-  uint16_t ladderLineColorDown = 0x0000;
-  uint16_t refColor   = 0xFCE7;
-
-
-  // --- Decorative line ---
-  // Redrawn every frame like the other decorative shapes - see the
-  // note on shape-rectangle/circle/oval for why drawing it only once
-  // would eventually make it disappear.
-  uint16_t lnColor = 0x0000;
-  if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
-}
-
-// ---- airspeed-tape #117: VFR_HUD.airspeed ----
-void draw_airspeed_tape_111(int x, int y, int w, int h) {
+// ---- airspeed-tape #93: VFR_HUD.groundspeed ----
+void draw_airspeed_tape_87(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -6516,7 +5532,7 @@ void draw_airspeed_tape_111(int x, int y, int w, int h) {
 
 
   // --- Vertical Tape ---
-  float valRaw = mav.airspeed, value = nz(valRaw);
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
   bool showVal    = true;
   bool showUnit   = false;
   bool showLabels = true;
@@ -6524,10 +5540,10 @@ void draw_airspeed_tape_111(int x, int y, int w, int h) {
   bool showPtr    = true;
   GFX.fillRect(x, y, w, h, bgColor);
   if (false && borderColor != C_TRANSPARENT) { for (int bi=0;bi<1;bi++) GFX.drawRect(x+bi, y+bi, w-2*bi, h-2*bi, borderColor); }
-  float range = 50.00f;
+  float range = 200.00f;
   float pxPerUnit = h / max(1.0f, range * 0.4f);
   int midY = y + h/2;
-  float step = range > 500 ? 100 : range > 100 ? 50 : range > 20 ? 5 : 1;
+  float step = 20.00f;
   float startV = floorf((value - range*0.2f) / step) * step;
   float fineStep = step / 2.0f;
   int nSteps = (int)ceilf((range*0.4f)/fineStep) + 4;
@@ -6569,11 +5585,11 @@ void draw_airspeed_tape_111(int x, int y, int w, int h) {
     if (boxBg != C_TRANSPARENT) GFX.fillRect(boxX + (0), midY - bh/2 + (0), boxW, bh, boxBg);
     drawTxt(vbuf, vPx, boxX + charW/2 + (0), midY + (0), 0, 1, 0x0000);
   }
-  if (showUnit) drawTxt("", w*0.12f, x + w/2, y + h - max(6.0f, h*0.04f), 1, 1, tickColor);
+  if (showUnit) drawTxt("km/h", w*0.12f, x + w/2, y + h - max(6.0f, h*0.04f), 1, 1, tickColor);
 }
 
-// ---- altimeter-tape #118: GLOBAL_POSITION_INT.relative_alt ----
-void draw_altimeter_tape_112(int x, int y, int w, int h) {
+// ---- altimeter-tape #94: GLOBAL_POSITION_INT.relative_alt ----
+void draw_altimeter_tape_88(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -6656,8 +5672,8 @@ void draw_altimeter_tape_112(int x, int y, int w, int h) {
   if (showUnit) drawTxt("", w*0.12f, x + w/2, y + h - max(6.0f, h*0.04f), 1, 1, tickColor);
 }
 
-// ---- heading-tape #119: VFR_HUD.heading ----
-void draw_heading_tape_113(int x, int y, int w, int h) {
+// ---- heading-tape #95: VFR_HUD.heading ----
+void draw_heading_tape_89(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -6734,8 +5750,8 @@ void draw_heading_tape_113(int x, int y, int w, int h) {
   }
 }
 
-// ---- static-text #120:  ----
-void draw_static_text_114(int x, int y, int w, int h) {
+// ---- static-text #96:  ----
+void draw_static_text_90(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -6766,8 +5782,8 @@ void draw_static_text_114(int x, int y, int w, int h) {
   drawTxt("THR", 8.00f, x + 4, cy, 0, 1, txtColor);
 }
 
-// ---- indicator #121:  ----
-void draw_indicator_115(int x, int y, int w, int h) {
+// ---- indicator #97:  ----
+void draw_indicator_91(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -6801,8 +5817,8 @@ void draw_indicator_115(int x, int y, int w, int h) {
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
 }
 
-// ---- indicator #122:  ----
-void draw_indicator_116(int x, int y, int w, int h) {
+// ---- indicator #98:  ----
+void draw_indicator_92(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -6836,8 +5852,8 @@ void draw_indicator_116(int x, int y, int w, int h) {
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
 }
 
-// ---- indicator #123:  ----
-void draw_indicator_117(int x, int y, int w, int h) {
+// ---- indicator #99:  ----
+void draw_indicator_93(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -6871,8 +5887,8 @@ void draw_indicator_117(int x, int y, int w, int h) {
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
 }
 
-// ---- indicator #124:  ----
-void draw_indicator_118(int x, int y, int w, int h) {
+// ---- indicator #100:  ----
+void draw_indicator_94(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -6906,8 +5922,8 @@ void draw_indicator_118(int x, int y, int w, int h) {
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
 }
 
-// ---- indicator #125:  ----
-void draw_indicator_119(int x, int y, int w, int h) {
+// ---- indicator #101:  ----
+void draw_indicator_95(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -6941,8 +5957,8 @@ void draw_indicator_119(int x, int y, int w, int h) {
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
 }
 
-// ---- indicator #126:  ----
-void draw_indicator_120(int x, int y, int w, int h) {
+// ---- indicator #102:  ----
+void draw_indicator_96(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -6976,8 +5992,8 @@ void draw_indicator_120(int x, int y, int w, int h) {
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
 }
 
-// ---- static-text #127:  ----
-void draw_static_text_121(int x, int y, int w, int h) {
+// ---- static-text #103:  ----
+void draw_static_text_97(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7008,8 +6024,8 @@ void draw_static_text_121(int x, int y, int w, int h) {
   drawTxt("BAT", 8.00f, x + 4, cy, 0, 1, txtColor);
 }
 
-// ---- indicator #128:  ----
-void draw_indicator_122(int x, int y, int w, int h) {
+// ---- indicator #104:  ----
+void draw_indicator_98(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7043,8 +6059,8 @@ void draw_indicator_122(int x, int y, int w, int h) {
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
 }
 
-// ---- indicator #129:  ----
-void draw_indicator_123(int x, int y, int w, int h) {
+// ---- indicator #105:  ----
+void draw_indicator_99(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7078,8 +6094,8 @@ void draw_indicator_123(int x, int y, int w, int h) {
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
 }
 
-// ---- indicator #130:  ----
-void draw_indicator_124(int x, int y, int w, int h) {
+// ---- indicator #106:  ----
+void draw_indicator_100(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7113,8 +6129,8 @@ void draw_indicator_124(int x, int y, int w, int h) {
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
 }
 
-// ---- indicator #131:  ----
-void draw_indicator_125(int x, int y, int w, int h) {
+// ---- indicator #107:  ----
+void draw_indicator_101(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7148,8 +6164,8 @@ void draw_indicator_125(int x, int y, int w, int h) {
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
 }
 
-// ---- indicator #132:  ----
-void draw_indicator_126(int x, int y, int w, int h) {
+// ---- indicator #108:  ----
+void draw_indicator_102(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7183,8 +6199,8 @@ void draw_indicator_126(int x, int y, int w, int h) {
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
 }
 
-// ---- indicator #133:  ----
-void draw_indicator_127(int x, int y, int w, int h) {
+// ---- indicator #109:  ----
+void draw_indicator_103(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7218,8 +6234,8 @@ void draw_indicator_127(int x, int y, int w, int h) {
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
 }
 
-// ---- mode-indicator #134: HEARTBEAT.custom_mode ----
-void draw_mode_indicator_128(int x, int y, int w, int h) {
+// ---- mode-indicator #110: HEARTBEAT.custom_mode ----
+void draw_mode_indicator_104(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7253,8 +6269,8 @@ void draw_mode_indicator_128(int x, int y, int w, int h) {
   drawTxt(modeName, 8.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- static-text #135:  ----
-void draw_static_text_129(int x, int y, int w, int h) {
+// ---- static-text #111:  ----
+void draw_static_text_105(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7285,8 +6301,8 @@ void draw_static_text_129(int x, int y, int w, int h) {
   drawTxt("HOM", 8.00f, x + 4, cy, 0, 1, txtColor);
 }
 
-// ---- text-value #136: HOME_DISTANCE ----
-void draw_text_value_130(int x, int y, int w, int h) {
+// ---- text-value #112: HOME_DISTANCE ----
+void draw_text_value_106(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7319,8 +6335,8 @@ void draw_text_value_130(int x, int y, int w, int h) {
   drawTxt(vbuf, 8.00f, x + 4, y + h - 2 + (1), 0, 2, color);
 }
 
-// ---- static-text #137:  ----
-void draw_static_text_131(int x, int y, int w, int h) {
+// ---- static-text #113:  ----
+void draw_static_text_107(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7351,8 +6367,8 @@ void draw_static_text_131(int x, int y, int w, int h) {
   drawTxt("VLT", 8.00f, x + 4, cy, 0, 1, txtColor);
 }
 
-// ---- text-value #138: SYS_STATUS.voltage ----
-void draw_text_value_132(int x, int y, int w, int h) {
+// ---- text-value #114: SYS_STATUS.voltage ----
+void draw_text_value_108(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7385,8 +6401,8 @@ void draw_text_value_132(int x, int y, int w, int h) {
   drawTxt(vbuf, 8.00f, x + 4, y + h - 2 + (1), 0, 2, color);
 }
 
-// ---- indicator #139:  ----
-void draw_indicator_133(int x, int y, int w, int h) {
+// ---- indicator #115:  ----
+void draw_indicator_109(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7421,8 +6437,8 @@ void draw_indicator_133(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<1;bi++) GFX.drawRect(x+bi, y+bi, w-2*bi, h-2*bi, borderColor);
 }
 
-// ---- static-text #140:  ----
-void draw_static_text_134(int x, int y, int w, int h) {
+// ---- static-text #116:  ----
+void draw_static_text_110(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7453,8 +6469,8 @@ void draw_static_text_134(int x, int y, int w, int h) {
   drawTxt("BAT", 8.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- indicator #141:  ----
-void draw_indicator_135(int x, int y, int w, int h) {
+// ---- indicator #117:  ----
+void draw_indicator_111(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7489,8 +6505,8 @@ void draw_indicator_135(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<1;bi++) GFX.drawRect(x+bi, y+bi, w-2*bi, h-2*bi, borderColor);
 }
 
-// ---- static-text #142:  ----
-void draw_static_text_136(int x, int y, int w, int h) {
+// ---- static-text #118:  ----
+void draw_static_text_112(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7521,8 +6537,8 @@ void draw_static_text_136(int x, int y, int w, int h) {
   drawTxt("SIG", 8.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- shape-line #143:  ----
-void draw_shape_line_137(int x, int y, int w, int h) {
+// ---- shape-line #119:  ----
+void draw_shape_line_113(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7556,8 +6572,8 @@ void draw_shape_line_137(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #144:  ----
-void draw_shape_line_138(int x, int y, int w, int h) {
+// ---- shape-line #120:  ----
+void draw_shape_line_114(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7591,8 +6607,8 @@ void draw_shape_line_138(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #145:  ----
-void draw_shape_line_139(int x, int y, int w, int h) {
+// ---- shape-line #121:  ----
+void draw_shape_line_115(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7626,8 +6642,8 @@ void draw_shape_line_139(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #146:  ----
-void draw_shape_line_140(int x, int y, int w, int h) {
+// ---- shape-line #122:  ----
+void draw_shape_line_116(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7661,8 +6677,8 @@ void draw_shape_line_140(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #147:  ----
-void draw_shape_line_141(int x, int y, int w, int h) {
+// ---- shape-line #123:  ----
+void draw_shape_line_117(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7696,8 +6712,8 @@ void draw_shape_line_141(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #148:  ----
-void draw_shape_line_142(int x, int y, int w, int h) {
+// ---- shape-line #124:  ----
+void draw_shape_line_118(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7731,8 +6747,8 @@ void draw_shape_line_142(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #149:  ----
-void draw_shape_line_143(int x, int y, int w, int h) {
+// ---- shape-line #125:  ----
+void draw_shape_line_119(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7766,8 +6782,8 @@ void draw_shape_line_143(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #150:  ----
-void draw_shape_line_144(int x, int y, int w, int h) {
+// ---- shape-line #126:  ----
+void draw_shape_line_120(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7801,8 +6817,8 @@ void draw_shape_line_144(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #151:  ----
-void draw_shape_line_145(int x, int y, int w, int h) {
+// ---- shape-line #127:  ----
+void draw_shape_line_121(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7836,8 +6852,8 @@ void draw_shape_line_145(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #152:  ----
-void draw_shape_line_146(int x, int y, int w, int h) {
+// ---- shape-line #128:  ----
+void draw_shape_line_122(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7871,8 +6887,8 @@ void draw_shape_line_146(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #153:  ----
-void draw_shape_line_147(int x, int y, int w, int h) {
+// ---- shape-line #129:  ----
+void draw_shape_line_123(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7906,8 +6922,8 @@ void draw_shape_line_147(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #154:  ----
-void draw_shape_line_148(int x, int y, int w, int h) {
+// ---- shape-line #130:  ----
+void draw_shape_line_124(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7941,8 +6957,8 @@ void draw_shape_line_148(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #155:  ----
-void draw_shape_line_149(int x, int y, int w, int h) {
+// ---- shape-line #131:  ----
+void draw_shape_line_125(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -7976,8 +6992,8 @@ void draw_shape_line_149(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.2500f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #156:  ----
-void draw_shape_line_150(int x, int y, int w, int h) {
+// ---- shape-line #132:  ----
+void draw_shape_line_126(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -8011,8 +7027,8 @@ void draw_shape_line_150(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.2500f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #157:  ----
-void draw_shape_line_151(int x, int y, int w, int h) {
+// ---- shape-line #133:  ----
+void draw_shape_line_127(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -8046,8 +7062,8 @@ void draw_shape_line_151(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.2500f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #158:  ----
-void draw_shape_line_152(int x, int y, int w, int h) {
+// ---- shape-line #134:  ----
+void draw_shape_line_128(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -8081,8 +7097,8 @@ void draw_shape_line_152(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.2500f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #159:  ----
-void draw_shape_line_153(int x, int y, int w, int h) {
+// ---- shape-line #135:  ----
+void draw_shape_line_129(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -8116,8 +7132,8 @@ void draw_shape_line_153(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.2500f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #160:  ----
-void draw_shape_line_154(int x, int y, int w, int h) {
+// ---- shape-line #136:  ----
+void draw_shape_line_130(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -8151,8 +7167,8 @@ void draw_shape_line_154(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.2500f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #161:  ----
-void draw_shape_line_155(int x, int y, int w, int h) {
+// ---- shape-line #137:  ----
+void draw_shape_line_131(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -8186,8 +7202,8 @@ void draw_shape_line_155(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.2500f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #162:  ----
-void draw_shape_line_156(int x, int y, int w, int h) {
+// ---- shape-line #138:  ----
+void draw_shape_line_132(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -8221,8 +7237,8 @@ void draw_shape_line_156(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.2500f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #163:  ----
-void draw_shape_line_157(int x, int y, int w, int h) {
+// ---- shape-line #139:  ----
+void draw_shape_line_133(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -8256,8 +7272,8 @@ void draw_shape_line_157(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.2500f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #164:  ----
-void draw_shape_line_158(int x, int y, int w, int h) {
+// ---- shape-line #140:  ----
+void draw_shape_line_134(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -8291,8 +7307,8 @@ void draw_shape_line_158(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.2500f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #165:  ----
-void draw_shape_line_159(int x, int y, int w, int h) {
+// ---- shape-line #141:  ----
+void draw_shape_line_135(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;
@@ -8326,8 +7342,8 @@ void draw_shape_line_159(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.2500f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #166:  ----
-void draw_shape_line_160(int x, int y, int w, int h) {
+// ---- shape-line #142:  ----
+void draw_shape_line_136(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
   float rot = 0;

@@ -149,31 +149,8 @@
    "config": {
     "mavSource": "VFR_HUD.airspeed",
     "min": 0,
-    "max": 50,
-    "unit": "m/s",
-    "bgColor": "#031208",
-    "pointerColor": "#3dff7a",
-    "textColor": "#d9ffe6",
-    "tickColor": "#1f9a48",
-    "borderColor": "#1f9a48",
-    "boxBgColor": "#3dff7a",
-    "valueTextColor": "#031208",
-    "showValue": true,
-    "showUnit": false,
-    "showLabels": true,
-    "rotation": 0
-   }
-  },
-  {
-   "type": "groundspeed-tape",
-   "x": 42,
-   "y": 6,
-   "w": 34,
-   "h": 116,
-   "config": {
-    "mavSource": "VFR_HUD.groundspeed",
-    "min": 0,
-    "max": 120,
+    "max": 200,
+    "unit": "km/h",
     "bgColor": "#031208",
     "pointerColor": "#3dff7a",
     "textColor": "#d9ffe6",
@@ -185,7 +162,34 @@
     "showUnit": false,
     "showLabels": true,
     "rotation": 0,
-    "unit": "m/s"
+    "mavMultiply": 3.6,
+    "labelStep": 20
+   }
+  },
+  {
+   "type": "groundspeed-tape",
+   "x": 42,
+   "y": 6,
+   "w": 34,
+   "h": 116,
+   "config": {
+    "mavSource": "VFR_HUD.groundspeed",
+    "min": 0,
+    "max": 200,
+    "bgColor": "#031208",
+    "pointerColor": "#3dff7a",
+    "textColor": "#d9ffe6",
+    "tickColor": "#1f9a48",
+    "borderColor": "#1f9a48",
+    "boxBgColor": "#3dff7a",
+    "valueTextColor": "#031208",
+    "showValue": true,
+    "showUnit": false,
+    "showLabels": true,
+    "rotation": 0,
+    "unit": "km/h",
+    "mavMultiply": 3.6,
+    "labelStep": 20
    }
   },
   {

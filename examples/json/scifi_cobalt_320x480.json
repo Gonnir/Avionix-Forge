@@ -368,8 +368,8 @@
    "config": {
     "mavSource": "VFR_HUD.airspeed",
     "min": 0,
-    "max": 50,
-    "unit": "m/s",
+    "max": 200,
+    "unit": "km/h",
     "bgColor": "#030b1a",
     "pointerColor": "#38e8ff",
     "textColor": "#e8f6ff",
@@ -380,7 +380,9 @@
     "showValue": true,
     "showUnit": false,
     "showLabels": true,
-    "rotation": 0
+    "rotation": 0,
+    "mavMultiply": 3.6,
+    "labelStep": 20
    }
   },
   {
@@ -498,7 +500,8 @@
     "mirrored": false,
     "rotation": 0,
     "valueSize": "12",
-    "labelSize": "8"
+    "labelSize": "8",
+    "mavMultiply": 3.6
    }
   },
   {

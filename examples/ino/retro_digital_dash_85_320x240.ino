@@ -6,7 +6,7 @@
 // Color depth : 16-bit RGB565
 // Rotation    : 0 deg  (setRotation = 1)
 // Instruments : 87
-// Generated   : 2026-12-29
+// Generated   : 2026-12-30
 // ============================================================
 
 // ------------------------------------------------------------
@@ -2912,7 +2912,7 @@ void draw_shape_line_34(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 2, lnColor);
 }
 
-// ---- text-value #41: VFR_HUD.airspeed ----
+// ---- text-value #41: VFR_HUD.groundspeed ----
 void draw_text_value_35(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -2940,7 +2940,7 @@ void draw_text_value_35(int x, int y, int w, int h) {
 
 
   // --- Text value ---
-  float valRaw = (mav.airspeed * 3.600000f), value = nz(valRaw);
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
   ;
   char vbuf[24]; dtostrf(value, 1, 0, vbuf); if (isnan(valRaw)) strcpy(vbuf, "--");
   drawTxt(vbuf, 48.00f, x + w - 4, y + h - 2, 2, 2, color);

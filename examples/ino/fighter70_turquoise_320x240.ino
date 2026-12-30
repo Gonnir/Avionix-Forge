@@ -6,7 +6,7 @@
 // Color depth : 16-bit RGB565
 // Rotation    : 0 deg  (setRotation = 1)
 // Instruments : 323
-// Generated   : 2026-12-29
+// Generated   : 2026-12-30
 // ============================================================
 
 // ------------------------------------------------------------
@@ -7266,10 +7266,10 @@ void draw_static_text_106(int x, int y, int w, int h) {
 
   // --- Static text ---
   ;
-  drawTxt("SPEED", 8.00f, cx, cy, 1, 1, txtColor);
+  drawTxt("KM/H", 8.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- dial #113: VFR_HUD.airspeed ----
+// ---- dial #113: VFR_HUD.groundspeed ----
 void draw_dial_107(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7298,15 +7298,15 @@ void draw_dial_107(int x, int y, int w, int h) {
   ;
 
   // --- Dial ---
-  float valRaw = mav.airspeed, value = nz(valRaw);
-  float minV = 0, maxV = 40;
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
+  float minV = 0, maxV = 160;
   int digits = 0;
   bool showTicks = true;
   bool showLabels= true;
   bool showValue = false;
   bool showArc   = false;
   bool showHub   = false;
-  float majorTick = 10; float minorTick = 2;
+  float majorTick = 40; float minorTick = 8;
   float range = maxV - minV;
   float sweep = 270;
   float arcStart = 90 + (360 - sweep) / 2; float arcEnd = arcStart + sweep; float arcRange = sweep;
@@ -7357,7 +7357,7 @@ void draw_dial_107(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- dial #114: VFR_HUD.airspeed ----
+// ---- dial #114: VFR_HUD.groundspeed ----
 void draw_dial_108(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7386,15 +7386,15 @@ void draw_dial_108(int x, int y, int w, int h) {
   ;
 
   // --- Dial ---
-  float valRaw = mav.airspeed, value = nz(valRaw);
-  float minV = 0, maxV = 40;
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
+  float minV = 0, maxV = 160;
   int digits = 0;
   bool showTicks = false;
   bool showLabels= false;
   bool showValue = false;
   bool showArc   = false;
   bool showHub   = false;
-  float majorTick = 10; float minorTick = 10;
+  float majorTick = 40; float minorTick = 40;
   float range = maxV - minV;
   float sweep = 270;
   float arcStart = 90 + (360 - sweep) / 2; float arcEnd = arcStart + sweep; float arcRange = sweep;
@@ -7445,7 +7445,7 @@ void draw_dial_108(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- dial #115: VFR_HUD.airspeed ----
+// ---- dial #115: VFR_HUD.groundspeed ----
 void draw_dial_109(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7474,15 +7474,15 @@ void draw_dial_109(int x, int y, int w, int h) {
   ;
 
   // --- Dial ---
-  float valRaw = mav.airspeed, value = nz(valRaw);
-  float minV = 0, maxV = 40;
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
+  float minV = 0, maxV = 160;
   int digits = 0;
   bool showTicks = false;
   bool showLabels= false;
   bool showValue = false;
   bool showArc   = false;
   bool showHub   = false;
-  float majorTick = 10; float minorTick = 10;
+  float majorTick = 40; float minorTick = 40;
   float range = maxV - minV;
   float sweep = 270;
   float arcStart = 90 + (360 - sweep) / 2; float arcEnd = arcStart + sweep; float arcRange = sweep;
@@ -7533,7 +7533,7 @@ void draw_dial_109(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- dial #116: VFR_HUD.airspeed ----
+// ---- dial #116: VFR_HUD.groundspeed ----
 void draw_dial_110(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7562,15 +7562,15 @@ void draw_dial_110(int x, int y, int w, int h) {
   ;
 
   // --- Dial ---
-  float valRaw = mav.airspeed, value = nz(valRaw);
-  float minV = 0, maxV = 40;
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
+  float minV = 0, maxV = 160;
   int digits = 0;
   bool showTicks = false;
   bool showLabels= false;
   bool showValue = false;
   bool showArc   = false;
   bool showHub   = true;
-  float majorTick = 10; float minorTick = 10;
+  float majorTick = 40; float minorTick = 40;
   float range = maxV - minV;
   float sweep = 270;
   float arcStart = 90 + (360 - sweep) / 2; float arcEnd = arcStart + sweep; float arcRange = sweep;

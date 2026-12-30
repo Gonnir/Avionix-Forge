@@ -690,7 +690,7 @@ const STANDARD_INSTRUMENTS = [
   {type:'altimeter-tape',name:'Altimeter Tape',desc:'Vertical altitude',icon:'fa-ruler-vertical',defaultSize:{w:60,h:200},defaults:{mavSource:'VFR_HUD.alt',min:0,max:1000,unit:'m',bgColor:'#040810',pointerColor:'#4dd2c9',textColor:'#ffffff',tickColor:'#7a8898',borderColor:'#2a3340',boxBgColor:'#4dd2c9',valueTextColor:'#040810',showValue:true,showUnit:true,showLabels:true,rotation:0}},
   {type:'vsi-tape',name:'VSI Tape',desc:'Vertical speed tape',icon:'fa-ruler-vertical',defaultSize:{w:60,h:200},defaults:{mavSource:'VFR_HUD.climb',min:-10,max:10,unit:'m/s',bgColor:'#040810',pointerColor:'#4dd2c9',textColor:'#ffffff',tickColor:'#7a8898',borderColor:'#2a3340',boxBgColor:'#4dd2c9',valueTextColor:'#040810',showValue:true,showUnit:true,showLabels:true,rotation:0}},
   {type:'static-text',name:'Static Text',desc:'Custom fixed text label',icon:'fa-font',defaultSize:{w:100,h:30},defaults:{text:'Label',textColor:'#ffffff',bgColor:'transparent',borderColor:'#3a4555',showBorder:false,align:'center',rotation:0}},
-  {type:'airspeed-tape',name:'Airspeed Tape',desc:'Vertical speed tape',icon:'fa-gauge-simple-high',defaultSize:{w:60,h:200},defaults:{mavSource:'VFR_HUD.airspeed',min:0,max:50,unit:'m/s',bgColor:'#040810',pointerColor:'#5fe88a',textColor:'#ffffff',tickColor:'#7a8898',borderColor:'#2a3340',boxBgColor:'#5fe88a',valueTextColor:'#040810',showValue:true,showUnit:true,showLabels:true,rotation:0}},
+  {type:'airspeed-tape',name:'Airspeed Tape',desc:'Vertical speed tape',icon:'fa-gauge-simple-high',defaultSize:{w:60,h:200},defaults:{mavSource:'VFR_HUD.airspeed',mavMultiply:3.6,min:0,max:200,labelStep:20,unit:'km/h',bgColor:'#040810',pointerColor:'#5fe88a',textColor:'#ffffff',tickColor:'#7a8898',borderColor:'#2a3340',boxBgColor:'#5fe88a',valueTextColor:'#040810',showValue:true,showUnit:true,showLabels:true,rotation:0}},
   {type:'vsi',name:'VSI',desc:'Vertical speed',icon:'fa-circle-notch',defaultSize:{w:90,h:90},defaults:{mavSource:'VFR_HUD.climb',min:-10,max:10,unit:'m/s',labelInset:0,sweepAngle:180,startAngle:-90,tickDivisions:5,bgColor:'#040810',pointerColor:'#ff9d3a',tickColor:'#7a8898',labelColor:'#e8eef5',borderColor:'#3a4555',hubColor:'#ff9d3a',showHub:true,showLabels:true,rotation:0}},
   {type:'heading-tape',name:'Heading Tape',desc:'Horizontal heading',icon:'fa-grip-lines',defaultSize:{w:200,h:40},defaults:{mavSource:'VFR_HUD.heading',bgColor:'#040810',pointerColor:'#ff9d3a',textColor:'#ffffff',tickColor:'#7a8898',borderColor:'#2a3340',boxBgColor:'#ff9d3a',showValue:true,showLabels:true,rotation:0}},
   {type:'heading-arc',name:'Heading Arc',desc:'Curved heading strip',icon:'fa-compass',defaultSize:{w:220,h:80},defaults:{mavSource:'VFR_HUD.heading',bgColor:'#040810',pointerColor:'#ff9d3a',textColor:'#ffffff',tickColor:'#7a8898',borderColor:'#2a3340',boxBgColor:'#ff9d3a',showValue:true,showLabels:true,rotation:0}},
@@ -2724,7 +2724,9 @@ function renderProperties(){
         refreshAllInstruments();
         updateStatusBar();
       } else {
+        const oldValue = inst.config[key];
         inst.config[key] = v;
+        if(/^mavSource[23]?$/.test(key)) defaultSpeedUnit(inst, key, oldValue);
         if(key==='rotation'){
           inst.element.style.transform=`rotate(${v}deg)`;
         }
@@ -2873,6 +2875,16 @@ function readNumberField(inp, key){
   if(!free && inp.max!=='' && !/(Len|Back|Inset|Step|Speed)$/.test(key)) v=Math.min(parseFloat(inp.max),v);
   if(!FRACTION_KEYS.test(key) && (inp.step===''||/^\d+$/.test(inp.step))) v=Math.round(v);
   return v;
+}
+// Speeds arrive in m/s but are shown in km/h unless another unit is chosen:
+// picking a speed as source sets the conversion, picking something else
+// removes it again. The Groundspeed Dial always converts by itself.
+function defaultSpeedUnit(inst,key,oldSource){
+  if(inst.type==='groundspeed-dial') return;
+  const c=inst.config, mul='mavMultiply'+key.slice(9), isSpeed=s=>s==='VFR_HUD.airspeed'||s==='VFR_HUD.groundspeed';
+  const now=isSpeed(c[key]), was=isSpeed(oldSource), m=parseFloat(c[mul]);
+  if(now&&!was&&(isNaN(m)||m===1)){ c[mul]=3.6; if(key==='mavSource'&&(c.unit!==undefined||inst.type.endsWith('-tape'))) c.unit='km/h'; }
+  else if(was&&!now&&m===3.6){ delete c[mul]; if(c.unit==='km/h') c.unit=''; }
 }
 function unitPresetField(presetKey,cfg){
   const presets=UNIT_PRESETS[presetKey];

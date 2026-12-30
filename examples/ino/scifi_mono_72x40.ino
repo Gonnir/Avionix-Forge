@@ -6,7 +6,7 @@
 // Color depth : 1-bit monochrome (black/white)
 // Rotation    : 0 deg  (setRotation = 0)
 // Instruments : 7
-// Generated   : 2026-12-28
+// Generated   : 2026-12-30
 // ============================================================
 
 // ------------------------------------------------------------
@@ -1365,7 +1365,7 @@ void draw_text_value_1(int x, int y, int w, int h) {
   drawTxt(vbuf, 8.00f, cx, y + h - 2, 1, 2, color);
 }
 
-// ---- text-value #8: VFR_HUD.airspeed ----
+// ---- text-value #8: VFR_HUD.groundspeed ----
 void draw_text_value_2(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -1393,7 +1393,7 @@ void draw_text_value_2(int x, int y, int w, int h) {
 
 
   // --- Text value ---
-  float valRaw = mav.airspeed, value = nz(valRaw);
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
   ;
   char vbuf[24]; dtostrf(value, 1, 0, vbuf); if (isnan(valRaw)) strcpy(vbuf, "--");
   drawTxt(vbuf, 8.00f, cx, y + h - 2, 1, 2, color);
