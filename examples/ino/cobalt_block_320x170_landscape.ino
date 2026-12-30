@@ -6,7 +6,7 @@
 // Color depth : 16-bit RGB565
 // Rotation    : 90 deg  (setRotation = 1)
 // Instruments : 31
-// Generated   : 2026-12-28
+// Generated   : 2026-12-30
 // ============================================================
 
 // ------------------------------------------------------------
@@ -1882,7 +1882,7 @@ void draw_text_value_6(int x, int y, int w, int h) {
 
 
   // --- Text value ---
-  float valRaw = mav.airspeed, value = nz(valRaw);
+  float valRaw = (mav.airspeed * 3.600000f), value = nz(valRaw);
   ;
   char vbuf[24]; dtostrf(value, 1, 0, vbuf); if (isnan(valRaw)) strcpy(vbuf, "--");
   drawTxt(vbuf, 16.00f, cx, y + h - 2, 1, 2, color);
@@ -1917,7 +1917,7 @@ void draw_static_text_7(int x, int y, int w, int h) {
 
   // --- Static text ---
   ;
-  drawTxt("SPD m/s", 8.00f, cx, cy, 1, 1, txtColor);
+  drawTxt("SPD km/h", 8.00f, cx, cy, 1, 1, txtColor);
 }
 
 // ---- shape-rectangle #14:  ----
@@ -2090,7 +2090,7 @@ void draw_text_value_12(int x, int y, int w, int h) {
 
 
   // --- Text value ---
-  float valRaw = mav.groundspeed, value = nz(valRaw);
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
   ;
   char vbuf[24]; dtostrf(value, 1, 0, vbuf); if (isnan(valRaw)) strcpy(vbuf, "--");
   drawTxt(vbuf, 16.00f, cx, y + h - 2, 1, 2, color);

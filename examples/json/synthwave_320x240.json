@@ -383,7 +383,7 @@
    "config": {
     "mavSource": "VFR_HUD.groundspeed",
     "min": 0,
-    "max": 120,
+    "max": 200,
     "bgColor": "#0c0318",
     "pointerColor": "#ff3df0",
     "textColor": "#fbeaff",
@@ -395,7 +395,9 @@
     "showUnit": false,
     "showLabels": true,
     "rotation": 0,
-    "unit": "m/s"
+    "unit": "km/h",
+    "mavMultiply": 3.6,
+    "labelStep": 20
    }
   },
   {

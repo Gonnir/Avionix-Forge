@@ -3167,7 +3167,7 @@ void drawAll() {
 // ============================================================
 // Section 9 : Per-instrument draw functions
 // ============================================================
-// ---- shape-line #886:  ----
+// ---- shape-line #6:  ----
 void draw_shape_line_0(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3202,7 +3202,7 @@ void draw_shape_line_0(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*1.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #887:  ----
+// ---- shape-line #7:  ----
 void draw_shape_line_1(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3237,7 +3237,7 @@ void draw_shape_line_1(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*1.0000f, y + h*1.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #888:  ----
+// ---- shape-line #8:  ----
 void draw_shape_line_2(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3272,7 +3272,7 @@ void draw_shape_line_2(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*1.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #889:  ----
+// ---- shape-line #9:  ----
 void draw_shape_line_3(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3307,7 +3307,7 @@ void draw_shape_line_3(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*1.0000f, y + h*1.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #890:  ----
+// ---- shape-line #10:  ----
 void draw_shape_line_4(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3342,7 +3342,7 @@ void draw_shape_line_4(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*1.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #891:  ----
+// ---- shape-line #11:  ----
 void draw_shape_line_5(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3377,7 +3377,7 @@ void draw_shape_line_5(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*1.0000f, y + h*1.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #892:  ----
+// ---- shape-line #12:  ----
 void draw_shape_line_6(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3412,7 +3412,7 @@ void draw_shape_line_6(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*1.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #893:  ----
+// ---- shape-line #13:  ----
 void draw_shape_line_7(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3447,7 +3447,7 @@ void draw_shape_line_7(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*1.0000f, y + h*1.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #894:  ----
+// ---- shape-line #14:  ----
 void draw_shape_line_8(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3482,7 +3482,7 @@ void draw_shape_line_8(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*1.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #895:  ----
+// ---- shape-line #15:  ----
 void draw_shape_line_9(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3517,7 +3517,7 @@ void draw_shape_line_9(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*1.0000f, y + h*1.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #896:  ----
+// ---- shape-line #16:  ----
 void draw_shape_line_10(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3552,7 +3552,7 @@ void draw_shape_line_10(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*1.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #897:  ----
+// ---- shape-line #17:  ----
 void draw_shape_line_11(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3587,7 +3587,7 @@ void draw_shape_line_11(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*1.0000f, y + h*1.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #898:  ----
+// ---- shape-line #18:  ----
 void draw_shape_line_12(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3622,7 +3622,7 @@ void draw_shape_line_12(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*1.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #899:  ----
+// ---- shape-line #19:  ----
 void draw_shape_line_13(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3657,7 +3657,7 @@ void draw_shape_line_13(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*1.0000f, y + h*1.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #900:  ----
+// ---- shape-line #20:  ----
 void draw_shape_line_14(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3692,7 +3692,7 @@ void draw_shape_line_14(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*1.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #901:  ----
+// ---- shape-line #21:  ----
 void draw_shape_line_15(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3727,7 +3727,7 @@ void draw_shape_line_15(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*1.0000f, y + h*1.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #902:  ----
+// ---- shape-line #22:  ----
 void draw_shape_line_16(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3762,7 +3762,7 @@ void draw_shape_line_16(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*1.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #903:  ----
+// ---- shape-line #23:  ----
 void draw_shape_line_17(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3797,7 +3797,7 @@ void draw_shape_line_17(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*1.0000f, y + h*1.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- hud-frame #904:  ----
+// ---- hud-frame #24:  ----
 void draw_hud_frame_18(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3846,7 +3846,7 @@ void draw_hud_frame_18(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 125, x + 0, y + 74, 1, hfLine);
 }
 
-// ---- hud-frame #905:  ----
+// ---- hud-frame #25:  ----
 void draw_hud_frame_19(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3895,7 +3895,7 @@ void draw_hud_frame_19(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 125, x + 0, y + 74, 1, hfLine);
 }
 
-// ---- shape-rectangle #906:  ----
+// ---- shape-rectangle #26:  ----
 void draw_shape_rectangle_20(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3933,7 +3933,7 @@ void draw_shape_rectangle_20(int x, int y, int w, int h) {
   if (outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawRect(x+i, y+i, w - i*2, h - i*2, outlineColor);
 }
 
-// ---- shape-line #907:  ----
+// ---- shape-line #27:  ----
 void draw_shape_line_21(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -3968,7 +3968,7 @@ void draw_shape_line_21(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*1.0000f, 1, lnColor);
 }
 
-// ---- shape-line #908:  ----
+// ---- shape-line #28:  ----
 void draw_shape_line_22(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4003,7 +4003,7 @@ void draw_shape_line_22(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*1.0000f, 1, lnColor);
 }
 
-// ---- hud-frame #909:  ----
+// ---- hud-frame #29:  ----
 void draw_hud_frame_23(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4052,7 +4052,7 @@ void draw_hud_frame_23(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 20, x + 0, y + 4, 1, hfLine);
 }
 
-// ---- hud-frame #910:  ----
+// ---- hud-frame #30:  ----
 void draw_hud_frame_24(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4101,7 +4101,7 @@ void draw_hud_frame_24(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 20, x + 0, y + 4, 1, hfLine);
 }
 
-// ---- hud-frame #911:  ----
+// ---- hud-frame #31:  ----
 void draw_hud_frame_25(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4150,7 +4150,7 @@ void draw_hud_frame_25(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 18, x + 0, y + 4, 1, hfLine);
 }
 
-// ---- shape-circle #912:  ----
+// ---- shape-circle #32:  ----
 void draw_shape_circle_26(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4189,7 +4189,7 @@ void draw_shape_circle_26(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #913:  ----
+// ---- shape-circle #33:  ----
 void draw_shape_circle_27(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4228,7 +4228,7 @@ void draw_shape_circle_27(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #914:  ----
+// ---- shape-circle #34:  ----
 void draw_shape_circle_28(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4267,7 +4267,7 @@ void draw_shape_circle_28(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- dial #915: SYS_STATUS.voltage ----
+// ---- dial #35: SYS_STATUS.voltage ----
 void draw_dial_29(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4355,7 +4355,7 @@ void draw_dial_29(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- static-text #916:  ----
+// ---- static-text #36:  ----
 void draw_static_text_30(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4387,7 +4387,7 @@ void draw_static_text_30(int x, int y, int w, int h) {
   drawTxt("VOLT", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- dial #917: SYS_STATUS.voltage ----
+// ---- dial #37: SYS_STATUS.voltage ----
 void draw_dial_31(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4475,7 +4475,7 @@ void draw_dial_31(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- hud-frame #918:  ----
+// ---- hud-frame #38:  ----
 void draw_hud_frame_32(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4524,7 +4524,7 @@ void draw_hud_frame_32(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 20, x + 0, y + 4, 1, hfLine);
 }
 
-// ---- hud-frame #919:  ----
+// ---- hud-frame #39:  ----
 void draw_hud_frame_33(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4573,7 +4573,7 @@ void draw_hud_frame_33(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 20, x + 0, y + 4, 1, hfLine);
 }
 
-// ---- hud-frame #920:  ----
+// ---- hud-frame #40:  ----
 void draw_hud_frame_34(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4622,7 +4622,7 @@ void draw_hud_frame_34(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 18, x + 0, y + 4, 1, hfLine);
 }
 
-// ---- shape-circle #921:  ----
+// ---- shape-circle #41:  ----
 void draw_shape_circle_35(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4661,7 +4661,7 @@ void draw_shape_circle_35(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #922:  ----
+// ---- shape-circle #42:  ----
 void draw_shape_circle_36(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4700,7 +4700,7 @@ void draw_shape_circle_36(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #923:  ----
+// ---- shape-circle #43:  ----
 void draw_shape_circle_37(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4739,7 +4739,7 @@ void draw_shape_circle_37(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- dial #924: SYS_STATUS.current ----
+// ---- dial #44: SYS_STATUS.current ----
 void draw_dial_38(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4827,7 +4827,7 @@ void draw_dial_38(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- static-text #925:  ----
+// ---- static-text #45:  ----
 void draw_static_text_39(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4859,7 +4859,7 @@ void draw_static_text_39(int x, int y, int w, int h) {
   drawTxt("AMP", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- dial #926: SYS_STATUS.current ----
+// ---- dial #46: SYS_STATUS.current ----
 void draw_dial_40(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4947,7 +4947,7 @@ void draw_dial_40(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- hud-frame #927:  ----
+// ---- hud-frame #47:  ----
 void draw_hud_frame_41(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4996,7 +4996,7 @@ void draw_hud_frame_41(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 20, x + 0, y + 4, 1, hfLine);
 }
 
-// ---- hud-frame #928:  ----
+// ---- hud-frame #48:  ----
 void draw_hud_frame_42(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5045,7 +5045,7 @@ void draw_hud_frame_42(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 20, x + 0, y + 4, 1, hfLine);
 }
 
-// ---- hud-frame #929:  ----
+// ---- hud-frame #49:  ----
 void draw_hud_frame_43(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5094,7 +5094,7 @@ void draw_hud_frame_43(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 18, x + 0, y + 4, 1, hfLine);
 }
 
-// ---- shape-circle #930:  ----
+// ---- shape-circle #50:  ----
 void draw_shape_circle_44(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5133,7 +5133,7 @@ void draw_shape_circle_44(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #931:  ----
+// ---- shape-circle #51:  ----
 void draw_shape_circle_45(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5172,7 +5172,7 @@ void draw_shape_circle_45(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #932:  ----
+// ---- shape-circle #52:  ----
 void draw_shape_circle_46(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5211,7 +5211,7 @@ void draw_shape_circle_46(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- dial #933: RC_CHANNELS.rssi ----
+// ---- dial #53: RC_CHANNELS.rssi ----
 void draw_dial_47(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5299,7 +5299,7 @@ void draw_dial_47(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- static-text #934:  ----
+// ---- static-text #54:  ----
 void draw_static_text_48(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5331,7 +5331,7 @@ void draw_static_text_48(int x, int y, int w, int h) {
   drawTxt("LINK", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- dial #935: RC_CHANNELS.rssi ----
+// ---- dial #55: RC_CHANNELS.rssi ----
 void draw_dial_49(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5419,7 +5419,7 @@ void draw_dial_49(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- hud-frame #936:  ----
+// ---- hud-frame #56:  ----
 void draw_hud_frame_50(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5468,7 +5468,7 @@ void draw_hud_frame_50(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 20, x + 0, y + 4, 1, hfLine);
 }
 
-// ---- hud-frame #937:  ----
+// ---- hud-frame #57:  ----
 void draw_hud_frame_51(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5517,7 +5517,7 @@ void draw_hud_frame_51(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 20, x + 0, y + 4, 1, hfLine);
 }
 
-// ---- hud-frame #938:  ----
+// ---- hud-frame #58:  ----
 void draw_hud_frame_52(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5566,7 +5566,7 @@ void draw_hud_frame_52(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 18, x + 0, y + 4, 1, hfLine);
 }
 
-// ---- shape-circle #939:  ----
+// ---- shape-circle #59:  ----
 void draw_shape_circle_53(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5605,7 +5605,7 @@ void draw_shape_circle_53(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #940:  ----
+// ---- shape-circle #60:  ----
 void draw_shape_circle_54(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5644,7 +5644,7 @@ void draw_shape_circle_54(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #941:  ----
+// ---- shape-circle #61:  ----
 void draw_shape_circle_55(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5683,7 +5683,7 @@ void draw_shape_circle_55(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- dial #942: CELL_VOLTAGE ----
+// ---- dial #62: CELL_VOLTAGE ----
 void draw_dial_56(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5771,7 +5771,7 @@ void draw_dial_56(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- static-text #943:  ----
+// ---- static-text #63:  ----
 void draw_static_text_57(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5803,7 +5803,7 @@ void draw_static_text_57(int x, int y, int w, int h) {
   drawTxt("CELL", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- dial #944: CELL_VOLTAGE ----
+// ---- dial #64: CELL_VOLTAGE ----
 void draw_dial_58(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5891,7 +5891,7 @@ void draw_dial_58(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- hud-frame #945:  ----
+// ---- hud-frame #65:  ----
 void draw_hud_frame_59(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5940,7 +5940,7 @@ void draw_hud_frame_59(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 59, x + 0, y + 9, 1, hfLine);
 }
 
-// ---- hud-frame #946:  ----
+// ---- hud-frame #66:  ----
 void draw_hud_frame_60(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -5989,7 +5989,7 @@ void draw_hud_frame_60(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 59, x + 0, y + 9, 1, hfLine);
 }
 
-// ---- hud-frame #947:  ----
+// ---- hud-frame #67:  ----
 void draw_hud_frame_61(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6038,7 +6038,7 @@ void draw_hud_frame_61(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 57, x + 0, y + 9, 1, hfLine);
 }
 
-// ---- shape-circle #948:  ----
+// ---- shape-circle #68:  ----
 void draw_shape_circle_62(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6077,7 +6077,7 @@ void draw_shape_circle_62(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #949:  ----
+// ---- shape-line #69:  ----
 void draw_shape_line_63(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6112,7 +6112,7 @@ void draw_shape_line_63(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #950:  ----
+// ---- shape-circle #70:  ----
 void draw_shape_circle_64(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6151,7 +6151,7 @@ void draw_shape_circle_64(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #951:  ----
+// ---- shape-line #71:  ----
 void draw_shape_line_65(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6186,7 +6186,7 @@ void draw_shape_line_65(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #952:  ----
+// ---- shape-circle #72:  ----
 void draw_shape_circle_66(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6225,7 +6225,7 @@ void draw_shape_circle_66(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #953:  ----
+// ---- shape-line #73:  ----
 void draw_shape_line_67(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6260,7 +6260,7 @@ void draw_shape_line_67(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #954:  ----
+// ---- shape-circle #74:  ----
 void draw_shape_circle_68(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6299,7 +6299,7 @@ void draw_shape_circle_68(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #955:  ----
+// ---- shape-line #75:  ----
 void draw_shape_line_69(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6334,7 +6334,7 @@ void draw_shape_line_69(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #956:  ----
+// ---- shape-circle #76:  ----
 void draw_shape_circle_70(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6373,7 +6373,7 @@ void draw_shape_circle_70(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #957:  ----
+// ---- shape-circle #77:  ----
 void draw_shape_circle_71(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6412,7 +6412,7 @@ void draw_shape_circle_71(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #958:  ----
+// ---- shape-circle #78:  ----
 void draw_shape_circle_72(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6451,7 +6451,7 @@ void draw_shape_circle_72(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #959:  ----
+// ---- shape-circle #79:  ----
 void draw_shape_circle_73(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6490,7 +6490,7 @@ void draw_shape_circle_73(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- compass #960: VFR_HUD.heading ----
+// ---- compass #80: VFR_HUD.heading ----
 void draw_compass_74(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6632,7 +6632,7 @@ void draw_compass_74(int x, int y, int w, int h) {
   }
 }
 
-// ---- home-arrow #961:  ----
+// ---- home-arrow #81:  ----
 void draw_home_arrow_75(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6675,7 +6675,7 @@ void draw_home_arrow_75(int x, int y, int w, int h) {
   }
 }
 
-// ---- hud-frame #962:  ----
+// ---- hud-frame #82:  ----
 void draw_hud_frame_76(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6724,7 +6724,7 @@ void draw_hud_frame_76(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 59, x + 0, y + 9, 1, hfLine);
 }
 
-// ---- hud-frame #963:  ----
+// ---- hud-frame #83:  ----
 void draw_hud_frame_77(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6773,7 +6773,7 @@ void draw_hud_frame_77(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 59, x + 0, y + 9, 1, hfLine);
 }
 
-// ---- hud-frame #964:  ----
+// ---- hud-frame #84:  ----
 void draw_hud_frame_78(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6822,7 +6822,7 @@ void draw_hud_frame_78(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 57, x + 0, y + 9, 1, hfLine);
 }
 
-// ---- shape-circle #965:  ----
+// ---- shape-circle #85:  ----
 void draw_shape_circle_79(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6861,7 +6861,7 @@ void draw_shape_circle_79(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #966:  ----
+// ---- shape-line #86:  ----
 void draw_shape_line_80(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6896,7 +6896,7 @@ void draw_shape_line_80(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-circle #967:  ----
+// ---- shape-circle #87:  ----
 void draw_shape_circle_81(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6935,7 +6935,7 @@ void draw_shape_circle_81(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #968:  ----
+// ---- shape-line #88:  ----
 void draw_shape_line_82(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -6970,7 +6970,7 @@ void draw_shape_line_82(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #969:  ----
+// ---- shape-circle #89:  ----
 void draw_shape_circle_83(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7009,7 +7009,7 @@ void draw_shape_circle_83(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #970:  ----
+// ---- shape-line #90:  ----
 void draw_shape_line_84(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7044,7 +7044,7 @@ void draw_shape_line_84(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #971:  ----
+// ---- shape-circle #91:  ----
 void draw_shape_circle_85(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7083,7 +7083,7 @@ void draw_shape_circle_85(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #972:  ----
+// ---- shape-line #92:  ----
 void draw_shape_line_86(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7118,7 +7118,7 @@ void draw_shape_line_86(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #973:  ----
+// ---- shape-circle #93:  ----
 void draw_shape_circle_87(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7157,7 +7157,7 @@ void draw_shape_circle_87(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #974:  ----
+// ---- shape-circle #94:  ----
 void draw_shape_circle_88(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7196,7 +7196,7 @@ void draw_shape_circle_88(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #975:  ----
+// ---- shape-circle #95:  ----
 void draw_shape_circle_89(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7235,7 +7235,7 @@ void draw_shape_circle_89(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- artificial-horizon #976: ATTITUDE.roll ----
+// ---- artificial-horizon #96: ATTITUDE.roll ----
 void draw_artificial_horizon_90(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7440,7 +7440,7 @@ void draw_artificial_horizon_90(int x, int y, int w, int h) {
   }
 }
 
-// ---- hud-frame #977:  ----
+// ---- hud-frame #97:  ----
 void draw_hud_frame_91(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7489,7 +7489,7 @@ void draw_hud_frame_91(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 37, x + 0, y + 5, 1, hfLine);
 }
 
-// ---- hud-frame #978:  ----
+// ---- hud-frame #98:  ----
 void draw_hud_frame_92(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7538,7 +7538,7 @@ void draw_hud_frame_92(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 37, x + 0, y + 5, 1, hfLine);
 }
 
-// ---- hud-frame #979:  ----
+// ---- hud-frame #99:  ----
 void draw_hud_frame_93(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7587,7 +7587,7 @@ void draw_hud_frame_93(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 35, x + 0, y + 5, 1, hfLine);
 }
 
-// ---- shape-circle #980:  ----
+// ---- shape-circle #100:  ----
 void draw_shape_circle_94(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7626,7 +7626,7 @@ void draw_shape_circle_94(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #981:  ----
+// ---- shape-line #101:  ----
 void draw_shape_line_95(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7661,7 +7661,7 @@ void draw_shape_line_95(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #982:  ----
+// ---- shape-circle #102:  ----
 void draw_shape_circle_96(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7700,7 +7700,7 @@ void draw_shape_circle_96(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #983:  ----
+// ---- shape-line #103:  ----
 void draw_shape_line_97(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7735,7 +7735,7 @@ void draw_shape_line_97(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #984:  ----
+// ---- shape-circle #104:  ----
 void draw_shape_circle_98(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7774,7 +7774,7 @@ void draw_shape_circle_98(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #985:  ----
+// ---- shape-line #105:  ----
 void draw_shape_line_99(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7809,7 +7809,7 @@ void draw_shape_line_99(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #986:  ----
+// ---- shape-circle #106:  ----
 void draw_shape_circle_100(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7848,7 +7848,7 @@ void draw_shape_circle_100(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #987:  ----
+// ---- shape-line #107:  ----
 void draw_shape_line_101(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7883,7 +7883,7 @@ void draw_shape_line_101(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-circle #988:  ----
+// ---- shape-circle #108:  ----
 void draw_shape_circle_102(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7922,7 +7922,7 @@ void draw_shape_circle_102(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #989:  ----
+// ---- shape-circle #109:  ----
 void draw_shape_circle_103(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7961,7 +7961,7 @@ void draw_shape_circle_103(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #990:  ----
+// ---- shape-circle #110:  ----
 void draw_shape_circle_104(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8000,7 +8000,7 @@ void draw_shape_circle_104(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- dial #991: GPS_RAW.satellites ----
+// ---- dial #111: GPS_RAW.satellites ----
 void draw_dial_105(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8088,7 +8088,7 @@ void draw_dial_105(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- static-text #992:  ----
+// ---- static-text #112:  ----
 void draw_static_text_106(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8120,7 +8120,7 @@ void draw_static_text_106(int x, int y, int w, int h) {
   drawTxt("SATS", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- dial #993: GPS_RAW.satellites ----
+// ---- dial #113: GPS_RAW.satellites ----
 void draw_dial_107(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8208,7 +8208,7 @@ void draw_dial_107(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- hud-frame #994:  ----
+// ---- hud-frame #114:  ----
 void draw_hud_frame_108(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8257,7 +8257,7 @@ void draw_hud_frame_108(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 38, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- hud-frame #995:  ----
+// ---- hud-frame #115:  ----
 void draw_hud_frame_109(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8306,7 +8306,7 @@ void draw_hud_frame_109(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 38, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- hud-frame #996:  ----
+// ---- hud-frame #116:  ----
 void draw_hud_frame_110(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8355,7 +8355,7 @@ void draw_hud_frame_110(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 36, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- shape-circle #997:  ----
+// ---- shape-circle #117:  ----
 void draw_shape_circle_111(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8394,7 +8394,7 @@ void draw_shape_circle_111(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #998:  ----
+// ---- shape-line #118:  ----
 void draw_shape_line_112(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8429,7 +8429,7 @@ void draw_shape_line_112(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #999:  ----
+// ---- shape-circle #119:  ----
 void draw_shape_circle_113(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8468,7 +8468,7 @@ void draw_shape_circle_113(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1000:  ----
+// ---- shape-line #120:  ----
 void draw_shape_line_114(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8503,7 +8503,7 @@ void draw_shape_line_114(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1001:  ----
+// ---- shape-circle #121:  ----
 void draw_shape_circle_115(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8542,7 +8542,7 @@ void draw_shape_circle_115(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1002:  ----
+// ---- shape-line #122:  ----
 void draw_shape_line_116(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8577,7 +8577,7 @@ void draw_shape_line_116(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-circle #1003:  ----
+// ---- shape-circle #123:  ----
 void draw_shape_circle_117(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8616,7 +8616,7 @@ void draw_shape_circle_117(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1004:  ----
+// ---- shape-line #124:  ----
 void draw_shape_line_118(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8651,7 +8651,7 @@ void draw_shape_line_118(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*0.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-circle #1005:  ----
+// ---- shape-circle #125:  ----
 void draw_shape_circle_119(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8690,7 +8690,7 @@ void draw_shape_circle_119(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1006:  ----
+// ---- shape-circle #126:  ----
 void draw_shape_circle_120(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8729,7 +8729,7 @@ void draw_shape_circle_120(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1007:  ----
+// ---- shape-circle #127:  ----
 void draw_shape_circle_121(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8768,7 +8768,7 @@ void draw_shape_circle_121(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1008:  ----
+// ---- shape-line #128:  ----
 void draw_shape_line_122(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8803,7 +8803,7 @@ void draw_shape_line_122(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.2500f, y + h*0.0000f, x + w*0.0000f, y + h*1.0000f, 1, lnColor);
 }
 
-// ---- shape-line #1009:  ----
+// ---- shape-line #129:  ----
 void draw_shape_line_123(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8838,7 +8838,7 @@ void draw_shape_line_123(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.2500f, y + h*0.0000f, x + w*0.0000f, y + h*1.0000f, 1, lnColor);
 }
 
-// ---- shape-line #1010:  ----
+// ---- shape-line #130:  ----
 void draw_shape_line_124(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8873,7 +8873,7 @@ void draw_shape_line_124(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*1.0000f, y + h*0.0000f, x + w*0.0000f, y + h*1.0000f, 1, lnColor);
 }
 
-// ---- shape-line #1011:  ----
+// ---- shape-line #131:  ----
 void draw_shape_line_125(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8908,7 +8908,7 @@ void draw_shape_line_125(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*1.0000f, y + h*0.0000f, x + w*0.0000f, y + h*1.0000f, 1, lnColor);
 }
 
-// ---- dial #1012: VFR_HUD.airspeed ----
+// ---- dial #132: VFR_HUD.groundspeed ----
 void draw_dial_126(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -8937,7 +8937,7 @@ void draw_dial_126(int x, int y, int w, int h) {
   ;
 
   // --- Dial ---
-  float valRaw = (mav.airspeed * 3.600000f), value = nz(valRaw);
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
   float minV = 0, maxV = 150;
   int digits = 0;
   bool showTicks = true;
@@ -8996,7 +8996,7 @@ void draw_dial_126(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- static-text #1013:  ----
+// ---- static-text #133:  ----
 void draw_static_text_127(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9028,7 +9028,7 @@ void draw_static_text_127(int x, int y, int w, int h) {
   drawTxt("KM/H", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- dial #1014: VFR_HUD.airspeed ----
+// ---- dial #134: VFR_HUD.groundspeed ----
 void draw_dial_128(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9057,7 +9057,7 @@ void draw_dial_128(int x, int y, int w, int h) {
   ;
 
   // --- Dial ---
-  float valRaw = (mav.airspeed * 3.600000f), value = nz(valRaw);
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
   float minV = 0, maxV = 150;
   int digits = 0;
   bool showTicks = false;
@@ -9116,7 +9116,7 @@ void draw_dial_128(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- hud-frame #1015:  ----
+// ---- hud-frame #135:  ----
 void draw_hud_frame_129(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9165,7 +9165,7 @@ void draw_hud_frame_129(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 38, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- hud-frame #1016:  ----
+// ---- hud-frame #136:  ----
 void draw_hud_frame_130(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9214,7 +9214,7 @@ void draw_hud_frame_130(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 38, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- hud-frame #1017:  ----
+// ---- hud-frame #137:  ----
 void draw_hud_frame_131(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9263,7 +9263,7 @@ void draw_hud_frame_131(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 36, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- shape-circle #1018:  ----
+// ---- shape-circle #138:  ----
 void draw_shape_circle_132(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9302,7 +9302,7 @@ void draw_shape_circle_132(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1019:  ----
+// ---- shape-line #139:  ----
 void draw_shape_line_133(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9337,7 +9337,7 @@ void draw_shape_line_133(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1020:  ----
+// ---- shape-circle #140:  ----
 void draw_shape_circle_134(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9376,7 +9376,7 @@ void draw_shape_circle_134(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1021:  ----
+// ---- shape-line #141:  ----
 void draw_shape_line_135(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9411,7 +9411,7 @@ void draw_shape_line_135(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-circle #1022:  ----
+// ---- shape-circle #142:  ----
 void draw_shape_circle_136(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9450,7 +9450,7 @@ void draw_shape_circle_136(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1023:  ----
+// ---- shape-line #143:  ----
 void draw_shape_line_137(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9485,7 +9485,7 @@ void draw_shape_line_137(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1024:  ----
+// ---- shape-circle #144:  ----
 void draw_shape_circle_138(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9524,7 +9524,7 @@ void draw_shape_circle_138(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1025:  ----
+// ---- shape-line #145:  ----
 void draw_shape_line_139(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9559,7 +9559,7 @@ void draw_shape_line_139(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1026:  ----
+// ---- shape-circle #146:  ----
 void draw_shape_circle_140(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9598,7 +9598,7 @@ void draw_shape_circle_140(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1027:  ----
+// ---- shape-circle #147:  ----
 void draw_shape_circle_141(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9637,7 +9637,7 @@ void draw_shape_circle_141(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1028:  ----
+// ---- shape-circle #148:  ----
 void draw_shape_circle_142(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9676,7 +9676,7 @@ void draw_shape_circle_142(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- altimeter-dial #1029: GLOBAL_POSITION_INT.relative_alt ----
+// ---- altimeter-dial #149: GLOBAL_POSITION_INT.relative_alt ----
 void draw_altimeter_dial_143(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9754,7 +9754,7 @@ void draw_altimeter_dial_143(int x, int y, int w, int h) {
   if (showDigital) { char dbuf[16]; snprintf(dbuf, sizeof(dbuf), "%ld %s", lroundf(altitude), "m"); if (isnan(altRaw)) strcpy(dbuf, "--"); drawTxt(dbuf, r*0.14f, cx, cy + r*0.55f, 1, 1, digColor, C_TRANSPARENT, 3, 2); }
 }
 
-// ---- hud-frame #1030:  ----
+// ---- hud-frame #150:  ----
 void draw_hud_frame_144(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9803,7 +9803,7 @@ void draw_hud_frame_144(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 38, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- hud-frame #1031:  ----
+// ---- hud-frame #151:  ----
 void draw_hud_frame_145(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9852,7 +9852,7 @@ void draw_hud_frame_145(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 38, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- hud-frame #1032:  ----
+// ---- hud-frame #152:  ----
 void draw_hud_frame_146(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9901,7 +9901,7 @@ void draw_hud_frame_146(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 36, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- shape-circle #1033:  ----
+// ---- shape-circle #153:  ----
 void draw_shape_circle_147(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9940,7 +9940,7 @@ void draw_shape_circle_147(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1034:  ----
+// ---- shape-line #154:  ----
 void draw_shape_line_148(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -9975,7 +9975,7 @@ void draw_shape_line_148(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*0.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-circle #1035:  ----
+// ---- shape-circle #155:  ----
 void draw_shape_circle_149(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10014,7 +10014,7 @@ void draw_shape_circle_149(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1036:  ----
+// ---- shape-line #156:  ----
 void draw_shape_line_150(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10049,7 +10049,7 @@ void draw_shape_line_150(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1037:  ----
+// ---- shape-circle #157:  ----
 void draw_shape_circle_151(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10088,7 +10088,7 @@ void draw_shape_circle_151(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1038:  ----
+// ---- shape-line #158:  ----
 void draw_shape_line_152(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10123,7 +10123,7 @@ void draw_shape_line_152(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1039:  ----
+// ---- shape-circle #159:  ----
 void draw_shape_circle_153(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10162,7 +10162,7 @@ void draw_shape_circle_153(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1040:  ----
+// ---- shape-line #160:  ----
 void draw_shape_line_154(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10197,7 +10197,7 @@ void draw_shape_line_154(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1041:  ----
+// ---- shape-circle #161:  ----
 void draw_shape_circle_155(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10236,7 +10236,7 @@ void draw_shape_circle_155(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1042:  ----
+// ---- shape-circle #162:  ----
 void draw_shape_circle_156(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10275,7 +10275,7 @@ void draw_shape_circle_156(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1043:  ----
+// ---- shape-circle #163:  ----
 void draw_shape_circle_157(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10314,7 +10314,7 @@ void draw_shape_circle_157(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- dial #1044: HOME_DISTANCE ----
+// ---- dial #164: HOME_DISTANCE ----
 void draw_dial_158(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10402,7 +10402,7 @@ void draw_dial_158(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- static-text #1045:  ----
+// ---- static-text #165:  ----
 void draw_static_text_159(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10434,7 +10434,7 @@ void draw_static_text_159(int x, int y, int w, int h) {
   drawTxt("x100M", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- dial #1046: HOME_DISTANCE ----
+// ---- dial #166: HOME_DISTANCE ----
 void draw_dial_160(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10522,7 +10522,7 @@ void draw_dial_160(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- hud-frame #1047:  ----
+// ---- hud-frame #167:  ----
 void draw_hud_frame_161(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10571,7 +10571,7 @@ void draw_hud_frame_161(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 38, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- hud-frame #1048:  ----
+// ---- hud-frame #168:  ----
 void draw_hud_frame_162(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10620,7 +10620,7 @@ void draw_hud_frame_162(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 38, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- hud-frame #1049:  ----
+// ---- hud-frame #169:  ----
 void draw_hud_frame_163(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10669,7 +10669,7 @@ void draw_hud_frame_163(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 36, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- shape-circle #1050:  ----
+// ---- shape-circle #170:  ----
 void draw_shape_circle_164(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10708,7 +10708,7 @@ void draw_shape_circle_164(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1051:  ----
+// ---- shape-line #171:  ----
 void draw_shape_line_165(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10743,7 +10743,7 @@ void draw_shape_line_165(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1052:  ----
+// ---- shape-circle #172:  ----
 void draw_shape_circle_166(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10782,7 +10782,7 @@ void draw_shape_circle_166(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1053:  ----
+// ---- shape-line #173:  ----
 void draw_shape_line_167(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10817,7 +10817,7 @@ void draw_shape_line_167(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1054:  ----
+// ---- shape-circle #174:  ----
 void draw_shape_circle_168(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10856,7 +10856,7 @@ void draw_shape_circle_168(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1055:  ----
+// ---- shape-line #175:  ----
 void draw_shape_line_169(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10891,7 +10891,7 @@ void draw_shape_line_169(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1056:  ----
+// ---- shape-circle #176:  ----
 void draw_shape_circle_170(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10930,7 +10930,7 @@ void draw_shape_circle_170(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1057:  ----
+// ---- shape-line #177:  ----
 void draw_shape_line_171(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -10965,7 +10965,7 @@ void draw_shape_line_171(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-circle #1058:  ----
+// ---- shape-circle #178:  ----
 void draw_shape_circle_172(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11004,7 +11004,7 @@ void draw_shape_circle_172(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1059:  ----
+// ---- shape-circle #179:  ----
 void draw_shape_circle_173(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11043,7 +11043,7 @@ void draw_shape_circle_173(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1060:  ----
+// ---- shape-circle #180:  ----
 void draw_shape_circle_174(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11082,7 +11082,7 @@ void draw_shape_circle_174(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1061:  ----
+// ---- shape-line #181:  ----
 void draw_shape_line_175(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11117,7 +11117,7 @@ void draw_shape_line_175(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*1.0000f, 2, lnColor);
 }
 
-// ---- shape-line #1062:  ----
+// ---- shape-line #182:  ----
 void draw_shape_line_176(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11152,7 +11152,7 @@ void draw_shape_line_176(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.2500f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-line #1063:  ----
+// ---- shape-line #183:  ----
 void draw_shape_line_177(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11187,7 +11187,7 @@ void draw_shape_line_177(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*1.0000f, 2, lnColor);
 }
 
-// ---- shape-line #1064:  ----
+// ---- shape-line #184:  ----
 void draw_shape_line_178(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11222,7 +11222,7 @@ void draw_shape_line_178(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.2500f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-line #1065:  ----
+// ---- shape-line #185:  ----
 void draw_shape_line_179(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11257,7 +11257,7 @@ void draw_shape_line_179(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*1.0000f, y + h*0.0000f, x + w*0.0000f, y + h*1.0000f, 2, lnColor);
 }
 
-// ---- static-text #1066:  ----
+// ---- static-text #186:  ----
 void draw_static_text_180(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11289,7 +11289,7 @@ void draw_static_text_180(int x, int y, int w, int h) {
   drawTxt("L", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- static-text #1067:  ----
+// ---- static-text #187:  ----
 void draw_static_text_181(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11321,7 +11321,7 @@ void draw_static_text_181(int x, int y, int w, int h) {
   drawTxt("R", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- turn-coordinator #1068: ATTITUDE.roll ----
+// ---- turn-coordinator #188: ATTITUDE.roll ----
 void draw_turn_coordinator_182(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11391,7 +11391,7 @@ void draw_turn_coordinator_182(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<0;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- dial #1069: ATTITUDE.roll ----
+// ---- dial #189: ATTITUDE.roll ----
 void draw_dial_183(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11479,7 +11479,7 @@ void draw_dial_183(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- hud-frame #1070:  ----
+// ---- hud-frame #190:  ----
 void draw_hud_frame_184(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11528,7 +11528,7 @@ void draw_hud_frame_184(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 37, x + 0, y + 5, 1, hfLine);
 }
 
-// ---- hud-frame #1071:  ----
+// ---- hud-frame #191:  ----
 void draw_hud_frame_185(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11577,7 +11577,7 @@ void draw_hud_frame_185(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 37, x + 0, y + 5, 1, hfLine);
 }
 
-// ---- hud-frame #1072:  ----
+// ---- hud-frame #192:  ----
 void draw_hud_frame_186(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11626,7 +11626,7 @@ void draw_hud_frame_186(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 35, x + 0, y + 5, 1, hfLine);
 }
 
-// ---- shape-circle #1073:  ----
+// ---- shape-circle #193:  ----
 void draw_shape_circle_187(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11665,7 +11665,7 @@ void draw_shape_circle_187(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1074:  ----
+// ---- shape-line #194:  ----
 void draw_shape_line_188(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11700,7 +11700,7 @@ void draw_shape_line_188(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1075:  ----
+// ---- shape-circle #195:  ----
 void draw_shape_circle_189(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11739,7 +11739,7 @@ void draw_shape_circle_189(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1076:  ----
+// ---- shape-line #196:  ----
 void draw_shape_line_190(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11774,7 +11774,7 @@ void draw_shape_line_190(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-circle #1077:  ----
+// ---- shape-circle #197:  ----
 void draw_shape_circle_191(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11813,7 +11813,7 @@ void draw_shape_circle_191(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1078:  ----
+// ---- shape-line #198:  ----
 void draw_shape_line_192(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11848,7 +11848,7 @@ void draw_shape_line_192(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1079:  ----
+// ---- shape-circle #199:  ----
 void draw_shape_circle_193(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11887,7 +11887,7 @@ void draw_shape_circle_193(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1080:  ----
+// ---- shape-line #200:  ----
 void draw_shape_line_194(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11922,7 +11922,7 @@ void draw_shape_line_194(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1081:  ----
+// ---- shape-circle #201:  ----
 void draw_shape_circle_195(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -11961,7 +11961,7 @@ void draw_shape_circle_195(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1082:  ----
+// ---- shape-circle #202:  ----
 void draw_shape_circle_196(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12000,7 +12000,7 @@ void draw_shape_circle_196(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1083:  ----
+// ---- shape-circle #203:  ----
 void draw_shape_circle_197(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12039,7 +12039,7 @@ void draw_shape_circle_197(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- dial #1084: VFR_HUD.throttle ----
+// ---- dial #204: VFR_HUD.throttle ----
 void draw_dial_198(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12127,7 +12127,7 @@ void draw_dial_198(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- static-text #1085:  ----
+// ---- static-text #205:  ----
 void draw_static_text_199(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12159,7 +12159,7 @@ void draw_static_text_199(int x, int y, int w, int h) {
   drawTxt("RPM %", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- dial #1086: VFR_HUD.throttle ----
+// ---- dial #206: VFR_HUD.throttle ----
 void draw_dial_200(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12247,7 +12247,7 @@ void draw_dial_200(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- hud-frame #1087:  ----
+// ---- hud-frame #207:  ----
 void draw_hud_frame_201(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12296,7 +12296,7 @@ void draw_hud_frame_201(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 38, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- hud-frame #1088:  ----
+// ---- hud-frame #208:  ----
 void draw_hud_frame_202(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12345,7 +12345,7 @@ void draw_hud_frame_202(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 38, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- hud-frame #1089:  ----
+// ---- hud-frame #209:  ----
 void draw_hud_frame_203(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12394,7 +12394,7 @@ void draw_hud_frame_203(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 36, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- shape-circle #1090:  ----
+// ---- shape-circle #210:  ----
 void draw_shape_circle_204(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12433,7 +12433,7 @@ void draw_shape_circle_204(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1091:  ----
+// ---- shape-line #211:  ----
 void draw_shape_line_205(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12468,7 +12468,7 @@ void draw_shape_line_205(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1092:  ----
+// ---- shape-circle #212:  ----
 void draw_shape_circle_206(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12507,7 +12507,7 @@ void draw_shape_circle_206(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1093:  ----
+// ---- shape-line #213:  ----
 void draw_shape_line_207(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12542,7 +12542,7 @@ void draw_shape_line_207(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1094:  ----
+// ---- shape-circle #214:  ----
 void draw_shape_circle_208(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12581,7 +12581,7 @@ void draw_shape_circle_208(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1095:  ----
+// ---- shape-line #215:  ----
 void draw_shape_line_209(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12616,7 +12616,7 @@ void draw_shape_line_209(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1096:  ----
+// ---- shape-circle #216:  ----
 void draw_shape_circle_210(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12655,7 +12655,7 @@ void draw_shape_circle_210(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1097:  ----
+// ---- shape-line #217:  ----
 void draw_shape_line_211(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12690,7 +12690,7 @@ void draw_shape_line_211(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1098:  ----
+// ---- shape-circle #218:  ----
 void draw_shape_circle_212(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12729,7 +12729,7 @@ void draw_shape_circle_212(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1099:  ----
+// ---- shape-circle #219:  ----
 void draw_shape_circle_213(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12768,7 +12768,7 @@ void draw_shape_circle_213(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1100:  ----
+// ---- shape-circle #220:  ----
 void draw_shape_circle_214(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12807,7 +12807,7 @@ void draw_shape_circle_214(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- vsi #1101: VFR_HUD.climb ----
+// ---- vsi #221: VFR_HUD.climb ----
 void draw_vsi_215(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12870,7 +12870,7 @@ void draw_vsi_215(int x, int y, int w, int h) {
   if (showHub && hubColor != C_TRANSPARENT) GFX.fillCircle(cx, cy, 3, hubColor);
 }
 
-// ---- static-text #1102:  ----
+// ---- static-text #222:  ----
 void draw_static_text_216(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12902,7 +12902,7 @@ void draw_static_text_216(int x, int y, int w, int h) {
   drawTxt("M/S", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- hud-frame #1103:  ----
+// ---- hud-frame #223:  ----
 void draw_hud_frame_217(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12951,7 +12951,7 @@ void draw_hud_frame_217(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 38, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- hud-frame #1104:  ----
+// ---- hud-frame #224:  ----
 void draw_hud_frame_218(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13000,7 +13000,7 @@ void draw_hud_frame_218(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 38, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- hud-frame #1105:  ----
+// ---- hud-frame #225:  ----
 void draw_hud_frame_219(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13049,7 +13049,7 @@ void draw_hud_frame_219(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 36, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- shape-circle #1106:  ----
+// ---- shape-circle #226:  ----
 void draw_shape_circle_220(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13088,7 +13088,7 @@ void draw_shape_circle_220(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1107:  ----
+// ---- shape-line #227:  ----
 void draw_shape_line_221(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13123,7 +13123,7 @@ void draw_shape_line_221(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1108:  ----
+// ---- shape-circle #228:  ----
 void draw_shape_circle_222(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13162,7 +13162,7 @@ void draw_shape_circle_222(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1109:  ----
+// ---- shape-line #229:  ----
 void draw_shape_line_223(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13197,7 +13197,7 @@ void draw_shape_line_223(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1110:  ----
+// ---- shape-circle #230:  ----
 void draw_shape_circle_224(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13236,7 +13236,7 @@ void draw_shape_circle_224(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1111:  ----
+// ---- shape-line #231:  ----
 void draw_shape_line_225(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13271,7 +13271,7 @@ void draw_shape_line_225(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-circle #1112:  ----
+// ---- shape-circle #232:  ----
 void draw_shape_circle_226(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13310,7 +13310,7 @@ void draw_shape_circle_226(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1113:  ----
+// ---- shape-line #233:  ----
 void draw_shape_line_227(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13345,7 +13345,7 @@ void draw_shape_line_227(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-circle #1114:  ----
+// ---- shape-circle #234:  ----
 void draw_shape_circle_228(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13384,7 +13384,7 @@ void draw_shape_circle_228(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1115:  ----
+// ---- shape-circle #235:  ----
 void draw_shape_circle_229(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13423,7 +13423,7 @@ void draw_shape_circle_229(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1116:  ----
+// ---- shape-circle #236:  ----
 void draw_shape_circle_230(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13462,7 +13462,7 @@ void draw_shape_circle_230(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1117:  ----
+// ---- shape-line #237:  ----
 void draw_shape_line_231(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13497,7 +13497,7 @@ void draw_shape_line_231(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.7500f, y + h*1.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #1118:  ----
+// ---- shape-line #238:  ----
 void draw_shape_line_232(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13532,7 +13532,7 @@ void draw_shape_line_232(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.7500f, y + h*1.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #1119:  ----
+// ---- shape-line #239:  ----
 void draw_shape_line_233(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13567,7 +13567,7 @@ void draw_shape_line_233(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*1.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #1120:  ----
+// ---- shape-line #240:  ----
 void draw_shape_line_234(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13602,7 +13602,7 @@ void draw_shape_line_234(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*1.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #1121:  ----
+// ---- shape-line #241:  ----
 void draw_shape_line_235(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13637,7 +13637,7 @@ void draw_shape_line_235(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*1.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #1122:  ----
+// ---- shape-line #242:  ----
 void draw_shape_line_236(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13672,7 +13672,7 @@ void draw_shape_line_236(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*1.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #1123:  ----
+// ---- shape-line #243:  ----
 void draw_shape_line_237(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13707,7 +13707,7 @@ void draw_shape_line_237(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*1.0000f, x + w*0.2500f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-line #1124:  ----
+// ---- shape-line #244:  ----
 void draw_shape_line_238(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13742,7 +13742,7 @@ void draw_shape_line_238(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*1.0000f, x + w*0.2500f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- dial #1125: SYS_STATUS.battery_remaining ----
+// ---- dial #245: SYS_STATUS.battery_remaining ----
 void draw_dial_239(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13830,7 +13830,7 @@ void draw_dial_239(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- static-text #1126:  ----
+// ---- static-text #246:  ----
 void draw_static_text_240(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13862,7 +13862,7 @@ void draw_static_text_240(int x, int y, int w, int h) {
   drawTxt("FUEL %", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- dial #1127: SYS_STATUS.battery_remaining ----
+// ---- dial #247: SYS_STATUS.battery_remaining ----
 void draw_dial_241(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13950,7 +13950,7 @@ void draw_dial_241(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- hud-frame #1128:  ----
+// ---- hud-frame #248:  ----
 void draw_hud_frame_242(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13999,7 +13999,7 @@ void draw_hud_frame_242(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 38, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- hud-frame #1129:  ----
+// ---- hud-frame #249:  ----
 void draw_hud_frame_243(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14048,7 +14048,7 @@ void draw_hud_frame_243(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 38, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- hud-frame #1130:  ----
+// ---- hud-frame #250:  ----
 void draw_hud_frame_244(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14097,7 +14097,7 @@ void draw_hud_frame_244(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 36, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- shape-circle #1131:  ----
+// ---- shape-circle #251:  ----
 void draw_shape_circle_245(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14136,7 +14136,7 @@ void draw_shape_circle_245(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1132:  ----
+// ---- shape-line #252:  ----
 void draw_shape_line_246(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14171,7 +14171,7 @@ void draw_shape_line_246(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1133:  ----
+// ---- shape-circle #253:  ----
 void draw_shape_circle_247(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14210,7 +14210,7 @@ void draw_shape_circle_247(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1134:  ----
+// ---- shape-line #254:  ----
 void draw_shape_line_248(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14245,7 +14245,7 @@ void draw_shape_line_248(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-circle #1135:  ----
+// ---- shape-circle #255:  ----
 void draw_shape_circle_249(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14284,7 +14284,7 @@ void draw_shape_circle_249(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1136:  ----
+// ---- shape-line #256:  ----
 void draw_shape_line_250(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14319,7 +14319,7 @@ void draw_shape_line_250(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1137:  ----
+// ---- shape-circle #257:  ----
 void draw_shape_circle_251(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14358,7 +14358,7 @@ void draw_shape_circle_251(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1138:  ----
+// ---- shape-line #258:  ----
 void draw_shape_line_252(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14393,7 +14393,7 @@ void draw_shape_line_252(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1139:  ----
+// ---- shape-circle #259:  ----
 void draw_shape_circle_253(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14432,7 +14432,7 @@ void draw_shape_circle_253(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1140:  ----
+// ---- shape-circle #260:  ----
 void draw_shape_circle_254(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14471,7 +14471,7 @@ void draw_shape_circle_254(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1141:  ----
+// ---- shape-circle #261:  ----
 void draw_shape_circle_255(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14510,7 +14510,7 @@ void draw_shape_circle_255(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1142:  ----
+// ---- shape-line #262:  ----
 void draw_shape_line_256(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14545,7 +14545,7 @@ void draw_shape_line_256(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.2500f, y + h*1.0000f, 1, lnColor);
 }
 
-// ---- shape-line #1143:  ----
+// ---- shape-line #263:  ----
 void draw_shape_line_257(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14580,7 +14580,7 @@ void draw_shape_line_257(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.2500f, y + h*1.0000f, 1, lnColor);
 }
 
-// ---- shape-line #1144:  ----
+// ---- shape-line #264:  ----
 void draw_shape_line_258(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14615,7 +14615,7 @@ void draw_shape_line_258(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*1.0000f, 1, lnColor);
 }
 
-// ---- shape-line #1145:  ----
+// ---- shape-line #265:  ----
 void draw_shape_line_259(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14650,7 +14650,7 @@ void draw_shape_line_259(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*1.0000f, 1, lnColor);
 }
 
-// ---- shape-line #1146:  ----
+// ---- shape-line #266:  ----
 void draw_shape_line_260(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14685,7 +14685,7 @@ void draw_shape_line_260(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*0.0000f, x + w*0.0000f, y + h*1.0000f, 1, lnColor);
 }
 
-// ---- shape-line #1147:  ----
+// ---- shape-line #267:  ----
 void draw_shape_line_261(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14720,7 +14720,7 @@ void draw_shape_line_261(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*0.0000f, x + w*0.0000f, y + h*1.0000f, 1, lnColor);
 }
 
-// ---- shape-line #1148:  ----
+// ---- shape-line #268:  ----
 void draw_shape_line_262(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14755,7 +14755,7 @@ void draw_shape_line_262(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.7500f, y + h*0.0000f, x + w*0.0000f, y + h*1.0000f, 1, lnColor);
 }
 
-// ---- shape-line #1149:  ----
+// ---- shape-line #269:  ----
 void draw_shape_line_263(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14790,7 +14790,7 @@ void draw_shape_line_263(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.7500f, y + h*0.0000f, x + w*0.0000f, y + h*1.0000f, 1, lnColor);
 }
 
-// ---- dial #1150: SYS_STATUS.current ----
+// ---- dial #270: SYS_STATUS.current ----
 void draw_dial_264(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14878,7 +14878,7 @@ void draw_dial_264(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- static-text #1151:  ----
+// ---- static-text #271:  ----
 void draw_static_text_265(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14910,7 +14910,7 @@ void draw_static_text_265(int x, int y, int w, int h) {
   drawTxt("AMPS", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- dial #1152: SYS_STATUS.current ----
+// ---- dial #272: SYS_STATUS.current ----
 void draw_dial_266(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -14998,7 +14998,7 @@ void draw_dial_266(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- hud-frame #1153:  ----
+// ---- hud-frame #273:  ----
 void draw_hud_frame_267(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15047,7 +15047,7 @@ void draw_hud_frame_267(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 38, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- hud-frame #1154:  ----
+// ---- hud-frame #274:  ----
 void draw_hud_frame_268(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15096,7 +15096,7 @@ void draw_hud_frame_268(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 38, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- hud-frame #1155:  ----
+// ---- hud-frame #275:  ----
 void draw_hud_frame_269(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15145,7 +15145,7 @@ void draw_hud_frame_269(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 36, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- shape-circle #1156:  ----
+// ---- shape-circle #276:  ----
 void draw_shape_circle_270(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15184,7 +15184,7 @@ void draw_shape_circle_270(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1157:  ----
+// ---- shape-line #277:  ----
 void draw_shape_line_271(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15219,7 +15219,7 @@ void draw_shape_line_271(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-circle #1158:  ----
+// ---- shape-circle #278:  ----
 void draw_shape_circle_272(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15258,7 +15258,7 @@ void draw_shape_circle_272(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1159:  ----
+// ---- shape-line #279:  ----
 void draw_shape_line_273(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15293,7 +15293,7 @@ void draw_shape_line_273(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*0.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-circle #1160:  ----
+// ---- shape-circle #280:  ----
 void draw_shape_circle_274(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15332,7 +15332,7 @@ void draw_shape_circle_274(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1161:  ----
+// ---- shape-line #281:  ----
 void draw_shape_line_275(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15367,7 +15367,7 @@ void draw_shape_line_275(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1162:  ----
+// ---- shape-circle #282:  ----
 void draw_shape_circle_276(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15406,7 +15406,7 @@ void draw_shape_circle_276(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1163:  ----
+// ---- shape-line #283:  ----
 void draw_shape_line_277(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15441,7 +15441,7 @@ void draw_shape_line_277(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1164:  ----
+// ---- shape-circle #284:  ----
 void draw_shape_circle_278(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15480,7 +15480,7 @@ void draw_shape_circle_278(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1165:  ----
+// ---- shape-circle #285:  ----
 void draw_shape_circle_279(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15519,7 +15519,7 @@ void draw_shape_circle_279(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1166:  ----
+// ---- shape-circle #286:  ----
 void draw_shape_circle_280(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15558,7 +15558,7 @@ void draw_shape_circle_280(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- dial #1167: SYS_STATUS.voltage ----
+// ---- dial #287: SYS_STATUS.voltage ----
 void draw_dial_281(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15646,7 +15646,7 @@ void draw_dial_281(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- static-text #1168:  ----
+// ---- static-text #288:  ----
 void draw_static_text_282(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15678,7 +15678,7 @@ void draw_static_text_282(int x, int y, int w, int h) {
   drawTxt("VOLTS", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- dial #1169: SYS_STATUS.voltage ----
+// ---- dial #289: SYS_STATUS.voltage ----
 void draw_dial_283(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15766,7 +15766,7 @@ void draw_dial_283(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- hud-frame #1170:  ----
+// ---- hud-frame #290:  ----
 void draw_hud_frame_284(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15815,7 +15815,7 @@ void draw_hud_frame_284(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 64, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- hud-frame #1171:  ----
+// ---- hud-frame #291:  ----
 void draw_hud_frame_285(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15864,7 +15864,7 @@ void draw_hud_frame_285(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 63, x + 0, y + 6, 1, hfLine);
 }
 
-// ---- shape-circle #1172:  ----
+// ---- shape-circle #292:  ----
 void draw_shape_circle_286(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15903,7 +15903,7 @@ void draw_shape_circle_286(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1173:  ----
+// ---- shape-line #293:  ----
 void draw_shape_line_287(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15938,7 +15938,7 @@ void draw_shape_line_287(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1174:  ----
+// ---- shape-circle #294:  ----
 void draw_shape_circle_288(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -15977,7 +15977,7 @@ void draw_shape_circle_288(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1175:  ----
+// ---- shape-line #295:  ----
 void draw_shape_line_289(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16012,7 +16012,7 @@ void draw_shape_line_289(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*0.0000f, x + w*0.0000f, y + h*1.0000f, 1, lnColor);
 }
 
-// ---- shape-circle #1176:  ----
+// ---- shape-circle #296:  ----
 void draw_shape_circle_290(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16051,7 +16051,7 @@ void draw_shape_circle_290(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1177:  ----
+// ---- shape-line #297:  ----
 void draw_shape_line_291(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16086,7 +16086,7 @@ void draw_shape_line_291(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*1.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-circle #1178:  ----
+// ---- shape-circle #298:  ----
 void draw_shape_circle_292(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16125,7 +16125,7 @@ void draw_shape_circle_292(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1179:  ----
+// ---- shape-line #299:  ----
 void draw_shape_line_293(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16160,7 +16160,7 @@ void draw_shape_line_293(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*1.0000f, 1, lnColor);
 }
 
-// ---- hud-frame #1180:  ----
+// ---- hud-frame #300:  ----
 void draw_hud_frame_294(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16209,7 +16209,7 @@ void draw_hud_frame_294(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 56, x + 0, y + 8, 1, hfLine);
 }
 
-// ---- hud-frame #1181:  ----
+// ---- hud-frame #301:  ----
 void draw_hud_frame_295(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16258,7 +16258,7 @@ void draw_hud_frame_295(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 56, x + 0, y + 8, 1, hfLine);
 }
 
-// ---- hud-frame #1182:  ----
+// ---- hud-frame #302:  ----
 void draw_hud_frame_296(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16307,7 +16307,7 @@ void draw_hud_frame_296(int x, int y, int w, int h) {
   if (hfLine != C_TRANSPARENT) thickLine(x + 0, y + 54, x + 0, y + 8, 1, hfLine);
 }
 
-// ---- shape-circle #1183:  ----
+// ---- shape-circle #303:  ----
 void draw_shape_circle_297(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16346,7 +16346,7 @@ void draw_shape_circle_297(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1184:  ----
+// ---- shape-line #304:  ----
 void draw_shape_line_298(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16381,7 +16381,7 @@ void draw_shape_line_298(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1185:  ----
+// ---- shape-circle #305:  ----
 void draw_shape_circle_299(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16420,7 +16420,7 @@ void draw_shape_circle_299(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1186:  ----
+// ---- shape-line #306:  ----
 void draw_shape_line_300(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16455,7 +16455,7 @@ void draw_shape_line_300(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*0.0000f, x + w*0.0000f, y + h*0.5000f, 1, lnColor);
 }
 
-// ---- shape-circle #1187:  ----
+// ---- shape-circle #307:  ----
 void draw_shape_circle_301(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16494,7 +16494,7 @@ void draw_shape_circle_301(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1188:  ----
+// ---- shape-line #308:  ----
 void draw_shape_line_302(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16529,7 +16529,7 @@ void draw_shape_line_302(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.5000f, y + h*0.0000f, x + w*0.0000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-circle #1189:  ----
+// ---- shape-circle #309:  ----
 void draw_shape_circle_303(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16568,7 +16568,7 @@ void draw_shape_circle_303(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-line #1190:  ----
+// ---- shape-line #310:  ----
 void draw_shape_line_304(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16603,7 +16603,7 @@ void draw_shape_line_304(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.0000f, y + h*0.0000f, x + w*0.5000f, y + h*0.0000f, 1, lnColor);
 }
 
-// ---- shape-circle #1191:  ----
+// ---- shape-circle #311:  ----
 void draw_shape_circle_305(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16642,7 +16642,7 @@ void draw_shape_circle_305(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1192:  ----
+// ---- shape-circle #312:  ----
 void draw_shape_circle_306(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16681,7 +16681,7 @@ void draw_shape_circle_306(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- shape-circle #1193:  ----
+// ---- shape-circle #313:  ----
 void draw_shape_circle_307(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16720,7 +16720,7 @@ void draw_shape_circle_307(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- radar #1194:  ----
+// ---- radar #314:  ----
 void draw_radar_308(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16785,46 +16785,46 @@ void draw_radar_308(int x, int y, int w, int h) {
     // the opposite one, rather than a single field that would eventually
     // scroll off entirely and never come back.
     static const float radarBlobs[][3] = {
-      {-1.898f, 2.282f, 0.112f},
-      {-2.515f, -0.509f, 0.083f},
-      {1.383f, -2.975f, 0.088f},
-      {-2.274f, 2.022f, 0.117f},
-      {1.583f, 1.296f, 0.058f},
-      {-1.515f, -0.028f, 0.082f},
-      {2.880f, 2.966f, 0.126f},
-      {0.081f, -2.068f, 0.129f},
-      {0.140f, 2.022f, 0.115f},
-      {-2.810f, -2.606f, 0.079f},
-      {-1.182f, -2.357f, 0.087f},
-      {-1.007f, -1.996f, 0.041f},
-      {-2.382f, -1.563f, 0.094f},
-      {1.883f, 0.106f, 0.099f},
-      {-0.201f, -2.159f, 0.121f},
-      {1.940f, -1.990f, 0.108f},
-      {1.294f, -0.368f, 0.118f},
-      {-0.172f, -0.945f, 0.067f},
-      {1.153f, -2.574f, 0.056f},
-      {1.889f, -1.015f, 0.075f},
-      {-0.982f, 1.577f, 0.041f},
-      {0.505f, -0.872f, 0.043f},
-      {-0.640f, -0.375f, 0.110f},
-      {0.046f, -2.139f, 0.124f},
-      {-1.773f, -1.753f, 0.101f},
-      {2.783f, -0.464f, 0.060f},
-      {-1.564f, -0.559f, 0.111f},
-      {-1.096f, 1.067f, 0.103f},
-      {0.430f, -2.985f, 0.081f},
-      {-2.082f, -1.018f, 0.046f},
-      {2.498f, 0.519f, 0.060f},
-      {0.329f, -2.946f, 0.112f},
-      {-0.988f, 0.426f, 0.076f},
-      {-0.719f, 0.451f, 0.068f},
-      {-1.355f, -2.864f, 0.080f},
-      {-0.990f, 0.306f, 0.091f},
-      {2.024f, -2.474f, 0.067f},
-      {2.105f, -1.350f, 0.089f},
-      {-1.932f, 1.562f, 0.100f},
-      {-2.524f, -0.140f, 0.051f}
+      {-2.378f, 2.046f, 0.041f},
+      {-1.110f, 0.338f, 0.109f},
+      {-2.507f, 0.350f, 0.111f},
+      {-0.359f, 2.408f, 0.115f},
+      {-2.679f, 0.351f, 0.049f},
+      {-2.631f, -2.023f, 0.054f},
+      {-2.882f, -0.136f, 0.054f},
+      {2.904f, -2.364f, 0.065f},
+      {-2.122f, -2.792f, 0.060f},
+      {-1.013f, 1.153f, 0.058f},
+      {0.720f, 2.574f, 0.082f},
+      {1.016f, 2.590f, 0.070f},
+      {1.750f, 0.953f, 0.053f},
+      {0.537f, -0.992f, 0.078f},
+      {-0.445f, -0.356f, 0.116f},
+      {0.907f, -2.816f, 0.095f},
+      {2.543f, -1.326f, 0.060f},
+      {0.229f, -2.237f, 0.122f},
+      {1.595f, 1.437f, 0.085f},
+      {-0.464f, -2.434f, 0.107f},
+      {-0.914f, -1.455f, 0.102f},
+      {2.626f, -2.760f, 0.102f},
+      {-0.558f, 2.444f, 0.101f},
+      {0.530f, -0.538f, 0.103f},
+      {-0.040f, -1.425f, 0.093f},
+      {0.146f, -0.704f, 0.072f},
+      {0.570f, 1.752f, 0.108f},
+      {0.746f, 0.719f, 0.116f},
+      {0.696f, 1.842f, 0.057f},
+      {-1.719f, -0.569f, 0.083f},
+      {-2.605f, 1.449f, 0.124f},
+      {-2.584f, -2.101f, 0.108f},
+      {0.322f, 0.506f, 0.057f},
+      {0.315f, -0.277f, 0.047f},
+      {2.676f, -0.634f, 0.119f},
+      {0.749f, -2.270f, 0.045f},
+      {0.080f, 0.488f, 0.127f},
+      {-2.445f, 2.672f, 0.080f},
+      {-2.095f, 1.659f, 0.056f},
+      {-1.126f, 0.235f, 0.086f}
     };
     for (int bi=0; bi<40; bi++) {
       float bx = radarBlobs[bi][0] + cloudOffX; bx -= 6.0f * roundf(bx/6.0f);
@@ -16867,7 +16867,7 @@ void draw_radar_308(int x, int y, int w, int h) {
   }
 }
 
-// ---- shape-rectangle #1195:  ----
+// ---- shape-rectangle #315:  ----
 void draw_shape_rectangle_309(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16905,7 +16905,7 @@ void draw_shape_rectangle_309(int x, int y, int w, int h) {
   if (outlineColor != C_TRANSPARENT) for (int i=0;i<1;i++) GFX.drawRect(x+i, y+i, w - i*2, h - i*2, outlineColor);
 }
 
-// ---- indicator #1196:  ----
+// ---- indicator #316:  ----
 void draw_indicator_310(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16940,7 +16940,7 @@ void draw_indicator_310(int x, int y, int w, int h) {
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
 }
 
-// ---- static-text #1197:  ----
+// ---- static-text #317:  ----
 void draw_static_text_311(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -16972,7 +16972,7 @@ void draw_static_text_311(int x, int y, int w, int h) {
   drawTxt("BATT", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- shape-rectangle #1198:  ----
+// ---- shape-rectangle #318:  ----
 void draw_shape_rectangle_312(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -17010,7 +17010,7 @@ void draw_shape_rectangle_312(int x, int y, int w, int h) {
   if (outlineColor != C_TRANSPARENT) for (int i=0;i<1;i++) GFX.drawRect(x+i, y+i, w - i*2, h - i*2, outlineColor);
 }
 
-// ---- indicator #1199:  ----
+// ---- indicator #319:  ----
 void draw_indicator_313(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -17045,7 +17045,7 @@ void draw_indicator_313(int x, int y, int w, int h) {
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
 }
 
-// ---- static-text #1200:  ----
+// ---- static-text #320:  ----
 void draw_static_text_314(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -17077,7 +17077,7 @@ void draw_static_text_314(int x, int y, int w, int h) {
   drawTxt("LINK", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- shape-rectangle #1201:  ----
+// ---- shape-rectangle #321:  ----
 void draw_shape_rectangle_315(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -17115,7 +17115,7 @@ void draw_shape_rectangle_315(int x, int y, int w, int h) {
   if (outlineColor != C_TRANSPARENT) for (int i=0;i<1;i++) GFX.drawRect(x+i, y+i, w - i*2, h - i*2, outlineColor);
 }
 
-// ---- indicator #1202:  ----
+// ---- indicator #322:  ----
 void draw_indicator_316(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -17150,7 +17150,7 @@ void draw_indicator_316(int x, int y, int w, int h) {
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
 }
 
-// ---- static-text #1203:  ----
+// ---- static-text #323:  ----
 void draw_static_text_317(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -17182,7 +17182,7 @@ void draw_static_text_317(int x, int y, int w, int h) {
   drawTxt("GPS", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- shape-rectangle #1204:  ----
+// ---- shape-rectangle #324:  ----
 void draw_shape_rectangle_318(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -17220,7 +17220,7 @@ void draw_shape_rectangle_318(int x, int y, int w, int h) {
   if (outlineColor != C_TRANSPARENT) for (int i=0;i<1;i++) GFX.drawRect(x+i, y+i, w - i*2, h - i*2, outlineColor);
 }
 
-// ---- indicator #1205:  ----
+// ---- indicator #325:  ----
 void draw_indicator_319(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -17255,7 +17255,7 @@ void draw_indicator_319(int x, int y, int w, int h) {
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
 }
 
-// ---- static-text #1206:  ----
+// ---- static-text #326:  ----
 void draw_static_text_320(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -17287,7 +17287,7 @@ void draw_static_text_320(int x, int y, int w, int h) {
   drawTxt("HIGH", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- shape-rectangle #1207:  ----
+// ---- shape-rectangle #327:  ----
 void draw_shape_rectangle_321(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -17325,7 +17325,7 @@ void draw_shape_rectangle_321(int x, int y, int w, int h) {
   if (outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawRect(x+i, y+i, w - i*2, h - i*2, outlineColor);
 }
 
-// ---- static-text #1208:  ----
+// ---- static-text #328:  ----
 void draw_static_text_322(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -17357,7 +17357,7 @@ void draw_static_text_322(int x, int y, int w, int h) {
   drawTxt("EJECT", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- shape-rectangle #1209:  ----
+// ---- shape-rectangle #329:  ----
 void draw_shape_rectangle_323(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -17395,7 +17395,7 @@ void draw_shape_rectangle_323(int x, int y, int w, int h) {
   if (outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawRect(x+i, y+i, w - i*2, h - i*2, outlineColor);
 }
 
-// ---- static-text #1210:  ----
+// ---- static-text #330:  ----
 void draw_static_text_324(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -17427,7 +17427,7 @@ void draw_static_text_324(int x, int y, int w, int h) {
   drawTxt("F-86", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- shape-rectangle #1211:  ----
+// ---- shape-rectangle #331:  ----
 void draw_shape_rectangle_325(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -17465,7 +17465,7 @@ void draw_shape_rectangle_325(int x, int y, int w, int h) {
   if (outlineColor != C_TRANSPARENT) for (int i=0;i<1;i++) GFX.drawRect(x+i, y+i, w - i*2, h - i*2, outlineColor);
 }
 
-// ---- mode-indicator #1212: HEARTBEAT.custom_mode ----
+// ---- mode-indicator #332: HEARTBEAT.custom_mode ----
 void draw_mode_indicator_326(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -17500,7 +17500,7 @@ void draw_mode_indicator_326(int x, int y, int w, int h) {
   drawTxt(modeName, 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- shape-rectangle #1213:  ----
+// ---- shape-rectangle #333:  ----
 void draw_shape_rectangle_327(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -17538,7 +17538,7 @@ void draw_shape_rectangle_327(int x, int y, int w, int h) {
   if (outlineColor != C_TRANSPARENT) for (int i=0;i<1;i++) GFX.drawRect(x+i, y+i, w - i*2, h - i*2, outlineColor);
 }
 
-// ---- static-text #1214:  ----
+// ---- static-text #334:  ----
 void draw_static_text_328(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;

@@ -6,7 +6,7 @@
 // Color depth : 8-bit RGB332 (expanded to RGB565 on push)
 // Rotation    : 0 deg  (setRotation = 0)
 // Instruments : 37
-// Generated   : 2026-12-28
+// Generated   : 2026-12-30
 // ============================================================
 
 // ------------------------------------------------------------
@@ -1279,7 +1279,7 @@ void drawAll() {
   _homeDistCached = false; _homeBearingCached = false;
   static int _lastNoData = -1; bool noData = showNoData();
 
-  if (_forceRedraw || (int)noData != _lastNoData || !_everDrawn0 || !_everDrawn1 || !_everDrawn2 || !_everDrawn3 || !_everDrawn4 || !_everDrawn5 || !_everDrawn6 || !_everDrawn7 || !_everDrawn8 || !_everDrawn9 || !_everDrawn10 || !_everDrawn11 || !_everDrawn12 || fabsf(nz(mav.throttle, -99999) - _lastVal13_0) > 0.01f || isnan(_lastVal13_0) || fabsf(nz(mav.battery_remaining, -99999) - _lastVal14_0) > 0.01f || isnan(_lastVal14_0) || fabsf(nz(mav.roll, -99999) - _lastVal15_0) > 0.01f || isnan(_lastVal15_0) || fabsf(nz(mav.pitch, -99999) - _lastVal15_1) > 0.01f || isnan(_lastVal15_1) || true || fabsf(nz(mav.heading, -99999) - _lastVal17_0) > 0.01f || isnan(_lastVal17_0) || fabsf(nz(mav.airspeed, -99999) - _lastVal18_0) > 0.01f || isnan(_lastVal18_0) || fabsf(nz(mav.alt, -99999) - _lastVal19_0) > 0.01f || isnan(_lastVal19_0) || !_everDrawn20 || !_everDrawn21 || true || fabsf(nz(mav.groundspeed, -99999) - _lastVal23_0) > 0.01f || isnan(_lastVal23_0) || fabsf(nz(mav.current, -99999) - _lastVal24_0) > 0.01f || isnan(_lastVal24_0) || fabsf(nz(mav.voltage, -99999) - _lastVal25_0) > 0.01f || isnan(_lastVal25_0) || true || fabsf(nz(mav.satellites, -99999) - _lastVal27_0) > 0.01f || isnan(_lastVal27_0) || !_everDrawn28 || fabsf(nz(mav.rssi, -99999) - _lastVal29_0) > 0.01f || isnan(_lastVal29_0) || !_everDrawn30 || fabsf(nz(homeDistanceM(), -99999) - _lastVal31_0) > 0.01f || isnan(_lastVal31_0) || !_everDrawn32 || fabsf(nz(mav.climb, -99999) - _lastVal33_0) > 0.01f || isnan(_lastVal33_0) || !_everDrawn34 || true || fabsf(nz((mav.flight_mode < 0 ? NAN : (float)mav.flight_mode), -99999) - _lastVal36_0) > 0.01f || isnan(_lastVal36_0)) {
+  if (_forceRedraw || (int)noData != _lastNoData || !_everDrawn0 || !_everDrawn1 || !_everDrawn2 || !_everDrawn3 || !_everDrawn4 || !_everDrawn5 || !_everDrawn6 || !_everDrawn7 || !_everDrawn8 || !_everDrawn9 || !_everDrawn10 || !_everDrawn11 || !_everDrawn12 || fabsf(nz(mav.throttle, -99999) - _lastVal13_0) > 0.01f || isnan(_lastVal13_0) || fabsf(nz(mav.battery_remaining, -99999) - _lastVal14_0) > 0.01f || isnan(_lastVal14_0) || fabsf(nz(mav.roll, -99999) - _lastVal15_0) > 0.01f || isnan(_lastVal15_0) || fabsf(nz(mav.pitch, -99999) - _lastVal15_1) > 0.01f || isnan(_lastVal15_1) || true || fabsf(nz(mav.heading, -99999) - _lastVal17_0) > 0.01f || isnan(_lastVal17_0) || fabsf(nz((mav.airspeed * 3.600000f), -99999) - _lastVal18_0) > 0.01f || isnan(_lastVal18_0) || fabsf(nz(mav.alt, -99999) - _lastVal19_0) > 0.01f || isnan(_lastVal19_0) || !_everDrawn20 || !_everDrawn21 || true || fabsf(nz((mav.groundspeed * 3.600000f), -99999) - _lastVal23_0) > 0.01f || isnan(_lastVal23_0) || fabsf(nz(mav.current, -99999) - _lastVal24_0) > 0.01f || isnan(_lastVal24_0) || fabsf(nz(mav.voltage, -99999) - _lastVal25_0) > 0.01f || isnan(_lastVal25_0) || true || fabsf(nz(mav.satellites, -99999) - _lastVal27_0) > 0.01f || isnan(_lastVal27_0) || !_everDrawn28 || fabsf(nz(mav.rssi, -99999) - _lastVal29_0) > 0.01f || isnan(_lastVal29_0) || !_everDrawn30 || fabsf(nz(homeDistanceM(), -99999) - _lastVal31_0) > 0.01f || isnan(_lastVal31_0) || !_everDrawn32 || fabsf(nz(mav.climb, -99999) - _lastVal33_0) > 0.01f || isnan(_lastVal33_0) || !_everDrawn34 || true || fabsf(nz((mav.flight_mode < 0 ? NAN : (float)mav.flight_mode), -99999) - _lastVal36_0) > 0.01f || isnan(_lastVal36_0)) {
     _activeCanvas = instCanvasG0;
     instCanvasG0->fillScreen(C_BG);
     draw_shape_line_0(0, 330, INST0_W, INST0_H);
@@ -1340,11 +1340,11 @@ void drawAll() {
     _lastVal15_0 = nz(mav.roll, -99999);
     _lastVal15_1 = nz(mav.pitch, -99999);
     _lastVal17_0 = nz(mav.heading, -99999);
-    _lastVal18_0 = nz(mav.airspeed, -99999);
+    _lastVal18_0 = nz((mav.airspeed * 3.600000f), -99999);
     _lastVal19_0 = nz(mav.alt, -99999);
     _everDrawn20 = true;
     _everDrawn21 = true;
-    _lastVal23_0 = nz(mav.groundspeed, -99999);
+    _lastVal23_0 = nz((mav.groundspeed * 3.600000f), -99999);
     _lastVal24_0 = nz(mav.current, -99999);
     _lastVal25_0 = nz(mav.voltage, -99999);
     _lastVal27_0 = nz(mav.satellites, -99999);
@@ -2290,7 +2290,7 @@ void draw_airspeed_tape_18(int x, int y, int w, int h) {
 
 
   // --- Vertical Tape ---
-  float valRaw = mav.airspeed, value = nz(valRaw);
+  float valRaw = (mav.airspeed * 3.600000f), value = nz(valRaw);
   bool showVal    = true;
   bool showUnit   = false;
   bool showLabels = true;
@@ -2298,10 +2298,10 @@ void draw_airspeed_tape_18(int x, int y, int w, int h) {
   bool showPtr    = true;
   GFX.fillRect(x, y, w, h, bgColor);
   if (true && borderColor != C_TRANSPARENT) { for (int bi=0;bi<1;bi++) GFX.drawRect(x+bi, y+bi, w-2*bi, h-2*bi, borderColor); }
-  float range = 50.00f;
+  float range = 200.00f;
   float pxPerUnit = h / max(1.0f, range * 0.4f);
   int midY = y + h/2;
-  float step = range > 500 ? 100 : range > 100 ? 50 : range > 20 ? 5 : 1;
+  float step = 20.00f;
   float startV = floorf((value - range*0.2f) / step) * step;
   float fineStep = step / 1.0f;
   int nSteps = (int)ceilf((range*0.4f)/fineStep) + 2;
@@ -2343,7 +2343,7 @@ void draw_airspeed_tape_18(int x, int y, int w, int h) {
     if (boxBg != C_TRANSPARENT) GFX.fillRect(boxX + (0), midY - bh/2 + (0), boxW, bh, boxBg);
     drawTxt(vbuf, vPx, boxX + charW/2 + (0), midY + (0), 0, 1, 0x0043);
   }
-  if (showUnit) drawTxt("m/s", w*0.12f, x + w/2, y + h - max(6.0f, h*0.04f), 1, 1, tickColor);
+  if (showUnit) drawTxt("km/h", w*0.12f, x + w/2, y + h - max(6.0f, h*0.04f), 1, 1, tickColor);
 }
 
 // ---- altimeter-tape #25: VFR_HUD.alt ----
@@ -2583,7 +2583,7 @@ void draw_segment_ring_23(int x, int y, int w, int h) {
 
 
   // --- Segment Ring (segment end-points are fixed at design time) ---
-  float value = nz(mav.groundspeed);
+  float value = nz((mav.groundspeed * 3.600000f));
   float minV = 0, maxV = 150;
   int digits = 0;
   ;

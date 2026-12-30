@@ -350,7 +350,7 @@
       "w": 48,
       "h": 48,
       "config": {
-        "mavSource": "VFR_HUD.airspeed",
+        "mavSource": "VFR_HUD.groundspeed",
         "mavMultiply": 3.6,
         "min": 0,
         "max": 150,
@@ -412,7 +412,7 @@
       "w": 48,
       "h": 48,
       "config": {
-        "mavSource": "VFR_HUD.airspeed",
+        "mavSource": "VFR_HUD.groundspeed",
         "mavMultiply": 3.6,
         "min": 0,
         "max": 150,
@@ -454,7 +454,7 @@
       "w": 48,
       "h": 48,
       "config": {
-        "mavSource": "VFR_HUD.airspeed",
+        "mavSource": "VFR_HUD.groundspeed",
         "mavMultiply": 3.6,
         "min": 0,
         "max": 150,
@@ -2444,7 +2444,7 @@
       "w": 24,
       "h": 10,
       "config": {
-        "mavSource": "VFR_HUD.airspeed",
+        "mavSource": "VFR_HUD.groundspeed",
         "mavMultiply": 3.6,
         "min": 0,
         "max": 100,

@@ -6,7 +6,7 @@
 // Color depth : 16-bit RGB565
 // Rotation    : 0 deg  (setRotation = 1)
 // Instruments : 95
-// Generated   : 2026-12-29
+// Generated   : 2026-12-30
 // ============================================================
 
 // ------------------------------------------------------------
@@ -4822,7 +4822,7 @@ void draw_shape_circle_77(int x, int y, int w, int h) {
   if (0 > 0 && outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawCircle(cx, cy, scR - i, outlineColor);
 }
 
-// ---- dial #84: SPEED ----
+// ---- dial #84: KM/H ----
 void draw_dial_78(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4851,15 +4851,15 @@ void draw_dial_78(int x, int y, int w, int h) {
   GFX.fillCircle(cx, cy, r, bgColor);
 
   // --- Dial ---
-  float valRaw = mav.airspeed, value = nz(valRaw);
-  float minV = 0, maxV = 40;
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
+  float minV = 0, maxV = 160;
   int digits = 0;
   bool showTicks = true;
   bool showLabels= true;
   bool showValue = false;
   bool showArc   = false;
   bool showHub   = true;
-  float majorTick = 10; float minorTick = 5;
+  float majorTick = 40; float minorTick = 20;
   float range = maxV - minV;
   float sweep = 270;
   float arcStart = 90 + (360 - sweep) / 2; float arcEnd = arcStart + sweep; float arcRange = sweep;
@@ -4907,7 +4907,7 @@ void draw_dial_78(int x, int y, int w, int h) {
   }
   // Digital value + label + unit
   if (showValue) { char vbuf[16]; dtostrf(constrain(value,minV,maxV), 1, 0, vbuf); if (isnan(valRaw)) strcpy(vbuf, "--"); drawTxt(vbuf, r*0.2f, cx, cy + r*0.42f, 1, 1, color, valueBoxColor, 2, 2); }
-  drawTxt("SPEED", 8.00f, cx, cy - r*0.35f + (48), 1, 1, labelColor);
+  drawTxt("KM/H", 8.00f, cx, cy - r*0.35f + (48), 1, 1, labelColor);
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 

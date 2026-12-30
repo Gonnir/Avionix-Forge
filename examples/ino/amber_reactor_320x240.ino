@@ -6,7 +6,7 @@
 // Color depth : 16-bit RGB565
 // Rotation    : 0 deg  (setRotation = 1)
 // Instruments : 31
-// Generated   : 2026-12-29
+// Generated   : 2026-12-30
 // ============================================================
 
 // ------------------------------------------------------------
@@ -2216,7 +2216,7 @@ void draw_groundspeed_dial_16(int x, int y, int w, int h) {
   // --- Groundspeed Dial (km/h) ---
   float gsRaw = mav.groundspeed, gs_ms = nz(gsRaw);
   float gs_kmh = gs_ms * 3.6f;
-  float maxSpd = 120.0f;
+  float maxSpd = 160.0f;
   float sweep  = 240.0f;
   float startDeg = 150.0f;
   float gdMajLen = max(8.0f,r*0.16f), gdMinLen = max(4.0f,r*0.08f);

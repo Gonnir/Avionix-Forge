@@ -102,7 +102,7 @@
    "w": 23,
    "h": 8,
    "config": {
-    "mavSource": "VFR_HUD.airspeed",
+    "mavSource": "VFR_HUD.groundspeed",
     "min": 0,
     "max": 100,
     "unit": "",
@@ -127,7 +127,8 @@
     "valueAlign": "center",
     "valueSize": "8",
     "unitSize": "8",
-    "labelSize": "8"
+    "labelSize": "8",
+    "mavMultiply": 3.6
    }
   },
   {

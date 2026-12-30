@@ -1392,10 +1392,10 @@
       "w": 34,
       "h": 88,
       "config": {
-        "mavSource": "VFR_HUD.airspeed",
+        "mavSource": "VFR_HUD.groundspeed",
         "min": 0,
-        "max": 60,
-        "unit": "",
+        "max": 200,
+        "unit": "km/h",
         "bgColor": "transparent",
         "pointerColor": "#3dff70",
         "textColor": "#3dff70",
@@ -1412,7 +1412,9 @@
         "subTicks": 1,
         "borderWidth": 0,
         "showBorder": false,
-        "rotation": 0
+        "rotation": 0,
+        "mavMultiply": 3.6,
+        "labelStep": 20
       }
     },
     {
@@ -1482,7 +1484,7 @@
       "w": 13,
       "h": 13,
       "config": {
-        "indicatorSource": "VFR_HUD.airspeed",
+        "indicatorSource": "VFR_HUD.groundspeed",
         "indicatorOp": "<",
         "indicatorThreshold": 12,
         "shape": "rectangle",
@@ -1521,7 +1523,7 @@
       "w": 13,
       "h": 13,
       "config": {
-        "indicatorSource": "VFR_HUD.airspeed",
+        "indicatorSource": "VFR_HUD.groundspeed",
         "indicatorOp": ">",
         "indicatorThreshold": 12,
         "shape": "rectangle",
@@ -1543,7 +1545,7 @@
       "w": 13,
       "h": 13,
       "config": {
-        "indicatorSource": "VFR_HUD.airspeed",
+        "indicatorSource": "VFR_HUD.groundspeed",
         "indicatorOp": ">",
         "indicatorThreshold": 18,
         "shape": "rectangle",
@@ -1582,7 +1584,7 @@
       "w": 13,
       "h": 13,
       "config": {
-        "indicatorSource": "VFR_HUD.airspeed",
+        "indicatorSource": "VFR_HUD.groundspeed",
         "indicatorOp": ">",
         "indicatorThreshold": 18,
         "shape": "rectangle",

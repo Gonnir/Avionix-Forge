@@ -6,7 +6,7 @@
 // Color depth : 16-bit RGB565
 // Rotation    : 90 deg  (setRotation = 1)
 // Instruments : 337
-// Generated   : 2026-12-29
+// Generated   : 2026-12-30
 // ============================================================
 
 // ------------------------------------------------------------
@@ -7696,7 +7696,7 @@ void draw_shape_line_119(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*0.7500f, y + h*0.0000f, x + w*0.0000f, y + h*0.7500f, 1, lnColor);
 }
 
-// ---- dial #126: VFR_HUD.airspeed ----
+// ---- dial #126: VFR_HUD.groundspeed ----
 void draw_dial_120(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7725,15 +7725,15 @@ void draw_dial_120(int x, int y, int w, int h) {
   ;
 
   // --- Dial ---
-  float valRaw = mav.airspeed, value = nz(valRaw);
-  float minV = 0, maxV = 40;
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
+  float minV = 0, maxV = 160;
   int digits = 0;
   bool showTicks = true;
   bool showLabels= true;
   bool showValue = false;
   bool showArc   = false;
   bool showHub   = false;
-  float majorTick = 10; float minorTick = 2;
+  float majorTick = 40; float minorTick = 8;
   float range = maxV - minV;
   float sweep = 270;
   float arcStart = 90 + (360 - sweep) / 2; float arcEnd = arcStart + sweep; float arcRange = sweep;
@@ -7784,7 +7784,7 @@ void draw_dial_120(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- dial #127: VFR_HUD.airspeed ----
+// ---- dial #127: VFR_HUD.groundspeed ----
 void draw_dial_121(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -7813,15 +7813,15 @@ void draw_dial_121(int x, int y, int w, int h) {
   ;
 
   // --- Dial ---
-  float valRaw = mav.airspeed, value = nz(valRaw);
-  float minV = 0, maxV = 40;
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
+  float minV = 0, maxV = 160;
   int digits = 0;
   bool showTicks = false;
   bool showLabels= false;
   bool showValue = false;
   bool showArc   = false;
   bool showHub   = true;
-  float majorTick = 10; float minorTick = 10;
+  float majorTick = 40; float minorTick = 40;
   float range = maxV - minV;
   float sweep = 270;
   float arcStart = 90 + (360 - sweep) / 2; float arcEnd = arcStart + sweep; float arcRange = sweep;
@@ -7901,7 +7901,7 @@ void draw_static_text_122(int x, int y, int w, int h) {
 
   // --- Static text ---
   ;
-  drawTxt("M/S", 6.00f, cx, cy, 1, 1, txtColor);
+  drawTxt("KM/H", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
 // ---- hud-frame #129:  ----
@@ -12798,7 +12798,7 @@ void draw_shape_rectangle_231(int x, int y, int w, int h) {
   if (outlineColor != C_TRANSPARENT) for (int i=0;i<0;i++) GFX.drawRect(x+i, y+i, w - i*2, h - i*2, outlineColor);
 }
 
-// ---- text-value #238: VFR_HUD.airspeed ----
+// ---- text-value #238: VFR_HUD.groundspeed ----
 void draw_text_value_232(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -12826,7 +12826,7 @@ void draw_text_value_232(int x, int y, int w, int h) {
 
 
   // --- Text value ---
-  float valRaw = mav.airspeed, value = nz(valRaw);
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
   ;
   char vbuf[24]; dtostrf(value, 1, 0, vbuf); if (isnan(valRaw)) strcpy(vbuf, "--");
   drawTxt(vbuf, 8.00f, cx, y + h - 2 + (1), 1, 2, color);
@@ -15952,7 +15952,7 @@ void draw_indicator_316(int x, int y, int w, int h) {
   ;
 
   // --- Indicator lamp ---
-  float _val = mav.airspeed;
+  float _val = mav.groundspeed;
   bool _cond = !isnan(_val) && (_val < 12.0000f);
   uint16_t _indColor = _cond ? 0x2EEB : 0x0101;
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
@@ -16019,7 +16019,7 @@ void draw_indicator_318(int x, int y, int w, int h) {
   ;
 
   // --- Indicator lamp ---
-  float _val = mav.airspeed;
+  float _val = mav.groundspeed;
   bool _cond = !isnan(_val) && (_val > 12.0000f);
   uint16_t _indColor = _cond ? 0xFDA5 : 0x20C0;
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
@@ -16054,7 +16054,7 @@ void draw_indicator_319(int x, int y, int w, int h) {
   ;
 
   // --- Indicator lamp ---
-  float _val = mav.airspeed;
+  float _val = mav.groundspeed;
   bool _cond = !isnan(_val) && (_val > 18.0000f);
   uint16_t _indColor = _cond ? 0x20C0 : C_TRANSPARENT;
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);
@@ -16121,7 +16121,7 @@ void draw_indicator_321(int x, int y, int w, int h) {
   ;
 
   // --- Indicator lamp ---
-  float _val = mav.airspeed;
+  float _val = mav.groundspeed;
   bool _cond = !isnan(_val) && (_val > 18.0000f);
   uint16_t _indColor = _cond ? 0xF9C5 : 0x2040;
   if (_indColor != C_TRANSPARENT) GFX.fillRect(x + 0, y + 0, w - 0, h - 0, _indColor);

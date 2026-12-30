@@ -938,8 +938,8 @@
       "w": 44,
       "h": 18,
       "config": {
-        "mavSource": "VFR_HUD.airspeed",
-        "mavMultiply": 1,
+        "mavSource": "VFR_HUD.groundspeed",
+        "mavMultiply": 3.6,
         "min": 0,
         "max": 100,
         "unit": "",
@@ -965,7 +965,7 @@
       "w": 28,
       "h": 10,
       "config": {
-        "text": "M/S",
+        "text": "KM/H",
         "textColor": "#2fa060",
         "bgColor": "transparent",
         "borderColor": "transparent",

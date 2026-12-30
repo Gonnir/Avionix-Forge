@@ -149,7 +149,7 @@
    "config": {
     "mavSource": "VFR_HUD.groundspeed",
     "min": 0,
-    "max": 120,
+    "max": 200,
     "bgColor": "#050b10",
     "pointerColor": "#9fe8ff",
     "textColor": "#ffffff",
@@ -161,7 +161,9 @@
     "showUnit": false,
     "showLabels": true,
     "rotation": 0,
-    "unit": "m/s"
+    "unit": "km/h",
+    "mavMultiply": 3.6,
+    "labelStep": 20
    }
   },
   {
@@ -197,8 +199,8 @@
    "config": {
     "mavSource": "VFR_HUD.airspeed",
     "min": 0,
-    "max": 50,
-    "unit": "m/s",
+    "max": 200,
+    "unit": "km/h",
     "bgColor": "#050b10",
     "pointerColor": "#9fe8ff",
     "textColor": "#ffffff",
@@ -209,7 +211,9 @@
     "showValue": true,
     "showUnit": false,
     "showLabels": true,
-    "rotation": 0
+    "rotation": 0,
+    "mavMultiply": 3.6,
+    "labelStep": 20
    }
   },
   {

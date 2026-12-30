@@ -1644,7 +1644,7 @@
       "w": 12,
       "h": 4,
       "config": {
-        "indicatorSource": "VFR_HUD.airspeed",
+        "indicatorSource": "VFR_HUD.groundspeed",
         "indicatorOp": ">",
         "indicatorThreshold": 2.0,
         "shape": "rectangle",
@@ -1666,7 +1666,7 @@
       "w": 12,
       "h": 4,
       "config": {
-        "indicatorSource": "VFR_HUD.airspeed",
+        "indicatorSource": "VFR_HUD.groundspeed",
         "indicatorOp": ">",
         "indicatorThreshold": 6.0,
         "shape": "rectangle",
@@ -1688,7 +1688,7 @@
       "w": 12,
       "h": 4,
       "config": {
-        "indicatorSource": "VFR_HUD.airspeed",
+        "indicatorSource": "VFR_HUD.groundspeed",
         "indicatorOp": ">",
         "indicatorThreshold": 10.0,
         "shape": "rectangle",
@@ -1710,7 +1710,7 @@
       "w": 12,
       "h": 4,
       "config": {
-        "indicatorSource": "VFR_HUD.airspeed",
+        "indicatorSource": "VFR_HUD.groundspeed",
         "indicatorOp": ">",
         "indicatorThreshold": 14.0,
         "shape": "rectangle",
@@ -1732,7 +1732,7 @@
       "w": 12,
       "h": 4,
       "config": {
-        "indicatorSource": "VFR_HUD.airspeed",
+        "indicatorSource": "VFR_HUD.groundspeed",
         "indicatorOp": ">",
         "indicatorThreshold": 18.0,
         "shape": "rectangle",
@@ -1754,7 +1754,7 @@
       "w": 12,
       "h": 4,
       "config": {
-        "indicatorSource": "VFR_HUD.airspeed",
+        "indicatorSource": "VFR_HUD.groundspeed",
         "indicatorOp": ">",
         "indicatorThreshold": 22.0,
         "shape": "rectangle",
@@ -1776,7 +1776,7 @@
       "w": 12,
       "h": 4,
       "config": {
-        "indicatorSource": "VFR_HUD.airspeed",
+        "indicatorSource": "VFR_HUD.groundspeed",
         "indicatorOp": ">",
         "indicatorThreshold": 26.0,
         "shape": "rectangle",
@@ -1798,7 +1798,7 @@
       "w": 12,
       "h": 4,
       "config": {
-        "indicatorSource": "VFR_HUD.airspeed",
+        "indicatorSource": "VFR_HUD.groundspeed",
         "indicatorOp": ">",
         "indicatorThreshold": 30.0,
         "shape": "rectangle",
@@ -1820,7 +1820,7 @@
       "w": 12,
       "h": 4,
       "config": {
-        "indicatorSource": "VFR_HUD.airspeed",
+        "indicatorSource": "VFR_HUD.groundspeed",
         "indicatorOp": ">",
         "indicatorThreshold": 34.0,
         "shape": "rectangle",
@@ -1842,7 +1842,7 @@
       "w": 12,
       "h": 4,
       "config": {
-        "indicatorSource": "VFR_HUD.airspeed",
+        "indicatorSource": "VFR_HUD.groundspeed",
         "indicatorOp": ">",
         "indicatorThreshold": 38.0,
         "shape": "rectangle",
@@ -2502,8 +2502,8 @@
       "w": 49,
       "h": 18,
       "config": {
-        "mavSource": "VFR_HUD.airspeed",
-        "mavMultiply": 1,
+        "mavSource": "VFR_HUD.groundspeed",
+        "mavMultiply": 3.6,
         "min": 0,
         "max": 100,
         "unit": "",

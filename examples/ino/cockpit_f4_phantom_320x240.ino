@@ -6183,46 +6183,46 @@ void draw_radar_68(int x, int y, int w, int h) {
     // the opposite one, rather than a single field that would eventually
     // scroll off entirely and never come back.
     static const float radarBlobs[][3] = {
-      {0.068f, -2.957f, 0.105f},
-      {-2.883f, -2.095f, 0.089f},
-      {0.997f, -0.215f, 0.078f},
-      {0.153f, -2.271f, 0.129f},
-      {-1.808f, 0.819f, 0.043f},
-      {1.411f, 0.366f, 0.120f},
-      {-2.663f, 0.945f, 0.074f},
-      {-1.351f, -1.807f, 0.119f},
-      {-1.107f, -0.191f, 0.099f},
-      {1.915f, 1.186f, 0.050f},
-      {-0.926f, 0.450f, 0.092f},
-      {0.146f, -0.017f, 0.108f},
-      {1.554f, -1.830f, 0.040f},
-      {-0.049f, -2.749f, 0.130f},
-      {-2.421f, -2.809f, 0.114f},
-      {-0.094f, 1.282f, 0.114f},
-      {1.629f, -1.418f, 0.051f},
-      {-1.675f, 2.035f, 0.102f},
-      {-2.622f, -2.288f, 0.045f},
-      {-0.715f, -2.803f, 0.107f},
-      {2.632f, -2.376f, 0.087f},
-      {1.839f, 1.614f, 0.042f},
-      {-1.740f, 0.697f, 0.097f},
-      {0.421f, -1.434f, 0.071f},
-      {1.064f, -1.189f, 0.113f},
-      {-2.837f, -2.557f, 0.121f},
-      {-1.319f, -0.238f, 0.046f},
-      {1.334f, 1.382f, 0.053f},
-      {2.450f, -1.722f, 0.104f},
-      {1.176f, -0.370f, 0.126f},
-      {1.346f, -0.909f, 0.114f},
-      {1.446f, -1.094f, 0.122f},
-      {1.203f, -1.659f, 0.053f},
-      {-2.406f, -2.901f, 0.095f},
-      {0.215f, 1.959f, 0.111f},
-      {2.560f, 2.182f, 0.056f},
-      {0.633f, -0.988f, 0.076f},
-      {-0.140f, 0.389f, 0.089f},
-      {2.385f, -1.386f, 0.063f},
-      {-1.303f, -1.434f, 0.054f}
+      {-1.008f, -2.167f, 0.064f},
+      {0.865f, 2.433f, 0.078f},
+      {2.353f, -2.021f, 0.051f},
+      {-2.060f, -1.903f, 0.129f},
+      {0.938f, 0.099f, 0.109f},
+      {0.251f, -2.649f, 0.093f},
+      {-2.416f, -2.330f, 0.048f},
+      {-2.734f, 0.345f, 0.082f},
+      {-0.352f, -0.955f, 0.068f},
+      {0.439f, 1.315f, 0.082f},
+      {2.608f, -1.636f, 0.090f},
+      {1.586f, -0.314f, 0.111f},
+      {2.448f, 0.943f, 0.080f},
+      {-1.024f, -1.389f, 0.120f},
+      {-1.403f, 1.159f, 0.040f},
+      {-1.499f, 0.255f, 0.095f},
+      {-1.101f, 1.656f, 0.065f},
+      {1.055f, -1.153f, 0.089f},
+      {-0.266f, 2.392f, 0.068f},
+      {0.524f, 1.198f, 0.092f},
+      {1.691f, 0.329f, 0.108f},
+      {-1.915f, -0.882f, 0.077f},
+      {0.427f, -2.118f, 0.122f},
+      {-0.517f, 0.372f, 0.100f},
+      {-2.358f, 2.202f, 0.115f},
+      {-1.922f, 0.448f, 0.060f},
+      {-1.951f, 2.776f, 0.128f},
+      {1.635f, 1.068f, 0.113f},
+      {1.128f, 1.889f, 0.111f},
+      {-2.504f, 0.370f, 0.116f},
+      {0.435f, -1.777f, 0.101f},
+      {1.416f, 2.912f, 0.079f},
+      {2.269f, 2.660f, 0.041f},
+      {0.903f, -0.601f, 0.121f},
+      {-0.601f, 1.247f, 0.098f},
+      {-0.267f, -2.716f, 0.117f},
+      {2.179f, -1.318f, 0.050f},
+      {0.587f, -1.063f, 0.044f},
+      {1.987f, -1.427f, 0.121f},
+      {-1.030f, -2.482f, 0.092f}
     };
     for (int bi=0; bi<40; bi++) {
       float bx = radarBlobs[bi][0] + cloudOffX; bx -= 6.0f * roundf(bx/6.0f);
@@ -13453,7 +13453,7 @@ void draw_shape_line_234(int x, int y, int w, int h) {
   if (lnColor != C_TRANSPARENT) thickLine(x + w*1.0000f, y + h*0.0000f, x + w*0.0000f, y + h*1.0000f, 1, lnColor);
 }
 
-// ---- dial #241: VFR_HUD.airspeed ----
+// ---- dial #241: VFR_HUD.groundspeed ----
 void draw_dial_235(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13482,7 +13482,7 @@ void draw_dial_235(int x, int y, int w, int h) {
   ;
 
   // --- Dial ---
-  float valRaw = (mav.airspeed * 3.600000f), value = nz(valRaw);
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
   float minV = 0, maxV = 150;
   int digits = 0;
   bool showTicks = true;
@@ -13573,7 +13573,7 @@ void draw_static_text_236(int x, int y, int w, int h) {
   drawTxt("KM/H", 6.00f, cx, cy, 1, 1, txtColor);
 }
 
-// ---- dial #243: VFR_HUD.airspeed ----
+// ---- dial #243: VFR_HUD.groundspeed ----
 void draw_dial_237(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13602,7 +13602,7 @@ void draw_dial_237(int x, int y, int w, int h) {
   ;
 
   // --- Dial ---
-  float valRaw = (mav.airspeed * 3.600000f), value = nz(valRaw);
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
   float minV = 0, maxV = 150;
   int digits = 0;
   bool showTicks = false;
@@ -13661,7 +13661,7 @@ void draw_dial_237(int x, int y, int w, int h) {
   if (borderColor != C_TRANSPARENT) for (int bi=0;bi<2;bi++) GFX.drawCircle(cx, cy, r-bi, borderColor);
 }
 
-// ---- dial #244: VFR_HUD.airspeed ----
+// ---- dial #244: VFR_HUD.groundspeed ----
 void draw_dial_238(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -13690,7 +13690,7 @@ void draw_dial_238(int x, int y, int w, int h) {
   ;
 
   // --- Dial ---
-  float valRaw = (mav.airspeed * 3.600000f), value = nz(valRaw);
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
   float minV = 0, maxV = 150;
   int digits = 0;
   bool showTicks = false;

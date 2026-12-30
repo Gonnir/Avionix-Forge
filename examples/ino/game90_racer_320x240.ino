@@ -6,7 +6,7 @@
 // Color depth : 16-bit RGB565
 // Rotation    : 0 deg  (setRotation = 1)
 // Instruments : 84
-// Generated   : 2026-12-29
+// Generated   : 2026-12-30
 // ============================================================
 
 // ------------------------------------------------------------
@@ -4312,7 +4312,7 @@ void draw_segment_ring_63(int x, int y, int w, int h) {
   }
 }
 
-// ---- text-value #70: VFR_HUD.airspeed ----
+// ---- text-value #70: VFR_HUD.groundspeed ----
 void draw_text_value_64(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4340,13 +4340,13 @@ void draw_text_value_64(int x, int y, int w, int h) {
 
 
   // --- Text value ---
-  float valRaw = (mav.airspeed * 3.600000f), value = nz(valRaw);
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
   ;
   char vbuf[24]; dtostrf(value, 1, 0, vbuf); if (isnan(valRaw)) strcpy(vbuf, "--");
   drawTxt(vbuf, 32.00f, cx, y + h - 2, 1, 2, color);
 }
 
-// ---- text-value #71: VFR_HUD.airspeed ----
+// ---- text-value #71: VFR_HUD.groundspeed ----
 void draw_text_value_65(int x, int y, int w, int h) {
   int cx = x + w/2, cy = y + h/2;
   int r  = min(w, h)/2 - 2;
@@ -4374,7 +4374,7 @@ void draw_text_value_65(int x, int y, int w, int h) {
 
 
   // --- Text value ---
-  float valRaw = (mav.airspeed * 3.600000f), value = nz(valRaw);
+  float valRaw = (mav.groundspeed * 3.600000f), value = nz(valRaw);
   ;
   char vbuf[24]; dtostrf(value, 1, 0, vbuf); if (isnan(valRaw)) strcpy(vbuf, "--");
   drawTxt(vbuf, 32.00f, cx, y + h - 2, 1, 2, color);
