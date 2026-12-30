@@ -160,6 +160,21 @@ header{min-height:58px;border-bottom:1px solid var(--border);background:rgba(19,
 
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center}
 .modal-overlay.active{display:flex}
+#templatesModal .modal{background:var(--panel);width:1100px;height:92vh;display:flex;flex-direction:column;overflow:hidden}
+#templatesModal .modal-body{flex:1;overflow-y:auto;padding-top:0}
+.tpl-filter{position:sticky;top:0;z-index:5;background:var(--panel);display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 0}
+.tpl-filter .input{width:220px;text-align:left;font-family:inherit}
+.tpl-count{margin-left:auto;font-size:12px;color:var(--muted)}
+.tpl-group{font-size:12px;font-weight:600;color:var(--text-bright);margin:14px 0 8px}
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.tpl-card{background:var(--panel-2);border:1px solid var(--border);border-radius:6px;padding:8px;color:var(--text);font-family:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.tpl-card:hover,.tpl-card:focus-visible{border-color:var(--accent);outline:none}
+.tpl-card:disabled{opacity:.5;cursor:default}
+.tpl-pic{height:130px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:4px;color:var(--muted);font-size:12px;overflow:hidden}
+.tpl-pic img{max-width:100%;max-height:100%;display:block}
+.tpl-name{font-size:13px;font-weight:500;line-height:1.3}
+.tpl-size{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.tpl-note{padding:30px 0;color:var(--muted);text-align:center;font-size:13px}
 .modal{background:var(--panel);border:1px solid var(--border-bright);border-radius:10px;width:540px;max-width:92vw;max-height:92vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--panel-2);position:sticky;top:0;z-index:10}
 .modal-title{font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px}
@@ -291,6 +306,7 @@ header{min-height:58px;border-bottom:1px solid var(--border);background:rgba(19,
   <input type="file" id="blackboxFileInput" accept=".csv" style="display:none">
   <div class="header-divider"></div>
   <div class="header-group header-group-actions">
+    <button class="btn" id="templatesBtn" title="Open a ready-made dashboard"><i class="fa fa-table-cells-large"></i> Templates</button>
     <button class="btn" id="loadBtn"><i class="fa fa-folder-open"></i> Load</button>
     <button class="btn" id="saveBtn"><i class="fa fa-save"></i> Save</button>
     <button class="btn" id="setupBtn"><i class="fa fa-microchip"></i> Setup</button>
@@ -493,6 +509,23 @@ header{min-height:58px;border-bottom:1px solid var(--border);background:rgba(19,
     <div class="modal-footer">
       <button class="btn" id="cancelCustomBtn">Cancel</button>
       <button class="btn btn-primary" id="createCustomConfirm"><i class="fa fa-plus"></i> Add to Library</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="templatesModal">
+  <div class="modal" role="dialog" aria-label="Templates">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fa fa-table-cells-large"></i> Templates</div>
+      <button class="modal-close" id="templatesClose" aria-label="Close"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="tpl-filter">
+        <input class="input" type="search" id="tplSearch" placeholder="Search templates" aria-label="Search templates">
+        <select class="select" id="tplSize" aria-label="Screen size"></select>
+        <span class="tpl-count" id="tplCount"></span>
+      </div>
+      <div id="tplList"></div>
     </div>
   </div>
 </div>
@@ -959,6 +992,118 @@ function renderBgSwatches(){
 // ============================================================
 // INIT
 // ============================================================
+// Puts a saved project on the screen. A template brings its design only: the
+// wiring, board, LED strips and custom instruments of the user stay.
+function loadProject(data,isTemplate){
+  // Check everything first: a wrong file must not cost the current design.
+  const what=isTemplate?'Template':'Project';
+  if(!data||!Array.isArray(data.instruments)) throw new Error('not a project');
+  const known=new Set([...STANDARD_INSTRUMENTS.map(d=>d.type),'arc-gauge','bar-gauge','dial','tape','text-value']);
+  const list=data.instruments.filter(i=>i&&known.has(i.type)&&[i.x,i.y,i.w,i.h].every(v=>isFinite(parseFloat(v))));
+  state.instruments.forEach(i=>i.element&&i.element.remove());
+  state.instruments=[]; state.selectedId=null; clearMultiSelect();
+  if(!isTemplate&&Array.isArray(data.customTemplates)) state.customTemplates=data.customTemplates;
+  if(!isTemplate) state.ledStrips=Array.isArray(data.ledStrips)?data.ledStrips
+    :(data.ledConfigs&&data.ledConfigs.length)?[{ pin:(data.hw&&data.hw.ledStripPin)||'', count:parseInt((data.hw&&data.hw.ledStripCount)||'0',10)||0, groups:data.ledConfigs }]
+    :[];
+  if(data.panelId) state.panelId=data.panelId;
+  if(data.screenBgColor) state.screenBgColor=data.screenBgColor;
+  if(isTemplate) state.hw={...state.hw,colorDepth:(data.hw&&data.hw.colorDepth)||HW_DEFAULTS.colorDepth};
+  else if(data.hw) state.hw={...HW_DEFAULTS,...data.hw};
+  if(data.orientation!==undefined) state.orientation=((parseInt(data.orientation)||0)%360+360)%360;
+  if(data.screenW&&data.screenH) setResolution(parseInt(data.screenW)||320,parseInt(data.screenH)||240);
+  if(!data.panelId) matchPanelToSize();
+  enforceColorDepth();
+  updateMonoScreenAppearance();
+  list.forEach(i=>addInstrument(i.type,Math.round(i.x),Math.round(i.y),Math.max(4,Math.round(i.w)),Math.max(4,Math.round(i.h)),i.config||{}));
+  renderPalette(); refreshAllInstruments(); renderProperties(); updateStatusBar(); generateCode(); updateInstrumentCount();
+  const skipped=data.instruments.length-list.length;
+  showToast(skipped?`${what} loaded, ${skipped} unknown instrument${skipped>1?'s':''} skipped`:`${what} loaded`,skipped?'info':'success');
+}
+
+// ============================================================
+// TEMPLATES
+// ============================================================
+// The gallery reads examples/templates.json (name, group, size). The picture of
+// examples/json/NAME.json is examples/previews/NAME.png. A dashboard is only
+// fetched when opened.
+const TEMPLATE_REPO='Gonnir/Avionix-Forge';
+const TEMPLATE_BASE=(location.protocol==='file:'?'https://gonnir.github.io/Avionix-Forge/':'')+'examples/';
+let templateList=null;
+
+const templateTitle=file=>{ const t=file.replace(/_\d+x\d+/,'').replace(/_/g,' '); return t.charAt(0).toUpperCase()+t.slice(1); };
+
+async function fetchTemplateList(){
+  const r=await fetch(TEMPLATE_BASE+'templates.json',{cache:'no-cache'});
+  if(!r.ok) throw new Error(r.status);
+  const list=await r.json();
+  // Files uploaded to examples/json later show up too.
+  try{
+    const g=await fetch(`https://api.github.com/repos/${TEMPLATE_REPO}/contents/examples/json`);
+    const files=g.ok?await g.json():[];
+    const known=new Set(list.map(t=>t.file));
+    files.filter(f=>f.type==='file'&&/\.json$/i.test(f.name)).map(f=>f.name.replace(/\.json$/i,'')).filter(n=>!known.has(n)).forEach(n=>{
+      const m=n.match(/(\d+)x(\d+)/);
+      list.push({file:n,name:templateTitle(n),group:'More',w:m?+m[1]:0,h:m?+m[2]:0});
+    });
+  }catch(err){}
+  return list;
+}
+
+async function openTemplate(file){
+  try{
+    const r=await fetch(`${TEMPLATE_BASE}json/${encodeURIComponent(file)}.json`,{cache:'no-cache'});
+    if(!r.ok) throw new Error(r.status);
+    const data=await r.json();
+    document.getElementById('templatesModal').classList.remove('active');
+    loadProject(data,true);
+    fitToView();
+    designHistory.commit();
+  }catch(err){ showToast('Could not open the template. Check the internet connection.','error'); }
+}
+
+function renderTemplates(){
+  const q=document.getElementById('tplSearch').value.trim().toLowerCase(), size=document.getElementById('tplSize').value;
+  const hits=templateList.filter(t=>(!size||size===`${t.w}x${t.h}`)&&`${t.name} ${t.group} ${t.file}`.toLowerCase().includes(q));
+  const groups=[...new Set(hits.map(t=>t.group))];
+  document.getElementById('tplCount').textContent=`${hits.length} of ${templateList.length}`;
+  document.getElementById('tplList').innerHTML=groups.map(g=>`<div class="tpl-group">${escAttr(g)}</div><div class="tpl-grid">`+hits.filter(t=>t.group===g).map(t=>
+    `<button class="tpl-card" data-file="${escAttr(t.file)}"><span class="tpl-pic"><img loading="lazy" alt="" src="${TEMPLATE_BASE}previews/${encodeURIComponent(t.file)}.png"></span><span class="tpl-name">${escAttr(t.name)}</span><span class="tpl-size">${t.w?`${t.w} × ${t.h}`:'&nbsp;'}</span></button>`).join('')+'</div>').join('')
+    ||'<div class="tpl-note">No template matches. Try another word or screen size.</div>';
+}
+
+function setupTemplates(){
+  const modal=document.getElementById('templatesModal'), list=document.getElementById('tplList');
+  const close=()=>modal.classList.remove('active');
+  document.getElementById('templatesBtn').addEventListener('click',async()=>{
+    modal.classList.add('active');
+    if(templateList) return;
+    list.innerHTML='<div class="tpl-note">Loading templates...</div>';
+    try{ templateList=await fetchTemplateList(); }
+    catch(err){ list.innerHTML='<div class="tpl-note">Could not load the templates. Check the internet connection, then open this window again.</div>'; return; }
+    const sizes=[...new Set(templateList.filter(t=>t.w).map(t=>`${t.w}x${t.h}`))].sort((a,b)=>{ const [p,q]=[a,b].map(v=>v.split('x').map(Number)); return p[0]*p[1]-q[0]*q[1]||p[0]-q[0]; });
+    document.getElementById('tplSize').innerHTML='<option value="">All screen sizes</option>'+sizes.map(v=>`<option value="${v}">${v.replace('x',' × ')}</option>`).join('');
+    renderTemplates();
+  });
+  document.getElementById('templatesClose').addEventListener('click',close);
+  modal.addEventListener('mousedown',e=>{ if(e.target===modal) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&modal.classList.contains('active')) close(); });
+  document.getElementById('tplSearch').addEventListener('input',()=>templateList&&renderTemplates());
+  document.getElementById('tplSize').addEventListener('change',()=>templateList&&renderTemplates());
+  list.addEventListener('click',async e=>{
+    const card=e.target.closest('.tpl-card');
+    if(!card||list.querySelector('.tpl-card:disabled')) return;
+    card.disabled=true;
+    await openTemplate(card.dataset.file);
+    card.disabled=false;
+  });
+  // No picture with that name: say so. Image errors do not bubble, hence capture.
+  list.addEventListener('error',e=>{ if(e.target.tagName==='IMG') e.target.replaceWith('No picture'); },true);
+  // Direct link: avionix.html?template=f14_hud_320x170
+  const wanted=new URLSearchParams(location.search).get('template');
+  if(wanted) setTimeout(()=>openTemplate(wanted.replace(/\.json$/i,'')),0);
+}
+
 function init(){
   setupResolutionControls();
   applyResolution();
@@ -10882,35 +11027,13 @@ function setupEventListeners(){
     if(!file) return;
     const reader=new FileReader();
     reader.onload=ev=>{
-      try{
-        // Check everything first: a wrong file must not cost the current design.
-        const data=JSON.parse(ev.target.result);
-        if(!data||!Array.isArray(data.instruments)) throw new Error('not a project');
-        const known=new Set([...STANDARD_INSTRUMENTS.map(d=>d.type),'arc-gauge','bar-gauge','dial','tape','text-value']);
-        const list=data.instruments.filter(i=>i&&known.has(i.type)&&[i.x,i.y,i.w,i.h].every(v=>isFinite(parseFloat(v))));
-        state.instruments.forEach(i=>i.element&&i.element.remove());
-        state.instruments=[]; state.selectedId=null; clearMultiSelect();
-        if(Array.isArray(data.customTemplates)) state.customTemplates=data.customTemplates;
-        state.ledStrips=Array.isArray(data.ledStrips)?data.ledStrips
-          :(data.ledConfigs&&data.ledConfigs.length)?[{ pin:(data.hw&&data.hw.ledStripPin)||'', count:parseInt((data.hw&&data.hw.ledStripCount)||'0',10)||0, groups:data.ledConfigs }]
-          :[];
-        if(data.panelId) state.panelId=data.panelId;
-        if(data.screenBgColor) state.screenBgColor=data.screenBgColor;
-        if(data.hw) state.hw={...HW_DEFAULTS,...data.hw};
-        if(data.orientation!==undefined) state.orientation=((parseInt(data.orientation)||0)%360+360)%360;
-        if(data.screenW&&data.screenH) setResolution(parseInt(data.screenW)||320,parseInt(data.screenH)||240);
-        if(!data.panelId) matchPanelToSize();
-        enforceColorDepth();
-        updateMonoScreenAppearance();
-        list.forEach(i=>addInstrument(i.type,Math.round(i.x),Math.round(i.y),Math.max(4,Math.round(i.w)),Math.max(4,Math.round(i.h)),i.config||{}));
-        renderPalette(); refreshAllInstruments(); renderProperties(); updateStatusBar(); generateCode(); updateInstrumentCount();
-        const skipped=data.instruments.length-list.length;
-        showToast(skipped?`Project loaded, ${skipped} unknown instrument${skipped>1?'s':''} skipped`:'Project loaded',skipped?'info':'success');
-      }catch(err){showToast('Invalid project file','error')}
+      try{ loadProject(JSON.parse(ev.target.result)); }
+      catch(err){showToast('Invalid project file','error')}
     };
     reader.readAsText(file);
     e.target.value='';
   });
+  setupTemplates();
   
   document.getElementById('screen').addEventListener('mousedown',e=>{
     const instEl=e.target.closest('.instrument');
@@ -12341,7 +12464,7 @@ const designHistory=(function(){
     e.preventDefault();
     if(back) undo(); else redo();
   });
-  return {later};
+  return {later,commit};
 })();
 </script>
 </html>
